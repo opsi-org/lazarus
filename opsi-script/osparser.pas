@@ -22318,6 +22318,7 @@ var
   InCase: boolean = False;
   ValidCase: boolean = False;
   SwitchResolved: boolean = False;
+  SwitchSkipped: boolean = False;
   LppClientId: string = '';
   LppProductId: string = '';
   newDefinedfunction: TOsDefinedFunction;
@@ -22684,6 +22685,18 @@ begin
             exit;
           end
           else
+          if not ((NestLevel = ActLevel) and (conditions[ActLevel] or testSyntax)) then
+          begin
+            // inside an inactive if/else branch: do not evaluate the expression
+            // (it may use variables which are only defined in an active branch)
+            // but track the structure so that Case / EndSwitch stay valid
+            InSwitch := True;
+            InCase := False;
+            ValidCase := False;
+            SwitchResolved := True;
+            SwitchSkipped := True;
+          end
+          else
           begin
             Expressionstr := Remaining;
             if EvaluateString(Expressionstr, Remaining, switchCondition,
@@ -22693,6 +22706,7 @@ begin
               InCase := False;
               ValidCase := False;
               SwitchResolved := False;
+              SwitchSkipped := False;
               doLogEntries(PStatNames^ [tsSwitch] + ' : ' + switchCondition, LLinfo);
 
             end
@@ -22716,6 +22730,12 @@ begin
             reportError(Sektion, linecounter, '',
               'Nested Case Statement is not allowed.');
             exit;
+          end
+          else
+          if SwitchSkipped then
+          begin
+            InCase := True;
+            ValidCase := False;
           end
           else
           begin
@@ -22822,10 +22842,12 @@ begin
           end
           else
           begin
-            doLogEntries(PStatNames^ [tsSwitchClose], LLinfo);
+            if not SwitchSkipped then
+              doLogEntries(PStatNames^ [tsSwitchClose], LLinfo);
             InSwitch := False;
             InCase := False;
             ValidCase := False;
+            SwitchSkipped := False;
 
           end;
         end

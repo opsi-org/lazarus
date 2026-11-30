@@ -1,0 +1,144 @@
+; Regression test: Switch / Case inside active and inactive if / elseif / else branches.
+; A Switch in an inactive branch must be skipped without evaluating its expression
+; (the variable is only defined in the other branch). Expected result: 0 errors.
+; Run: opsi-script switch_in_conditions.opsiscript -batch -logfile /tmp/switch_test.log
+
+[Actions]
+DefVar $failed$ = "false"
+DefVar $result$ = ""
+
+comment "1: Switch in the inactive then-branch uses a variable defined only there"
+if "a" = "b"
+	DefVar $undefined_here$ = "1"
+	Switch $undefined_here$
+		Case "1"
+			Set $failed$ = "true"
+		EndCase
+		DefaultCase
+			Set $failed$ = "true"
+		EndCase
+	EndSwitch
+endif
+
+comment "2: Switch in an inactive branch, variable defined: no Case or DefaultCase may run"
+DefVar $x$ = "1"
+if "a" = "b"
+	Switch $x$
+		Case "1"
+			Set $failed$ = "true"
+		EndCase
+		DefaultCase
+			Set $failed$ = "true"
+		EndCase
+	EndSwitch
+endif
+
+comment "3: nested if inside a Case of a skipped Switch"
+if "a" = "b"
+	Switch $x$
+		Case "1"
+			if "a" = "a"
+				Set $failed$ = "true"
+			else
+				Set $failed$ = "true"
+			endif
+		EndCase
+	EndSwitch
+endif
+
+comment "4: Switch in the else-branch is evaluated"
+Set $result$ = ""
+if "a" = "b"
+	Set $failed$ = "true"
+else
+	Switch $x$
+		Case "1"
+			Set $result$ = "else-case-1"
+		EndCase
+		DefaultCase
+			Set $failed$ = "true"
+		EndCase
+	EndSwitch
+endif
+if not ($result$ = "else-case-1")
+	Set $failed$ = "true"
+endif
+
+comment "5: Switch in an elseif-branch of a skipped chain is skipped, taken one is evaluated"
+Set $result$ = ""
+if "a" = "a"
+	Set $result$ = "if"
+elseif "a" = "a"
+	Switch $x$
+		Case "1"
+			Set $failed$ = "true"
+		EndCase
+	EndSwitch
+else
+	Switch $x$
+		DefaultCase
+			Set $failed$ = "true"
+		EndCase
+	EndSwitch
+endif
+if not ($result$ = "if")
+	Set $failed$ = "true"
+endif
+
+comment "6: Switch in a skipped branch followed by an active Switch (state is reset)"
+Set $result$ = ""
+if "a" = "b"
+	Switch $x$
+		Case "1"
+			Set $failed$ = "true"
+		EndCase
+	EndSwitch
+endif
+Switch $x$
+	Case "2"
+		Set $failed$ = "true"
+	EndCase
+	Case "1"
+		Set $result$ = "active-case-1"
+	EndCase
+	DefaultCase
+		Set $failed$ = "true"
+	EndCase
+EndSwitch
+if not ($result$ = "active-case-1")
+	Set $failed$ = "true"
+endif
+
+comment "7: DefaultCase of an active Switch inside an active if"
+Set $result$ = ""
+if "a" = "a"
+	Switch $x$
+		Case "2"
+			Set $failed$ = "true"
+		EndCase
+		DefaultCase
+			Set $result$ = "default"
+		EndCase
+	EndSwitch
+endif
+if not ($result$ = "default")
+	Set $failed$ = "true"
+endif
+
+comment "8: Switch in a branch that is inactive because the parent branch is inactive"
+if "a" = "b"
+	if "a" = "a"
+		Switch $not_defined_anywhere$
+			Case "1"
+				Set $failed$ = "true"
+			EndCase
+		EndSwitch
+	endif
+endif
+
+if $failed$ = "true"
+	LogError "switch_in_conditions: at least one check failed"
+	isFatalError "switch_in_conditions failed"
+else
+	comment "switch_in_conditions: all checks passed"
+endif
