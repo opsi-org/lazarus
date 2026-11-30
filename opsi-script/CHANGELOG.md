@@ -4,6 +4,15 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [4.12.23.1] - 2026-11-30
+
+### Fixed
+
+- osparser.pas: a Switch statement inside an inactive if / elseif / else branch is no longer evaluated.
+  Before, it failed with a syntax error if its variable was only defined in an active branch
+  (e.g. DefVar and Switch both inside the Linux branch of an `if $OS$ = "Linux"`). The Case lines
+  of such a Switch are skipped without evaluation as well. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.23.0] - 2026-11-23
 
 ### New
