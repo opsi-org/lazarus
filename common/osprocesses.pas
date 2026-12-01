@@ -461,7 +461,7 @@ begin
       searchpids := getPidsOfProc(searchproc);
       parentpids := getPidsOfProc(parentproc);
       { If this process is one of the search candidates, only check this one. }
-      ownpid := GetProcessID;
+      ownpid := System.GetProcessID;
       ownfound := False;
       for i := 0 to High(searchpids) do
         if searchpids[i] = ownpid then
