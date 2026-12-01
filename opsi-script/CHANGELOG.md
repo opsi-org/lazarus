@@ -4,6 +4,16 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [4.12.23.2] - 2026-12-01
+
+### Fixed
+
+- osprocesses.pas: isProcessChildOf now considers all processes with the given names instead of only the
+  first match. Before, it returned false if several processes with the parent name were visible
+  (e.g. opsiclientd processes of LXC containers on the host), which made the opsi-linux-client-agent
+  setup stop opsiclientd and thereby kill opsi-script itself. If the current process matches the
+  search name, only the current process is checked. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.23.1] - 2026-11-30
 
 ### Fixed

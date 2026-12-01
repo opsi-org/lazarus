@@ -37,6 +37,9 @@ function isProcessChildOf(searchproc, parentproc: string): boolean;
 
 implementation
 
+type
+  TPidArray = array of dword;
+
 
 // Process list
 
@@ -337,35 +340,22 @@ var
   proclist: TStringList;
   pid2parent: TStringList;
   proc2pid: TStringList;
-  i: integer;
-  searchpid, parentpid: dword;
+  i, j: integer;
+  searchpids, parentpids: TPidArray;
+  ownpid: dword;
+  ownfound: boolean;
   tmpstr: string;
   basestr, searchstr: string;
   copystart1, copylength1, copystart2, copylength2: integer;
 
-  function getPidOfProc(searchproc: string): dword;
+  { Returns the pids of all processes with the given name.
+    The name is not unique, e.g. if processes of containers are visible. }
+  function getPidsOfProc(searchproc: string): TPidArray;
   var
     mypidstr: string;
+    mypid: dword;
+    k: integer;
   begin
-  (*
-  result := 0;
-  for i := 0 to proclist.Count - 1 do
-    begin
-      if pos(searchproc, proclist.Strings[i]) > 0 then
-      begin
-        mypidstr := copy(proclist.Strings[i], pos(';',proclist.Strings[i]),rpos(';',proclist.Strings[i]))
-        if TryStrToDWord(result,mypidstr) then
-        begin
-          logdatei.log('getPidOfProc: valid pid for: ' + searchproc+ ' is: '+mypidstr, LLinfo);
-        end
-        else
-        begin
-        result := 0;
-        logdatei.log('Error: getPidOfProc: found pid not valid: ' + mypidstr, LLerror);
-        end;
-      end;
-    end;
-    *)
     {$IFDEF LINUX}
     {in processlist we get " shortcmd ; ....." }
     {shortcmd has max length 15 and the rest does not help really }
@@ -381,21 +371,26 @@ var
         LLInfo);
     end;
     {$ENDIF LINUX}
-    Result := 0;
-    mypidstr := proc2pid.Values[searchproc];
-    if mypidstr <> '' then
-      if TryStrToDWord(mypidstr, Result) then
+    SetLength(Result, 0);
+    for k := 0 to proc2pid.Count - 1 do
+    begin
+      if proc2pid.Names[k] = searchproc then
       begin
-        logdatei.log('getPidOfProc: valid pid for: ' + searchproc +
-          ' is: ' + mypidstr, LLDebug);
-      end
-      else
-      begin
-        Result := 0;
-        logdatei.log('Error: getPidOfProc: found pid not valid: ' + mypidstr, LLerror);
+        mypidstr := proc2pid.ValueFromIndex[k];
+        if TryStrToDWord(mypidstr, mypid) then
+        begin
+          logdatei.log('getPidsOfProc: valid pid for: ' + searchproc +
+            ' is: ' + mypidstr, LLDebug);
+          SetLength(Result, Length(Result) + 1);
+          Result[High(Result)] := mypid;
+        end
+        else
+          logdatei.log('Error: getPidsOfProc: found pid not valid: ' +
+            mypidstr, LLerror);
       end;
-    if Result = 0 then
-      logdatei.log('getPidOfProc: No pid found for: ' + searchproc, LLDebug);
+    end;
+    if Length(Result) = 0 then
+      logdatei.log('getPidsOfProc: No pid found for: ' + searchproc, LLDebug);
   end;
 
   function getParentPid(basepid: dword): dword;
@@ -463,10 +458,24 @@ begin
         proc2pid.Add(tmpstr);
         logdatei.log('proc2pid:  ' + tmpstr, LLdebug2);
       end;
-      searchpid := getPidOfProc(searchproc);
-      parentpid := getPidOfProc(parentproc);
-      if (searchpid > 0) and (parentpid > 0) then
-        Result := isParentByPid(searchpid, parentpid);
+      searchpids := getPidsOfProc(searchproc);
+      parentpids := getPidsOfProc(parentproc);
+      { If this process is one of the search candidates, only check this one. }
+      ownpid := GetProcessID;
+      ownfound := False;
+      for i := 0 to High(searchpids) do
+        if searchpids[i] = ownpid then
+          ownfound := True;
+      if ownfound then
+      begin
+        SetLength(searchpids, 1);
+        searchpids[0] := ownpid;
+      end;
+      for i := 0 to High(searchpids) do
+        for j := 0 to High(parentpids) do
+          if (searchpids[i] > 0) and (parentpids[j] > 0) and
+            isParentByPid(searchpids[i], parentpids[j]) then
+            Result := True;
     except
       logdatei.log('Error: Exception in isProcessChildOf:  ' + searchproc, LLError);
       Result := False;
