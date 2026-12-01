@@ -56,6 +56,29 @@ get version:
     - if ($BuildNr -eq $null) {$BuildNr = 0}
     - $BINARY_VERSION = $MajorVersionNr + "." + $MinorVersionNr + "." + $RevisionNr + "." + $BuildNr
     - echo $BINARY_VERSION
+    - |
+      # Fail early if the version in the sources does not match the tag
+      if ($env:CI_COMMIT_TAG -match '^opsi-script_(\d+(\.\d+){3})$' -and $env:PROJECT_NAME -eq "opsiscript") {
+        $TagVersion = $Matches[1]
+        $Errors = @()
+        if ($TagVersion -ne $BINARY_VERSION) {
+          $Errors += "Version in ${LAZ_PROJECT_FILE} ($BINARY_VERSION) does not match tag version ($TagVersion)"
+        }
+        foreach ($Plist in "info-os.plist", "info-osgui.plist") {
+          $PlistVersion = (Get-Content -Raw -Path (Join-Path $PROJECT_REPOSITORY_PATH $Plist) | Select-String -Pattern '<key>CFBundleShortVersionString</key>\s*<string>([^<]*)</string>').Matches.Groups[1].Value
+          if ($PlistVersion -ne $TagVersion) {
+            $Errors += "CFBundleShortVersionString in ${Plist} ($PlistVersion) does not match tag version ($TagVersion)"
+          }
+        }
+        $ChangelogVersion = (Select-String -Path (Join-Path $PROJECT_REPOSITORY_PATH "CHANGELOG.md") -Pattern '^## \[(\d+(\.\d+){3})\]' | Select-Object -First 1).Matches.Groups[1].Value
+        if ($ChangelogVersion -ne $TagVersion) {
+          $Errors += "Latest CHANGELOG.md entry ($ChangelogVersion) does not match tag version ($TagVersion)"
+        }
+        if ($Errors) {
+          $Errors | ForEach-Object { Write-Error $_ -ErrorAction Continue }
+          exit 1
+        }
+      }
     - Add-Content version.env "BINARY_VERSION=${BINARY_VERSION}"
   artifacts:
     reports:
