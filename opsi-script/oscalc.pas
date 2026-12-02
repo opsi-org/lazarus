@@ -102,7 +102,7 @@ var
 
     function Term: real;
     var
-      W: real;
+      W, divisor: real;
     begin
      // try
         W := Factor;
@@ -111,10 +111,11 @@ var
             w := w * Factor
           else
           begin
-          if Factor = 0 then
-             Raise EDivException.Create ('Division by Zero would occur')
-          else
-            w := w / Factor;
+            divisor := Factor;
+            if divisor = 0 then
+              Raise EDivException.Create ('Division by Zero would occur')
+            else
+              w := w / divisor;
           end;
         Term := w;
         (*

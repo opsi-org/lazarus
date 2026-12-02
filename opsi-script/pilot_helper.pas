@@ -45,21 +45,20 @@ end;
     // http://wiki.freepascal.org/Executing_External_Programs/de
   var
     AProcess: TProcess;
-    AStringList: TStringList;
 
   begin
     launchProgram := True;
+    AProcess := nil;
     try
       try
         // Erzeugen des TProcess Objekts
         AProcess := TProcess.Create(nil);
 
-        AStringList := TStringList.Create;
-
         AProcess.Executable:=executable;
         AProcess.Parameters := params;
 
-        AProcess.Options := AProcess.Options + [poUsePipes,poWaitOnExit];
+        // no pipes: the output is never read and would block the child when the pipe buffer fills
+        AProcess.Options := AProcess.Options + [poWaitOnExit];
 
         AProcess.Execute;
         exitcode := AProcess.ExitCode;
@@ -74,7 +73,6 @@ end;
         end
       end;
     finally
-      AStringList.Free;
       AProcess.Free;
     end;
   end;

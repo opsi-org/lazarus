@@ -119,10 +119,16 @@ begin
 					mysection := TWorksection.create(0);
 					myscript := TuibInstScript.create;
 					myoutput:= TXStringList.Create;
-					mysection.LoadFromFile(scriptfilename);
-					myscript.doXMLPatch(mysection,xmlfilename,myoutput);
-					for i := 0 to myoutput.Count -1 do
-						writeln(myoutput.strings[i]);
+					try
+						mysection.LoadFromFile(scriptfilename);
+						myscript.doXMLPatch(mysection,xmlfilename,myoutput);
+						for i := 0 to myoutput.Count -1 do
+							writeln(myoutput.strings[i]);
+					finally
+						mysection.Free;
+						myscript.Free;
+						myoutput.Free;
+					end;
 //					doXMLPatch
 					(*
 					if doXMLAddNamespace(xmlfilename, param1, param2) then
@@ -140,9 +146,6 @@ begin
 					writeln('Error: Not all needed parameters given');
 					myexitcode := 10;
 				end;
-			mysection.Free;
-			myscript.Free;
-			myoutput.Free;
 			halt(myexitcode);
 	end;
 

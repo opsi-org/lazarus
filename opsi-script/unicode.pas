@@ -94,27 +94,16 @@ procedure WSLoadFromFile(const FileName: String; var slist : TStringList);
 implementation
 
 
-procedure StrSwapByteOrder(Str: PWideChar); 
+procedure StrSwapByteOrder(Str: PWideChar);
 
 // exchanges in each character of the given string the low order and high order
 // byte to go from LSB to MSB and vice versa.
-// EAX contains address of string
-
-asm
-         PUSH ESI
-         PUSH EDI
-         MOV ESI, EAX
-         MOV EDI, ESI
-         XOR EAX, EAX  // clear high order byte to be able to use 32bit operand below
-@@1:     LODSW
-         OR EAX, EAX
-         JZ @@2
-         XCHG AL, AH
-         STOSW
-         JMP @@1
-         
-@@2:     POP EDI
-         POP ESI
+begin
+  while Str^ <> WideNull do
+  begin
+    Str^ := WideChar(Swap(Word(Str^)));
+    Inc(Str);
+  end;
 end;
 
 
@@ -155,24 +144,27 @@ end;
 
 procedure WSLoadFromStream(Stream: TStream; var slist : TStringList);
 var
-  Size,
-  BytesRead: Integer;
+  StartPos: Int64;
+  Size: Integer;
   Order: WideChar;
   SW: WideString;
-  ///SA: String;
-  SaveUnicode : Boolean;
 
 begin
-    Size := Stream.Size - Stream.Position;
-    BytesRead := Stream.Read(Order, 2);
+    StartPos := Stream.Position;
+    Size := Stream.Size - StartPos;
+    slist.Clear;
+    if Size < 2 then Exit;
+    Stream.Read(Order, 2);
     if (Order = BOM_LSB_FIRST) or (Order = BOM_MSB_FIRST) then
-    begin
-      SaveUnicode := True;
-      SetLength(SW, (Size - 2) div 2);
-      Stream.Read(PWideChar(SW)^, Size - 2);
-      if Order = BOM_MSB_FIRST then StrSwapByteOrder(PWideChar(SW));
-      getStrListFromWS(SW, slist);
-    end
+      Dec(Size, 2)
+    else
+      // no BOM: assume little endian UTF-16 and keep the first character
+      Stream.Position := StartPos;
+    SetLength(SW, Size div 2);
+    if Length(SW) > 0 then
+      Stream.Read(PWideChar(SW)^, Length(SW) * 2);
+    if Order = BOM_MSB_FIRST then StrSwapByteOrder(PWideChar(SW));
+    getStrListFromWS(SW, slist);
 end;
 
 

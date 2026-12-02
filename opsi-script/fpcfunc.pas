@@ -25,6 +25,10 @@ var
 const
 ReadBufferSize = 2048;
 begin
+  Result := False;
+  S := nil;
+  M := nil;
+  FpcProcess := nil;
   try
    try
     M := TMemoryStream.Create;
@@ -77,6 +81,7 @@ begin
       outlines.Add( S[n] );
     end;
     //WriteLn('-- end --');
+    Result := True;
    except
 				on e: exception do
 				begin
