@@ -99,15 +99,21 @@ begin
 //  Result := not IsWinNT;
 //  if Result then  // Win9x/ME
 //    Exit;
-  { TODO : Check the success of called functions }
+  Result := False;
   Sd := PSecurity_Descriptor(LocalAlloc(LPTR, SECURITY_DESCRIPTOR_MIN_LENGTH));
-  InitializeSecurityDescriptor(Sd, SECURITY_DESCRIPTOR_REVISION);
-  SetSecurityDescriptorDacl(Sd, True, nil, False);
+  if Sd = nil then
+    Exit;
+  try
+    if not InitializeSecurityDescriptor(Sd, SECURITY_DESCRIPTOR_REVISION) then
+      Exit;
+    if not SetSecurityDescriptorDacl(Sd, True, nil, False) then
+      Exit;
 
-  Si := DACL_SECURITY_INFORMATION;
-  Result := SetUserObjectSecurity(hUserObject, Si, Sd);
-
-  LocalFree(HLOCAL(Sd));
+    Si := DACL_SECURITY_INFORMATION;
+    Result := SetUserObjectSecurity(hUserObject, Si, Sd);
+  finally
+    LocalFree(HLOCAL(Sd));
+  end;
 end;
 
 function GetUserObjectName(hUserObject: THandle): string;
