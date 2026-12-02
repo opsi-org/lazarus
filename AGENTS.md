@@ -8,3 +8,7 @@ The behavior of opsi-script (`opsi-script/`) is specified in the repository `ops
 - Read the `README.md` of a feature before its other files. Load only the files the task needs.
 - Files with `status: planned` describe behavior that is not implemented yet.
 - The `AGENTS.md` of `opsi-spec` describes how to work with the specification.
+
+## Releases
+
+To release a new opsi-script version (version bump and tag), follow `opsi-script/HowToBuild.md`.

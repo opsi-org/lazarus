@@ -1,25 +1,30 @@
 # How to build a new opsi-script binary
-1. Check/Set the version of the opsi-script you want to release in
-`lazarus/opsi-script/opsiscript.lpi` (version in the lazarus project)  
-`lazarus/opsi-script/info-os.plist` and  
-`lazarus/opsi-script/info-osgui.plist` (this is important for MacOS code signing).
-`lazarus/opsi-script/CHANGELOG.md`
+1. Set the new version `<major>.<minor>.<revision>.<build>` (e.g. 4.12.23.3) in all of these files:
+    - `lazarus/opsi-script/opsiscript.lpi`: `MajorVersionNr`, `MinorVersionNr`, `RevisionNr` and `BuildNr` in `<VersionInfo>`.
+    - `lazarus/opsi-script/info-os.plist` and `lazarus/opsi-script/info-osgui.plist`: `CFBundleShortVersionString` (important for MacOS code signing). Leave `CFBundleVersion` unchanged.
+    - `lazarus/opsi-script/CHANGELOG.md`: add a new entry `## [<version>] - <YYYY-MM-DD>` at the top, directly below the introduction. Group the changes under `### New`, `### Changed`, `### Fixed` or `### Removed` and end each entry with the name of the person who made the change. Describe only changes that are relevant for users.
 
-2. Check gitlab runners: 
+2. Commit the changes, e.g. `[chg] Set version to 4.12.23.3`. The commit message format is defined in `opsi-spec` (`development/git-commits.md`).
+
+3. Create the tag `opsi-script_<version>` on this commit (e.g. `git tag opsi-script_4.12.23.3`). The tag name must match exactly `opsi-script_` followed by four numbers, otherwise the pipeline does not check the version. Do not push the tag until the version commit is on the remote branch.
+
+    The job `get version` fails early if the version in `opsiscript.lpi`, in both plist files or in the latest `CHANGELOG.md` entry does not match the tag. In that case fix the files, move the tag and push it again.
+
+4. Check gitlab runners:
 In GitLab under `uib/lazarus` go to `Settings -> CI/CD -> Runners` and check that all VMs for compiling opsi-script are running. The VMs are
     - **grun-laz-macos** on the Mac mini in the office
     - 30001 (**grun-laz-win10**) on prodnode3
     - 30002 (**grun-laz-linux**) on prodnode3
 
-3. Run CI/CD: 
+5. Run CI/CD:
 - **Manually (for testing)**: In `GitLab`under `uib/lazarus` go to `Build -> Pipelines` (left side panel). Click there on the `blocked` pipline symbole in column "Status" and run the jobs manually or run the jobs manually direct under the column "Stages". 
-- **By tag (for release)**: Create a tag for opsi-script (e.g. opsi-script_4.12.16.0). Pipline should run automatically.
+- **By tag (for release)**: Push the tag created in step 3 (`git push origin opsi-script_<version>`). Pipline should run automatically.
 
 
 # How to build a new opsi-script package
 
 1. (OPTIONAL) Build opsi-script helper tools if necessary (helper tools are listed in `lazarus/opsi-script/opsi-dev-tool.yml`):
-    - opsi-laz-gui-test: build binary with CI/CD (PROJECT_NAME = opsi_laz_gui_test) as described in step 3 `How to build a new opsi-script binary`
+    - opsi-laz-gui-test: build binary with CI/CD (PROJECT_NAME = opsi_laz_gui_test) as described in step 5 `How to build a new opsi-script binary`
     - For all other tools actual there is no CI/CD available thus build tool manually.
 
 2. (OPTIONAL): Check/Update the versions in `lazarus/opsi-script/opsi-dev-tool.yml`

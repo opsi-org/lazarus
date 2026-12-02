@@ -4,6 +4,16 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [4.12.23.3] - 2026-12-02
+
+### Fixed
+
+- oscalc.pas: the Calculate function now evaluates the divisor only once. Before, a division
+  followed by further operands gave wrong results (e.g. `12/3+1` returned 12 instead of 5).
+  (Jan Schneider <j.schneider@uib.de>)
+- jclexcerpt.pas: SetUserObjectFullAccess (Windows) now checks the results of the security
+  descriptor calls and always frees the descriptor. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.23.2] - 2026-12-01
 
 ### Fixed
