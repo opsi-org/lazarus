@@ -4,6 +4,18 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [4.12.23.4] - 2026-12-02
+
+### Fixed
+
+- Short host names (e.g. `dc1` instead of `dc1.example.org`) are now resolved on Linux and macOS
+  with the DNS search list of the system (`search` / `domain` in `/etc/resolv.conf`), as on Windows.
+  Before, a connection to a short host name failed with "Host not found", e.g. in an `ldapsearch`
+  section, which then returned an empty result. (Jan Schneider <j.schneider@uib.de>)
+- osparser.pas: an `ldapsearch` section that cannot connect to the LDAP server now logs host, port
+  and the reason (e.g. "Host not found", "Connection refused") instead of `Error in LDAP login:  0`.
+  (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.23.3] - 2026-12-02
 
 ### Fixed
