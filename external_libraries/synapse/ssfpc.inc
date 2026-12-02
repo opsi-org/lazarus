@@ -679,6 +679,117 @@ begin
     Result := (Family = AF_INET6) and SockWship6Api;
 end;
 
+type
+  TResolveNames = array of string;
+
+{ netdb.ResolveName sends the name to the DNS server as given and ignores the
+  search list of resolv.conf. A short host name like 'dc1' is then found on
+  Windows (DNS suffix) but not here. So build the names to query in the order
+  the libc resolver uses, see "search" and "ndots" in resolv.conf(5). }
+function GetResolveNames(const Name: string): TResolveNames;
+{$IFNDEF ANDROID}
+var
+  Domains: TStringList;
+  Domain: string;
+  i, p, NDots, Dots, Count: integer;
+  AsIsFirst: Boolean;
+{$ENDIF}
+begin
+  Result := nil;
+  SetLength(Result, 1);
+  Result[0] := Name;
+{$IFNDEF ANDROID}
+  // nothing to search for an empty name or an IPv6 literal
+  if (Name = '') or (Pos(':', Name) > 0) then
+    Exit;
+  if Name[Length(Name)] = '.' then
+  begin
+    // absolute name: no search list
+    Result[0] := Copy(Name, 1, Length(Name) - 1);
+    Exit;
+  end;
+
+  NDots := 1;
+  p := Pos('ndots:', DNSOptions);
+  if p > 0 then
+  begin
+    Inc(p, Length('ndots:'));
+    i := p;
+    while (i <= Length(DNSOptions)) and (DNSOptions[i] in ['0'..'9']) do
+      Inc(i);
+    NDots := StrToIntDef(Copy(DNSOptions, p, i - p), 1);
+  end;
+  Dots := 0;
+  for i := 1 to Length(Name) do
+    if Name[i] = '.' then
+      Inc(Dots);
+  AsIsFirst := Dots >= NDots;
+
+  Domains := TStringList.Create;
+  try
+    Domains.Delimiter := ' ';
+    Domains.StrictDelimiter := True;
+    Domains.DelimitedText := StringReplace(DefaultDomainList, #9, ' ', [rfReplaceAll]);
+    SetLength(Result, Domains.Count + 1);
+    Count := 0;
+    if AsIsFirst then
+    begin
+      Result[Count] := Name;
+      Inc(Count);
+    end;
+    for i := 0 to Domains.Count - 1 do
+    begin
+      Domain := Domains[i];
+      while (Domain <> '') and (Domain[Length(Domain)] = '.') do
+        Delete(Domain, Length(Domain), 1);
+      if Domain <> '' then
+      begin
+        Result[Count] := Name + '.' + Domain;
+        Inc(Count);
+      end;
+    end;
+    if not AsIsFirst then
+    begin
+      Result[Count] := Name;
+      Inc(Count);
+    end;
+    SetLength(Result, Count);
+  finally
+    Domains.Free;
+  end;
+{$ENDIF}
+end;
+
+function ResolveNameSearch(const Name: string; var Addresses: array of in_addr): integer;
+var
+  Names: TResolveNames;
+  i: integer;
+begin
+  Result := 0;
+  Names := GetResolveNames(Name);
+  for i := 0 to High(Names) do
+  begin
+    Result := ResolveName(Names[i], Addresses);
+    if Result > 0 then
+      Break;
+  end;
+end;
+
+function ResolveNameSearch6(const Name: string; var Addresses: array of Tin6_addr): integer;
+var
+  Names: TResolveNames;
+  i: integer;
+begin
+  Result := 0;
+  Names := GetResolveNames(Name);
+  for i := 0 to High(Names) do
+  begin
+    Result := ResolveName6(Names[i], Addresses);
+    if Result > 0 then
+      Break;
+  end;
+end;
+
 function SetVarSin(var Sin: TVarSin; IP, Port: string; Family, SockProtocol, SockType: integer; PreferIP4: Boolean): integer;
 var
   TwoPass: boolean;
@@ -712,7 +823,7 @@ var
                 if GetHostByName(ip, he) then
                   a4[1]:=HostToNet(he.Addr)
                 else
-                  Resolvename(ip, a4);
+                  ResolveNameSearch(ip, a4);
             end;
             if a4[1].s_addr <> INADDR_ANY then
             begin
@@ -739,7 +850,7 @@ var
               SET_IN6_IF_ADDR_ANY(@a6[1]);
               a6[1] := StrTonetAddr6(IP);
               if IN6_IS_ADDR_UNSPECIFIED(@a6[1]) then
-                Resolvename6(ip, a6);
+                ResolveNameSearch6(ip, a6);
             end;
             if not IN6_IS_ADDR_UNSPECIFIED(@a6[1]) then
             begin
@@ -824,7 +935,7 @@ begin
           x := 1;
         end
         else
-          x := Resolvename(name, a4)
+          x := ResolveNameSearch(name, a4)
       else
         x := 1;
       for n := 1  to x do
@@ -840,7 +951,7 @@ begin
     begin
       a6[1] := StrTonetAddr6(name);
       if IN6_IS_ADDR_UNSPECIFIED(@a6[1]) then
-        x := Resolvename6(name, a6)
+        x := ResolveNameSearch6(name, a6)
       else
         x := 1;
       for n := 1  to x do

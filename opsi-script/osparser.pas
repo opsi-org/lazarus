@@ -4533,8 +4533,11 @@ var
         if not ldap.Login then
         begin
           goOn := False;
-          logdatei.log('Error in LDAP login: ' + ldap.ResultString +
-            ' ' + IntToStr(ldap.ResultCode), LLError);
+          // Login only opens the connection, so the socket holds the reason
+          logdatei.log('Error in LDAP login: could not connect to ' +
+            ldap.TargetHost + ':' + ldap.TargetPort + ': ' +
+            ldap.Sock.LastErrorDesc + ' (' + IntToStr(ldap.Sock.LastError) + ')',
+            LLError);
         end;
 
         if goOn and not ldap.Bind then
