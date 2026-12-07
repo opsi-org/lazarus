@@ -46,6 +46,7 @@ uses //lcltranslator,
   oscalc,
   osdefinedfunctions,
   osconf,
+  oscliparams,
   ostxstringlist,
   opsihwbiosinfo,
   osparserhelper,
@@ -160,12 +161,10 @@ type
     silent: boolean;
     filepath: string;
     i: integer;
-    param: string;
-    paramdel: string;
+    optionName: string;
     startgui : boolean;
   begin
     silent := False;
-    paramdel := '-';
     startgui := false;
     initLogging;
     filePath := ExtractFilePath(ParamStr(0));
@@ -183,8 +182,8 @@ type
     i := 1;
     while (i <= Paramcount) do
     begin
-      param := ParamStr(i);
-      if LowerCase(param) = paramdel + 'silent' then
+      ParseCliOption(ParamStr(i), optionName);
+      if LowerCase(optionName) = 'silent' then
         silent := True;
       Inc(i);
     end;

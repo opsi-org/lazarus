@@ -88,11 +88,9 @@ const
   debug: boolean = False;
   maxvisualmemostrings = 1000;
   {$IFDEF WINDOWS}
-  ParamDelim = '/';
   opsiscriptconfinit = 'opsi-script.conf';
   {$ENDIF }
   {$IFDEF UNIX}
-  ParamDelim = '-';
   opsiscriptconfinit = '/etc/opsi-script/opsi-script.conf';
   opsiclientagentconf = '/etc/opsi-client-agent/opsi-client-agent.conf';
   {$ENDIF }

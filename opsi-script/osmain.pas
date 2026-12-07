@@ -99,6 +99,7 @@ uses
 {$ENDIF GUI}
   osencoding,
   osconf,
+  oscliparams,
   FileUtil,
   LazFileUtils,
   LazUTF8,
@@ -2125,6 +2126,29 @@ end;
 
 {$ENDIF UNIX}
 
+function CommandLineHelp: string;
+const
+  O = CliOptionPrefix;
+begin
+  Result := 'command line options are' + LineEnding +
+    ' ' + O + '? | ' + O + 'h[elp]' + LineEnding +
+    ' ' + O + 'opsiservice <OpsiServiceUrl> ' + O + 'clientid <clientid> ' +
+    O + 'credentialfile <filename> ' + O + 'username <username> ' +
+    O + 'password <password> [' + O + 'sessionid <sessionid>] [' +
+    O + 'usercontext <usercontext>] [' + O + 'productlist <productlist> | ' +
+    O + 'processproducts <productlist> | ' + O + 'loginscripts | ' +
+    O + 'allloginscripts] [' + O + 'silent]' + LineEnding +
+    ' <Scriptfile> [' + O + 'logfile <LogFile>] [' + O + 'productid <productid>] [' +
+    O + 'logproductid <productid>] [' + O + 'batch | ' + O + 'silent | ' +
+    O + 'histolist <Inifilepath>] [' + O + 'parameter <ParameterString>]' + LineEnding +
+    ' <Scriptfile>[;<Scriptfile>]* [' + O + 'logfile <LogFile>] [' +
+    {$IFDEF GUI}
+    O + 'lang <langcode>] [' +
+    {$ENDIF GUI}
+    O + 'batch | ' + O + 'silent] [' + O + 'productid <productid>] [' +
+    O + 'parameter <ParameterString>] [' + O + 'testsyntax]';
+end;
+
 procedure StartProgramModes;
 
 var
@@ -2184,55 +2208,12 @@ begin
 
 
 
-      MyMessageDlg.WiMessageSized('command line options are' + LineEnding +
-        '	 ' + ParamDelim + '?' + LineEnding + '	 ' + ParamDelim +
-        'h[elp]' + LineEnding +
-        //'   ' + ParamDelim + 'pcprofil  [PCProfileFile  [[' + ParamDelim + 'logfile] Logfile ] ] [' + ParamDelim + 'parameter ParameterString]' + LineEnding +
-        '	 ' + ParamDelim + 'opsiservice <OpsiServiceUrl> ' +
-        ParamDelim + 'clientid <clientid> ' + ParamDelim +
-        'credentialfile <filename>' + ParamDelim + 'username <username> ' +
-        ParamDelim + 'password <password> [' + ParamDelim +
-        'sessionid <sessionid> ] [' + ParamDelim + 'usercontext <usercontext> ] [' +
-        ParamDelim + 'productlist <productlist> | ' + ParamDelim +
-        'processproducts <productlist> | ' + ParamDelim +
-        'loginscripts | ' + ParamDelim + 'allloginscripts ] [' +
-        ParamDelim + 'silent ]' + '	 [<Scriptfile>  [' + ParamDelim +
-        'logfile <LogFile>] [' + ParamDelim + 'productid <productid> ] [' +
-        ParamDelim + 'logproductid <productid> ] [' + ParamDelim +
-        '[batch|silent] |histolist Inifilepath ] [' + ParamDelim +
-        'parameter ParameterString]' + LineEnding +
-        '	 Scriptfile[;Scriptfile]*  [' + ParamDelim + 'logfile LogFile] [' +
-        ParamDelim + 'lang langcode] [' + ParamDelim + '[batch|silent]] [' +
-        ParamDelim + 'productid] [' + ParamDelim + 'productid <productid> ] [' +
-        ParamDelim + 'parameter ParameterString] ['+ ParamDelim +
-        'testsyntax ]',
-        [mrOk],
-        650, 250);
+      MyMessageDlg.WiMessageSized(CommandLineHelp, [mrOk], 650, 250);
       {$ELSE GUI}
       //nogui
       writeln(ExtractFileName(reencode(ParamStr(0), 'system')) +
         ' Version: ' + OpsiscriptVersion);
-      writeln('command line options are' + LineEnding + '' +
-        ParamDelim + '? |' + ParamDelim + 'h[elp]' + LineEnding +
-        //'   ' + ParamDelim + 'pcprofil  [PCProfileFile  [[' + ParamDelim + 'logfile] Logfile ] ] [' + ParamDelim + 'parameter ParameterString]' + LineEnding +
-        '' + ParamDelim + 'opsiservice <OpsiServiceUrl> ' + ParamDelim +
-        'clientid <clientid> ' + ParamDelim + 'credentialfile <filename>' +
-        ParamDelim + 'username <username> ' + ParamDelim +
-        'password <password> [' + ParamDelim + 'sessionid <sessionid> ] [' +
-        ParamDelim + 'usercontext <usercontext> ] [' + ParamDelim +
-        'productlist <productlist> | ' + ParamDelim +
-        'processproducts <productlist> | ' + ParamDelim +
-        'loginscripts | ' + ParamDelim + 'allloginscripts ] [' +
-        ParamDelim + 'silent ]' + LineEnding + ' Scriptfile  [' +
-        ParamDelim + 'logfile <LogFile>] [' + ParamDelim +
-        'productid <productid> ] [' + ParamDelim + 'productid <productid> ] [' +
-        ParamDelim + '[batch|silent] | histolist Inifilepath ] [' +
-        ParamDelim + 'parameter ParameterString]' + LineEnding +
-        ' Scriptfile[;Scriptfile]*  [' + ParamDelim + 'logfile LogFile] [' +
-        ParamDelim + '[batch|silent]] [' + ParamDelim + 'productid] [' +
-        ParamDelim + 'productid <productid> ] [' + ParamDelim +
-        'parameter ParameterString] ['+ ParamDelim +
-        'testsyntax ]');
+      writeln(CommandLineHelp);
       {$ENDIF GUI}
 
       TerminateApp;
@@ -2888,8 +2869,7 @@ var
   ParamListe: TStringList;
   list1: TXStringList;
 
-  r: string;
-
+  r, optionName, rName: string;
   part1, part2: string;
 
   teststr: string;
@@ -2997,9 +2977,9 @@ begin
       Parameter := ParamListe.Strings[i - 1];
 
 
-      if Parameter[1] = ParamDelim then
+      if ParseCliOption(Parameter, optionName) then
       begin
-        Delete(Parameter, 1, 1);
+        Parameter := optionName;
         if (Parameter = '?') or (lowerCase(Parameter) = 'h') or
           (lowerCase(Parameter) = 'help') then
         begin
@@ -3034,7 +3014,7 @@ begin
           begin
             (* Next := ParamStr (i); *)
             Next := ParamListe.Strings[i - 1];
-            if (Next[1] <> ParamDelim) then
+            if not IsCliOption(Next) then
             begin
               ExtraParameter := ExtraParameter + Next;
               Inc(i);
@@ -3105,9 +3085,11 @@ begin
               lookForSpecificParameters := True;
               while (i <= ParamListe.Count) and lookForSpecificParameters do
               begin
-                r := ParamListe.Strings[i - 1] (* ParamStr (i) *);
+                r := ParamListe.Strings[i - 1];
+                ParseCliOption(r, rName);
+                rName := lowercase(rName);
 
-                if (lowercase(r) = paramDelim + 'clientid') then
+                if rName = 'clientid' then
                 begin
                   Inc(i);
                   if (i <= ParamListe.Count) then
@@ -3116,7 +3098,7 @@ begin
                     if opsiserviceUser = '' then opsiserviceUser := opsiserviceClientId;
                     computername := opsiserviceClientId;
                     if (length(computername) = 0) or
-                      (computername[1] = ParamDelim) then
+                      IsCliOption(computername) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3131,7 +3113,7 @@ begin
                 end
 
 
-                else if (lowercase(r) = paramDelim + 'username') then
+                else if rName = 'username' then
                 begin
                   Inc(i);
                   if i <= ParamListe.Count then
@@ -3140,7 +3122,7 @@ begin
                     //  opsiserviceUser might be the clientid (with hostkey as pw)
                     if opsiserviceClientId = '' then opsiserviceClientId := opsiserviceUser;
                     if (length(opsiserviceUser) = 0) or
-                      (opsiserviceUser[1] = ParamDelim) then
+                      IsCliOption(opsiserviceUser) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3153,7 +3135,7 @@ begin
                     exit;
                   end;
                 end
-                else if (lowercase(r) = paramDelim + 'password') then
+                else if rName = 'password' then
                 begin
                   Inc(i);
                   if i <= ParamListe.Count then
@@ -3161,7 +3143,7 @@ begin
                     opsiservicePassword :=
                       ParamListe.Strings[i - 1];
                     if (length(opsiservicePassword) = 0) or
-                      (opsiservicePassword[1] = ParamDelim) then
+                      IsCliOption(opsiservicePassword) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3169,14 +3151,14 @@ begin
                     Inc(i);
                   end;
                 end
-                else if (lowercase(r) = paramDelim + 'sessionid') then
+                else if rName = 'sessionid' then
                 begin
                   Inc(i);
                   if i <= ParamListe.Count then
                   begin
                     opsiserviceSessionId := ParamListe.Strings[i - 1];
                     if (length(opsiserviceSessionId) = 0) or
-                      (opsiserviceSessionId[1] = ParamDelim) then
+                      IsCliOption(opsiserviceSessionId) then
                     begin
                       opsiserviceSessionId := '';
                     end
@@ -3184,7 +3166,7 @@ begin
                       Inc(i);
                   end;
                 end
-                else if (lowercase(r) = paramDelim + 'credentialfile') then
+                else if rName = 'credentialfile' then
                 begin
                   Inc(i);
                   if i <= ParamListe.Count then
@@ -3201,7 +3183,7 @@ begin
                       ', session id ' +
                       BoolToStr(opsiserviceSessionId <> '', 'set', 'empty'), LLinfo);
                     if (length(ParamListe.Strings[i - 1]) = 0) or
-                      (ParamListe.Strings[i - 1][1] = ParamDelim) then
+                      IsCliOption(ParamListe.Strings[i - 1]) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3215,14 +3197,14 @@ begin
                   end;
                 end
 
-                else if (lowercase(r) = paramDelim + 'depotpath') then
+                else if rName = 'depotpath' then
                 begin
                   Inc(i);
                   if (i <= ParamListe.Count) then
                   begin
                     depotpath := ParamListe.Strings[i - 1];
                     if (length(depotpath) = 0) or
-                      (depotpath[1] = ParamDelim) then
+                      IsCliOption(depotpath) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3249,13 +3231,13 @@ begin
                   end;
                 end
 
-                else if (lowercase(r) = paramDelim + 'usercontext') then
+                else if rName = 'usercontext' then
                 begin
                   Inc(i);
                   if i <= ParamListe.Count then
                   begin
                     r := ParamListe.Strings[i - 1];
-                    if r[1] = ParamDelim then
+                    if IsCliOption(r) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3277,13 +3259,13 @@ begin
                   end;
                 end
 
-                else if (lowercase(r) = paramDelim + 'productlist') then
+                else if rName = 'productlist' then
                 begin
                   Inc(i);
                   if i <= ParamListe.Count then
                   begin
                     r := ParamListe.Strings[i - 1];
-                    if r[1] = ParamDelim then
+                    if IsCliOption(r) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3308,13 +3290,13 @@ begin
                   end;
                 end
 
-                else if (lowercase(r) = paramDelim + 'processproducts') then
+                else if rName = 'processproducts' then
                 begin
                   Inc(i);
                   if i <= ParamListe.Count then
                   begin
                     r := ParamListe.Strings[i - 1];
-                    if r[1] = ParamDelim then
+                    if IsCliOption(r) then
                     begin
                       ProgramMode := pmInfo;
                       exit;
@@ -3339,7 +3321,7 @@ begin
                   end;
                 end
 
-                else if (lowercase(r) = paramDelim + 'loginscripts') then
+                else if rName = 'loginscripts' then
                 begin
                   if runproductlist then
                   begin
@@ -3353,7 +3335,7 @@ begin
                   Inc(i);
                 end
 
-                else if (lowercase(r) = paramDelim + 'allloginscripts') then
+                else if rName = 'allloginscripts' then
                 begin
                   if runproductlist then
                   begin
@@ -3367,7 +3349,7 @@ begin
                   Inc(i);
                 end
 
-                else if (lowercase(r) = paramDelim + 'silent') then
+                else if rName = 'silent' then
                 begin
                   runSilent := True;
                   Inc(i);
@@ -3421,7 +3403,7 @@ begin
           if i <= ParamListe.Count then
           begin
             r := ParamListe.Strings[i - 1];
-            if r[1] = ParamDelim then
+            if IsCliOption(r) then
             begin
               ProgramMode := pmInfo;
               exit;
@@ -3445,7 +3427,7 @@ begin
           if i <= ParamListe.Count then
           begin
             r := ParamListe.Strings[i - 1];
-            if r[1] = ParamDelim then
+            if IsCliOption(r) then
             begin
               ProgramMode := pmInfo;
               exit;
@@ -3466,7 +3448,7 @@ begin
           if i <= ParamListe.Count then
           begin
             r := ParamListe.Strings[i - 1];
-            if r[1] = ParamDelim then
+            if IsCliOption(r) then
             begin
               ProgramMode := pmInfo;
               exit;
@@ -3487,7 +3469,7 @@ begin
           if i <= ParamListe.Count then
           begin
             r := ParamListe.Strings[i - 1];
-            if r[1] = ParamDelim then
+            if IsCliOption(r) then
             begin
               ProgramMode := pmInfo;
               exit;
@@ -3508,7 +3490,7 @@ begin
           if i <= ParamListe.Count then
           begin
             r := ParamListe.Strings[i - 1];
-            if r[1] = ParamDelim then
+            if IsCliOption(r) then
             begin
               ProgramMode := pmInfo;
               exit;
