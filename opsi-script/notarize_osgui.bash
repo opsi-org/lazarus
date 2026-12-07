@@ -35,6 +35,9 @@ rm -f ${EXECUTABLE_DIR}/Contents/MacOS/*
 #cp $EXECUTABLE_NAME ${EXECUTABLE_DIR}
 cp $EXECUTABLE_SOURCE ${EXECUTABLE_DIR}/Contents/MacOS/
 cp info-osgui.plist ${EXECUTABLE_DIR}/Contents/Info.plist
+rm -rf ${EXECUTABLE_DIR}/Contents/Resources/skin
+mkdir -p ${EXECUTABLE_DIR}/Contents/Resources
+cp -R skin ${EXECUTABLE_DIR}/Contents/Resources/skin
 
 EXECUTABLE_VER=`opsi-getlazbinaryversion --file="${FULLPATHTOEXE}"  | tr -d 'fileversion='`
 echo ver $EXECUTABLE_VER
