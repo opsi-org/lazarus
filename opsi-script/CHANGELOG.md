@@ -4,6 +4,20 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [4.12.24.0] - 2026-12-07
+
+### New
+
+- Command line options can now be written with the prefix `--` on all platforms
+  (e.g. `--silent`, `--logfile`, `--opsiservice`). The previous prefix of the platform
+  (`/` on Windows, `-` on Linux and macOS) is still accepted. The launcher on Linux and macOS
+  also recognizes `--silent`. (Jan Schneider <j.schneider@uib.de>)
+
+### Changed
+
+- The command line help now shows the options with the prefix `--` and no longer lists
+  `productid` twice. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.23.4] - 2026-12-02
 
 ### Fixed
