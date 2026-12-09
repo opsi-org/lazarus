@@ -342,7 +342,8 @@
             <CustomOptions Value="-dOPSI
 -dOPSI_AS_USER
 -dSSLPATH
--dAPP_BUNDLE"/>
+-dAPP_BUNDLE
+-WM10.15"/>
             <OtherDefines Count="2">
               <Define0 Value="OPSI"/>
               <Define1 Value="OPSI_AS_USER"/>

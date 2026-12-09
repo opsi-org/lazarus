@@ -1014,7 +1014,8 @@
 -dGUI
 -dSYNAPSE
 -dSSLPATH
--dAPP_BUNDLE"/>
+-dAPP_BUNDLE
+-WM10.15"/>
             <OtherDefines Count="7">
               <Define0 Value="OPSIWINST"/>
               <Define1 Value="OPSISCRIPT"/>
@@ -1075,7 +1076,8 @@
 -dOPSISCRIPT
 -dSYNAPSE
 -dSSLPATH
--dAPP_BUNDLE"/>
+-dAPP_BUNDLE
+-WM10.15"/>
             <OtherDefines Count="7">
               <Define0 Value="OPSIWINST"/>
               <Define1 Value="OPSISCRIPT"/>
