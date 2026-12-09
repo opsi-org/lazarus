@@ -2,6 +2,10 @@ variables:
   OPSI_BUILDER_IMAGE: "docker.uib.gmbh/opsi/dev/opsi-builder:deb9"
   PROJECT_NAME:
     value: "opsiscript"
+    options:
+      - "opsiscript"
+      - "opsi_laz_gui_test"
+      - "opsi_client_systray"
     description: "Name of the lazarus project (name of .lpi, without the lpi extension)"
 
 stages:
