@@ -2126,27 +2126,11 @@ end;
 
 {$ENDIF UNIX}
 
-function CommandLineHelp: string;
-const
-  O = CliOptionPrefix;
+function CommandLineHelp(styles: TCliUsageStyles): string;
 begin
-  Result := 'command line options are' + LineEnding +
-    ' ' + O + '? | ' + O + 'h[elp]' + LineEnding +
-    ' ' + O + 'opsiservice <OpsiServiceUrl> ' + O + 'clientid <clientid> ' +
-    O + 'credentialfile <filename> ' + O + 'username <username> ' +
-    O + 'password <password> [' + O + 'sessionid <sessionid>] [' +
-    O + 'usercontext <usercontext>] [' + O + 'productlist <productlist> | ' +
-    O + 'processproducts <productlist> | ' + O + 'loginscripts | ' +
-    O + 'allloginscripts] [' + O + 'silent]' + LineEnding +
-    ' <Scriptfile> [' + O + 'logfile <LogFile>] [' + O + 'productid <productid>] [' +
-    O + 'logproductid <productid>] [' + O + 'batch | ' + O + 'silent | ' +
-    O + 'histolist <Inifilepath>] [' + O + 'parameter <ParameterString>]' + LineEnding +
-    ' <Scriptfile>[;<Scriptfile>]* [' + O + 'logfile <LogFile>] [' +
-    {$IFDEF GUI}
-    O + 'lang <langcode>] [' +
-    {$ENDIF GUI}
-    O + 'batch | ' + O + 'silent] [' + O + 'productid <productid>] [' +
-    O + 'parameter <ParameterString>] [' + O + 'testsyntax]';
+  Result := CliUsage(ExtractFileName(reencode(ParamStr(0), 'system')),
+    OpsiscriptVersion,
+    {$IFDEF GUI}True{$ELSE}False{$ENDIF}, styles);
 end;
 
 procedure StartProgramModes;
@@ -2208,12 +2192,13 @@ begin
 
 
 
-      MyMessageDlg.WiMessageSized(CommandLineHelp, [mrOk], 650, 250);
+      MyMessageDlg.WiMessageSized(CommandLineHelp([]), [mrOk], 700, 700);
       {$ELSE GUI}
       //nogui
-      writeln(ExtractFileName(reencode(ParamStr(0), 'system')) +
-        ' Version: ' + OpsiscriptVersion);
-      writeln(CommandLineHelp);
+      if CliColorSupported then
+        write(CommandLineHelp([cusColor, cusAligned]))
+      else
+        write(CommandLineHelp([cusAligned]));
       {$ENDIF GUI}
 
       TerminateApp;

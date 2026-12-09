@@ -5,7 +5,7 @@ unit oscliparamstest;
 interface
 
 uses
-  fpcunit, testregistry, oscliparams;
+  SysUtils, fpcunit, testregistry, oscliparams;
 
 type
   TCliParamsTest = class(TTestCase)
@@ -19,6 +19,10 @@ type
     procedure When_Slash_Then_OptionOnlyOnWindows;
     procedure When_PlainArgument_Then_NoOption;
     procedure When_AbsoluteUnixPath_Then_NoOptionOnUnix;
+    procedure When_UsageWithoutColor_Then_NoEscapeSequences;
+    procedure When_UsageWithColor_Then_EscapeSequences;
+    procedure When_UsageForNoGui_Then_NoGuiOnlyOptions;
+    procedure When_UsageForGui_Then_GuiOnlyOptions;
   end;
 
 implementation
@@ -71,6 +75,35 @@ end;
 procedure TCliParamsTest.When_AbsoluteUnixPath_Then_NoOptionOnUnix;
 begin
   AssertNoOption('/var/log/opsi-script.log', False);
+end;
+
+procedure TCliParamsTest.When_UsageWithoutColor_Then_NoEscapeSequences;
+begin
+  AssertEquals(0, Pos(#27, CliUsage('opsi-script', '1.0', False, [cusAligned])));
+end;
+
+procedure TCliParamsTest.When_UsageWithColor_Then_EscapeSequences;
+begin
+  AssertTrue(Pos(#27 + '[', CliUsage('opsi-script', '1.0', False, [cusColor])) > 0);
+end;
+
+procedure TCliParamsTest.When_UsageForNoGui_Then_NoGuiOnlyOptions;
+var
+  usage: string;
+begin
+  usage := CliUsage('opsi-script', '1.0', False, []);
+  AssertTrue(Pos('--silent', usage) > 0);
+  AssertEquals(0, Pos('--lang', usage));
+  AssertEquals(0, Pos('--normalwindow', usage));
+end;
+
+procedure TCliParamsTest.When_UsageForGui_Then_GuiOnlyOptions;
+var
+  usage: string;
+begin
+  usage := CliUsage('opsi-script-gui', '1.0', True, []);
+  AssertTrue(Pos('--lang', usage) > 0);
+  AssertTrue(Pos('--normalwindow', usage) > 0);
 end;
 
 initialization

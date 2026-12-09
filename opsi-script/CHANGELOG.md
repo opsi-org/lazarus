@@ -4,6 +4,14 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [Unreleased]
+
+### Changed
+
+- The command line help (`--help`) now follows the usual Linux conventions: it shows usage,
+  arguments, options and examples in sections. The console version uses colors if the output
+  is a terminal. `NO_COLOR` and `TERM=dumb` turn the colors off. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.24.0] - 2026-12-07
 
 ### New
