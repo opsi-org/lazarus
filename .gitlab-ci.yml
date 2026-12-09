@@ -151,7 +151,8 @@ build:opsi-script:macos:x64:
 build:opsi-script:macos:arm64:
   extends: .build:opsi-script:macos
   tags:
-    - laz-macos-arm64
+    - macos
+    - arm64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: arm64
@@ -292,7 +293,8 @@ build:opsi-laz-gui-test:macos:x64:
 build:opsi-laz-gui-test:macos:arm64:
   extends: .build:opsi-laz-gui-test:macos
   tags:
-    - laz-macos-arm64
+    - macos
+    - arm64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: arm64
@@ -411,7 +413,8 @@ build:opsi-client-systray:macos:x64:
 build:opsi-client-systray:macos:arm64:
   extends: .build:opsi-client-systray:macos
   tags:
-    - laz-macos-arm64
+    - macos
+    - arm64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: arm64
