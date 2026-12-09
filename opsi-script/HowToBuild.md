@@ -18,6 +18,13 @@ In GitLab under `uib/lazarus` go to `Settings -> CI/CD -> Runners` and check tha
     - `laz-macos-x64`: macOS on Intel
     - `laz-macos-arm64`: macOS on Apple Silicon
 
+    How to set up the runners (all with the opsi products from `uib/opsiproducts`):
+    - **Runner software**: product `gitlab-runner`. Register the runners with their tags in the property `runners`. For the Docker runners use the executor `docker` with the tags `docker` and `x64` or `arm64`.
+    - **Lazarus on Windows and macOS**: product `lazarus-ide` with version `4.8`. On Windows keep the default property `install_architecture` = `32 with 64bit cross`: it installs to `C:\lazarus` and can build x86 and x64, which is the path used by the CI. On macOS the product installs Lazarus and FPC to `/Applications/Lazarus` and the Xcode command line tools if they are missing. It selects the Apple Silicon version automatically on an arm64 Mac.
+    - **Linux**: nothing to install. Lazarus 4.8 and FPC 3.2.2 are part of the image `opsi-builder:deb9` (build argument `LAZARUS_VERSION`).
+
+    The Lazarus version is 4.8 everywhere. FPC is 3.2.2, only on macOS it is 3.2.4rc1.
+
 
 5. Run CI/CD:
 - **Manually (for testing)**: In `GitLab`under `uib/lazarus` go to `Build -> Pipelines` (left side panel). Click there on the `blocked` pipline symbole in column "Status" and run the jobs manually or run the jobs manually direct under the column "Stages". 
