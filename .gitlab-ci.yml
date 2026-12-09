@@ -412,35 +412,91 @@ build:opsi-client-systray:macos:arm64:
     TARGET_OS: macos
     TARGET_ARCH: arm64
 
-binaryindex:opsi-client-systray:
+.binaryindex:opsi-client-systray:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE
   tags:
     - docker
     - x64
-  dependencies:
-    - init:version
-    - build:opsi-client-systray:windows:x86
-    - build:opsi-client-systray:windows:x64
-    - build:opsi-client-systray:linux:x64
-    - build:opsi-client-systray:linux:arm64
-    - build:opsi-client-systray:macos:x64
-    - build:opsi-client-systray:macos:arm64
   variables:
     BINARY_NAME: "opsi-client-systray"
   rules:
     - !reference [.opsi-client-systray_defaults, rules]
   script:
-    - echo "deploy to binaryindex"
+    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
     - opsi-dev-cli self upgrade
-    - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys
-    - ls -lah */
-    - opsi-dev-cli -l info signserver sign windows-x86/$BINARY_NAME.exe
-    - opsi-dev-cli -l info signserver sign windows-x64/$BINARY_NAME.exe
-    #- opsi-dev-cli -l info virustotal check windows-x86/$BINARY_NAME.exe windows-x64/$BINARY_NAME.exe --allow-detections=10
-    - opsi-dev-cli -l info binary push windows-x86/$BINARY_NAME.exe --product opsi-client-systray --os windows --architecture x86 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push windows-x64/$BINARY_NAME.exe --product opsi-client-systray --os windows --architecture x64 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push linux-x64/$BINARY_NAME --product opsi-client-systray --os linux --architecture x64 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push linux-arm64/$BINARY_NAME --product opsi-client-systray --os linux --architecture arm64 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push macos-x64/$BINARY_NAME --product opsi-client-systray --os macos --architecture x64 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push macos-arm64/$BINARY_NAME --product opsi-client-systray --os macos --architecture arm64 --version "${BINARY_VERSION}"
+    - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}
+    - ls -lah
+    - opsi-dev-cli -l info binary push $BINARY_FILE --product opsi-client-systray --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+
+.binaryindex:opsi-client-systray:windows:
+  extends: .binaryindex:opsi-client-systray
+  variables:
+    BINARY_FILE: "opsi-client-systray.exe"
+  script:
+    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
+    - opsi-dev-cli self upgrade
+    - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}
+    - ls -lah
+    - opsi-dev-cli -l info signserver sign $BINARY_FILE
+    #- opsi-dev-cli -l info virustotal check $BINARY_FILE --allow-detections=10
+    - opsi-dev-cli -l info binary push $BINARY_FILE --product opsi-client-systray --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+
+.binaryindex:opsi-client-systray:unix:
+  extends: .binaryindex:opsi-client-systray
+  variables:
+    BINARY_FILE: "opsi-client-systray"
+
+binaryindex:opsi-client-systray:windows:x86:
+  extends: .binaryindex:opsi-client-systray:windows
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:windows:x86
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x86
+
+binaryindex:opsi-client-systray:windows:x64:
+  extends: .binaryindex:opsi-client-systray:windows
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:windows:x64
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x64
+
+binaryindex:opsi-client-systray:linux:x64:
+  extends: .binaryindex:opsi-client-systray:unix
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:linux:x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+
+binaryindex:opsi-client-systray:linux:arm64:
+  extends: .binaryindex:opsi-client-systray:unix
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:linux:arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+
+binaryindex:opsi-client-systray:macos:x64:
+  extends: .binaryindex:opsi-client-systray:unix
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:macos:x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
+
+binaryindex:opsi-client-systray:macos:arm64:
+  extends: .binaryindex:opsi-client-systray:unix
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:macos:arm64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
