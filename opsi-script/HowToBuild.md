@@ -8,13 +8,16 @@
 
 3. Create the tag `opsi-script_<version>` on this commit (e.g. `git tag opsi-script_4.12.23.3`). The tag name must match exactly `opsi-script_` followed by four numbers, otherwise the pipeline does not check the version. Do not push the tag until the version commit is on the remote branch.
 
-    The job `get version` fails early if the version in `opsiscript.lpi`, in both plist files or in the latest `CHANGELOG.md` entry does not match the tag. In that case fix the files, move the tag and push it again.
+    The job `init:version` fails early if the version in `opsiscript.lpi`, in both plist files or in the latest `CHANGELOG.md` entry does not match the tag. In that case fix the files, move the tag and push it again.
 
 4. Check gitlab runners:
-In GitLab under `uib/lazarus` go to `Settings -> CI/CD -> Runners` and check that all VMs for compiling opsi-script are running. The VMs are
-    - **grun-laz-macos** on the Mac mini in the office
-    - 30001 (**grun-laz-win10**) on prodnode3
-    - 30002 (**grun-laz-linux**) on prodnode3
+In GitLab under `uib/lazarus` go to `Settings -> CI/CD -> Runners` and check that all runners for compiling opsi-script are online. The jobs select the runner by tag:
+    - `laz-windows`: Windows (x86 and x64 are built on the same runner)
+    - `docker` and `x64`: Docker executor on x64, image `opsi-builder:deb9`. Runs the job `build:opsi-script:linux:x64` and the job `binaryindex:opsi-script`.
+    - `docker` and `arm64`: Docker executor on arm64, image `opsi-builder:deb9`
+    - `laz-macos-x64`: macOS on Intel
+    - `laz-macos-arm64`: macOS on Apple Silicon
+
 
 5. Run CI/CD:
 - **Manually (for testing)**: In `GitLab`under `uib/lazarus` go to `Build -> Pipelines` (left side panel). Click there on the `blocked` pipline symbole in column "Status" and run the jobs manually or run the jobs manually direct under the column "Stages". 

@@ -26,7 +26,7 @@ rm -f log_file.txt
 mkdir -p ${EXECUTABLE_DIR}
 rm -f ${EXECUTABLE_DIR}/*
 rm -f ${FULLPATHTOEXE}
-cp $EXECUTABLE_NAME ${EXECUTABLE_DIR}
+cp compiler_out/binarys/macos-${MACOS_ARCH:-x64}/$EXECUTABLE_NAME ${EXECUTABLE_DIR}
 #cp $EXECUTABLE_NAME ${EXECUTABLE_DIR}/Contents/MacOS/
 #cp info-os.plist ${EXECUTABLE_DIR}/Contents/Info.plist
 

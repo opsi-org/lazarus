@@ -32,7 +32,7 @@ rm -f request_log_file.txt
 rm -f log_file.txt
 mkdir -p ${EXECUTABLE_DIR}
 rm -f ${EXECUTABLE_DIR}/*
-cp $EXECUTABLE_NAME ${EXECUTABLE_DIR}
+cp compiler_out/binarys/macos-${MACOS_ARCH:-x64}/$EXECUTABLE_NAME ${EXECUTABLE_DIR}
 
 # Verify the Info.plist was embedded in the executable during linking
 echo "Verifying Info.plist"

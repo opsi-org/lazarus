@@ -8,7 +8,7 @@ APP_SPECIFIC_PASSWORD=$1
 
 BUNDLE_ID=org.opsi.opsi-script
 EXECUTABLE_NAME=opsi-script
-EXECUTABLE_SOURCE=`pwd`/compiler_out/binarys/x86_64-darwin/${EXECUTABLE_NAME}
+EXECUTABLE_SOURCE=`pwd`/compiler_out/binarys/macos-${MACOS_ARCH:-x64}/${EXECUTABLE_NAME}
 EXECUTABLE_DIR=`pwd`/${EXECUTABLE_NAME}.dir
 FULLPATHTOEXE=${EXECUTABLE_DIR}/${EXECUTABLE_NAME}
 ENTITLEMENTS="--entitlements opsi-script.entitlements"

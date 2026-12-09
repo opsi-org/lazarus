@@ -30,7 +30,7 @@
       <BuildNr Value="0"/>
       <StringTable Comments="Compiled with Lazarus 3.0 / FPC 3.2.2" CompanyName="uib gmbh" FileDescription="opsi-script" InternalName="opsi-script" LegalCopyright="AGPL v3" LegalTrademarks="opsi, opsi.org, open pc server integration" OriginalFilename="opsi-script" ProductName="opsi" ProductVersion="4.3"/>
     </VersionInfo>
-    <BuildModes Count="18">
+    <BuildModes Count="20">
       <Item1 Name="default" Default="True"/>
       <Item2 Name="Debug">
         <CompilerOptions>
@@ -80,12 +80,12 @@
           </Other>
         </CompilerOptions>
       </Item2>
-      <Item3 Name="Release_mac_gui">
+      <Item3 Name="Release_macos_x64_gui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script-gui"/>
+            <Filename Value="compiler_out\binarys\macos-x64\opsi-script-gui"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -101,6 +101,7 @@
           <CodeGeneration>
             <SmartLinkUnit Value="True"/>
             <TargetCPU Value="x86_64"/>
+            <TargetOS Value="darwin"/>
             <Optimizations>
               <OptimizationLevel Value="3"/>
             </Optimizations>
@@ -141,12 +142,12 @@
           </Other>
         </CompilerOptions>
       </Item3>
-      <Item4 Name="Release_win32">
+      <Item4 Name="Release_windows_x86">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\windows-x86\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -196,12 +197,12 @@
           </Other>
         </CompilerOptions>
       </Item4>
-      <Item5 Name="Release_win64">
+      <Item5 Name="Release_windows_x64">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\windows-x64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -249,12 +250,12 @@
           </Other>
         </CompilerOptions>
       </Item5>
-      <Item6 Name="Release_lin_64_gui">
+      <Item6 Name="Release_linux_x64_gui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script-gui"/>
+            <Filename Value="compiler_out\binarys\linux-x64\opsi-script-gui"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -298,12 +299,12 @@
           </Other>
         </CompilerOptions>
       </Item6>
-      <Item7 Name="Release_lin_64_nogui">
+      <Item7 Name="Release_linux_x64_nogui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\linux-x64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -345,12 +346,12 @@
           </Other>
         </CompilerOptions>
       </Item7>
-      <Item8 Name="Debug_lin_64_gui">
+      <Item8 Name="Debug_linux_x64_gui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script-gui"/>
+            <Filename Value="compiler_out\binarys\linux-x64\opsi-script-gui"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -366,6 +367,7 @@
           <CodeGeneration>
             <SmartLinkUnit Value="True"/>
             <TargetCPU Value="x86_64"/>
+            <TargetOS Value="linux"/>
             <Optimizations>
               <OptimizationLevel Value="3"/>
             </Optimizations>
@@ -393,12 +395,12 @@
           </Other>
         </CompilerOptions>
       </Item8>
-      <Item9 Name="Release_mac_nogui">
+      <Item9 Name="Release_macos_x64_nogui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\macos-x64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -454,12 +456,12 @@
           </Other>
         </CompilerOptions>
       </Item9>
-      <Item10 Name="Debug_mac_gui">
+      <Item10 Name="Debug_macos_x64_gui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\macos-x64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -520,12 +522,12 @@
           </Other>
         </CompilerOptions>
       </Item10>
-      <Item11 Name="Debug_win32">
+      <Item11 Name="Debug_windows_x86">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\windows-x86\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -575,12 +577,12 @@
           </Other>
         </CompilerOptions>
       </Item11>
-      <Item12 Name="Debug_win64">
+      <Item12 Name="Debug_windows_x64">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\windows-x64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -635,12 +637,12 @@
           </Other>
         </CompilerOptions>
       </Item12>
-      <Item13 Name="Release_raspi_gui">
+      <Item13 Name="Release_linux_arm64_gui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script-gui"/>
+            <Filename Value="compiler_out\binarys\linux-arm64\opsi-script-gui"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -689,12 +691,12 @@
           </Other>
         </CompilerOptions>
       </Item13>
-      <Item14 Name="Release_raspi_nogui">
+      <Item14 Name="Release_linux_arm64_nogui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\linux-arm64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -739,12 +741,12 @@
           </Other>
         </CompilerOptions>
       </Item14>
-      <Item15 Name="Debug_raspi_gui">
+      <Item15 Name="Debug_linux_arm64_gui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script-gui"/>
+            <Filename Value="compiler_out\binarys\linux-arm64\opsi-script-gui"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -759,6 +761,8 @@
           </Parsing>
           <CodeGeneration>
             <SmartLinkUnit Value="True"/>
+            <TargetCPU Value="aarch64"/>
+            <TargetOS Value="linux"/>
             <Checks>
               <IOChecks Value="True"/>
               <RangeChecks Value="True"/>
@@ -789,12 +793,12 @@
           </Other>
         </CompilerOptions>
       </Item15>
-      <Item16 Name="Debug_raspi_nogui">
+      <Item16 Name="Debug_linux_arm64_nogui">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\linux-arm64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -845,12 +849,12 @@
           </Other>
         </CompilerOptions>
       </Item16>
-      <Item17 Name="Release_mac_gui_info_plist">
+      <Item17 Name="Release_macos_x64_gui_info_plist">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script-gui"/>
+            <Filename Value="compiler_out\binarys\macos-x64\opsi-script-gui"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -866,6 +870,7 @@
           <CodeGeneration>
             <SmartLinkUnit Value="True"/>
             <TargetCPU Value="x86_64"/>
+            <TargetOS Value="darwin"/>
             <Optimizations>
               <OptimizationLevel Value="3"/>
             </Optimizations>
@@ -898,12 +903,12 @@
           </Other>
         </CompilerOptions>
       </Item17>
-      <Item18 Name="Release_mac_nogui_info_plist">
+      <Item18 Name="Release_macos_x64_nogui_info_plist">
         <CompilerOptions>
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="compiler_out\binarys\$(TargetCPU)-$(TargetOS)\opsi-script"/>
+            <Filename Value="compiler_out\binarys\macos-x64\opsi-script"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -960,6 +965,129 @@
           </Other>
         </CompilerOptions>
       </Item18>
+      <Item19 Name="Release_macos_arm64_gui">
+        <CompilerOptions>
+          <Version Value="11"/>
+          <PathDelim Value="\"/>
+          <Target>
+            <Filename Value="compiler_out\binarys\macos-arm64\opsi-script-gui"/>
+          </Target>
+          <SearchPaths>
+            <IncludeFiles Value="$(ProjOutDir)"/>
+            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
+          </SearchPaths>
+          <Parsing>
+            <SyntaxOptions>
+              <SyntaxMode Value="Delphi"/>
+              <AllowLabel Value="False"/>
+            </SyntaxOptions>
+          </Parsing>
+          <CodeGeneration>
+            <SmartLinkUnit Value="True"/>
+            <TargetCPU Value="aarch64"/>
+            <TargetOS Value="darwin"/>
+            <Optimizations>
+              <OptimizationLevel Value="3"/>
+            </Optimizations>
+          </CodeGeneration>
+          <Linking>
+            <Debugging>
+              <GenerateDebugInfo Value="False"/>
+              <DebugInfoType Value="dsDwarf3"/>
+              <StripSymbols Value="True"/>
+            </Debugging>
+            <LinkSmart Value="True"/>
+            <Options>
+              <LinkerOptions Value="-sectcreate __TEXT __info_plist Info-osgui.plist"/>
+            </Options>
+          </Linking>
+          <Other>
+            <Verbosity>
+              <ShowHintsForUnusedUnitsInMainSrc Value="True"/>
+            </Verbosity>
+            <CompilerMessages>
+              <IgnoredMessages idx5058="True" idx5027="True"/>
+            </CompilerMessages>
+            <CustomOptions Value="-dOPSIWINST
+-dOPSISCRIPT
+-dGUI
+-dSYNAPSE
+-dSSLPATH
+-dAPP_BUNDLE"/>
+            <OtherDefines Count="7">
+              <Define0 Value="OPSIWINST"/>
+              <Define1 Value="OPSISCRIPT"/>
+              <Define2 Value="GUI"/>
+              <Define3 Value="OSDEBUG"/>
+              <Define4 Value="SYNAPSE"/>
+              <Define5 Value="APP_BUNDLE"/>
+              <Define6 Value="SSLPATH"/>
+            </OtherDefines>
+          </Other>
+        </CompilerOptions>
+      </Item19>
+      <Item20 Name="Release_macos_arm64_nogui">
+        <CompilerOptions>
+          <Version Value="11"/>
+          <PathDelim Value="\"/>
+          <Target>
+            <Filename Value="compiler_out\binarys\macos-arm64\opsi-script"/>
+          </Target>
+          <SearchPaths>
+            <IncludeFiles Value="$(ProjOutDir)"/>
+            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
+          </SearchPaths>
+          <Parsing>
+            <SyntaxOptions>
+              <SyntaxMode Value="Delphi"/>
+              <AllowLabel Value="False"/>
+            </SyntaxOptions>
+          </Parsing>
+          <CodeGeneration>
+            <SmartLinkUnit Value="True"/>
+            <TargetCPU Value="aarch64"/>
+            <TargetOS Value="darwin"/>
+            <Optimizations>
+              <OptimizationLevel Value="3"/>
+            </Optimizations>
+          </CodeGeneration>
+          <Linking>
+            <Debugging>
+              <GenerateDebugInfo Value="False"/>
+              <DebugInfoType Value="dsDwarf3"/>
+              <StripSymbols Value="True"/>
+            </Debugging>
+            <LinkSmart Value="True"/>
+            <Options>
+              <LinkerOptions Value="-sectcreate __TEXT __info_plist Info-os.plist"/>
+            </Options>
+          </Linking>
+          <Other>
+            <Verbosity>
+              <ShowHintsForUnusedUnitsInMainSrc Value="True"/>
+            </Verbosity>
+            <CompilerMessages>
+              <IgnoredMessages idx5058="True" idx5027="True"/>
+            </CompilerMessages>
+            <CustomOptions Value="-dOPSIWINST
+-dOPSISCRIPT
+-dSYNAPSE
+-dSSLPATH
+-dAPP_BUNDLE"/>
+            <OtherDefines Count="7">
+              <Define0 Value="OPSIWINST"/>
+              <Define1 Value="OPSISCRIPT"/>
+              <Define2 Value="GUI"/>
+              <Define3 Value="OSDEBUG"/>
+              <Define4 Value="SYNAPSE"/>
+              <Define5 Value="APP_BUNDLE"/>
+              <Define6 Value="SSLPATH"/>
+            </OtherDefines>
+          </Other>
+        </CompilerOptions>
+      </Item20>
     </BuildModes>
     <PublishOptions>
       <Version Value="2"/>

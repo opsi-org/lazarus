@@ -1,4 +1,5 @@
 variables:
+  OPSI_BUILDER_IMAGE: "docker.uib.gmbh/opsi/dev/opsi-builder:deb9"
   PROJECT_NAME:
     value: "opsiscript"
     description: "Name of the lazarus project (name of .lpi, without the lpi extension)"
@@ -32,7 +33,7 @@ workflow:
 #  Lazarus Project file (.lpi).                #
 #  The file format is xml.                     #
 #**********************************************#
-get version:
+init:version:
   stage: init
   tags:
     - laz-win10
@@ -96,76 +97,98 @@ get version:
       when: always
     - when: manual
 
-compile opsi-script windows:
+.build:opsi-script:
   stage: build
-  tags:
-    - laz-win10
   dependencies:
-    - get version
-  rules: 
+    - init:version
+  rules:
     - !reference [.opsi-script_defaults, rules]
+  artifacts:
+    name: "opsi-script_${BINARY_VERSION}_${TARGET_OS}_${TARGET_ARCH}"
+    paths:
+      - $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/
+
+.build:opsi-script:windows:
+  extends: .build:opsi-script
+  tags:
+    - laz-windows
   script:
     - $LAZ_PROJECT_FILE=Join-Path ${PROJECT_REPOSITORY_PATH}\  "${PROJECT_NAME}.lpi"
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling $PROJECT_NAME for Win32"
-    - C:\lazarus\lazbuild.exe $LAZ_PROJECT_FILE --build-all --build-mode=Release_Win32
-    - echo "Compiling $PROJECT_NAME for Win64"
-    - C:\lazarus\lazbuild.exe $LAZ_PROJECT_FILE --build-all --build-mode=Release_Win64
-  artifacts:
-    name: "opsi-script $BINARY_VERSION windows"
-    paths:
-      - $PROJECT_REPOSITORY_PATH\compiler_out\binarys\i386-win32\
-      - $PROJECT_REPOSITORY_PATH\compiler_out\binarys\x86_64-win64\
-   
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH}"
+    - C:\lazarus\lazbuild.exe $LAZ_PROJECT_FILE --build-all --build-mode="Release_${TARGET_OS}_${TARGET_ARCH}"
 
-compile opsi-script linux:
-  stage: build
-  tags:
-    - laz-linux
-  dependencies:
-    - get version
-  rules: 
-    - !reference [.opsi-script_defaults, rules]
+.build:opsi-script:linux:
+  extends: .build:opsi-script
+  image: $OPSI_BUILDER_IMAGE
   script:
     - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling $PROJECT_NAME for Linux with no GUI"
-    - /usr/share/lazarus/3.4.0/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_Lin_64_nogui
-    - echo "Compiling $PROJECT_NAME for Linux with GUI"
-    - /usr/share/lazarus/3.4.0/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_Lin_64_gui
-    # - $BINARY_OUT_PATH = $PROJECT_NAME -eq "opsiscript")
-  artifacts:
-    name: "opsi-script $BINARY_VERSION linux"
-    paths:
-      - $PROJECT_REPOSITORY_PATH/compiler_out/binarys/x86_64-linux/
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH} with no GUI"
+    - lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH}_nogui
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH} with GUI"
+    - lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH}_gui
 
+.build:opsi-script:macos:
+  extends: .build:opsi-script
+  script:
+    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH} with no GUI"
+    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH}_nogui --ws=cocoa
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH} with GUI"
+    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH}_gui --ws=cocoa
 
-compile opsi-script macos:
-  stage: build
-  tags:
-    - laz-macos
-  dependencies:
-    - get version
-  rules: 
-    - !reference [.opsi-script_defaults, rules]
+build:opsi-script:windows:x86:
+  extends: .build:opsi-script:windows
   variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x86
+
+build:opsi-script:windows:x64:
+  extends: .build:opsi-script:windows
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x64
+
+# The image has to match the architecture of the runner.
+# The oldest possible Debian version gives the lowest glibc requirement.
+# FPC 3.2.2 for arm64 does not work with Debian 12 and newer.
+build:opsi-script:linux:x64:
+  extends: .build:opsi-script:linux
+  tags:
+    - docker
+    - x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+
+build:opsi-script:linux:arm64:
+  extends: .build:opsi-script:linux
+  tags:
+    - docker
+    - arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+
+build:opsi-script:macos:x64:
+  extends: .build:opsi-script:macos
+  tags:
+    - laz-macos-x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
     ENTITLEMENTS: "--entitlements $PROJECT_REPOSITORY_PATH/opsi-script.entitlements" #maybe needed later
-  script:
-    #---BUILD BINARIES---
-    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling $PROJECT_NAME for MacOS with no GUI"
-    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_mac_nogui --ws=cocoa
-    - echo "Compiling $PROJECT_NAME for MacOS with GUI"
-    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_mac_gui --ws=cocoa
-    # - $BINARY_OUT_PATH = $PROJECT_NAME -eq "opsiscript")
-  artifacts:
-    name: "opsi-script $BINARY_VERSION macos"
-    paths:
-      - $PROJECT_REPOSITORY_PATH/compiler_out/binarys/x86_64-darwin/
+
+build:opsi-script:macos:arm64:
+  extends: .build:opsi-script:macos
+  tags:
+    - laz-macos-arm64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
+    ENTITLEMENTS: "--entitlements $PROJECT_REPOSITORY_PATH/opsi-script.entitlements" #maybe needed later
 
 
-opsi-script-test windows:
+test:opsi-script:windows:x86:
   stage: test_windows
   tags:
     - laz-windows
@@ -176,7 +199,7 @@ opsi-script-test windows:
       when: never # change to always if job script/rules are their
   script:
     - echo "opsi-script-test on windows"
-    - cp $PROJECT_REPOSITORY_PATH\compiler_out\binarys\i386-win32\opsi-script.exe %SystemDrive%\%ProgramFiles(x86)%\opsi.org\opsi-client-agent\opsi-script\opsi-script.exe
+    - cp $PROJECT_REPOSITORY_PATH\compiler_out\binarys\windows-x86\opsi-script.exe %SystemDrive%\%ProgramFiles(x86)%\opsi.org\opsi-client-agent\opsi-script\opsi-script.exe
     #- C:\"Program Files (x86)"\opsi.org\opsi-client-agent\opsi-script\opsi-script.exe $PROJECT_REPOSITORY_PATH\ci_cd_opsi-script-test.opsiscript /silent
     - C:\"Program Files (x86)"\opsi.org\opsi-client-agent\opsi-script\opsi-script.exe $PROJECT_REPOSITORY_PATH\ci_cd_opsi-script-test.opsiscript /batch /opsiservice $OPSISERVICEURL /clientid $LAZ_WINDOWS /username $LAZ_WINDOWS /password $PASSWORD_LAZ_WINDOWS
     #- ssh $USERNAME@bonifax.uib.gmbh #work this out
@@ -184,40 +207,53 @@ opsi-script-test windows:
     #- git clone opsi-script-test
 
 
-opsi-script to binaryindex:
+binaryindex:opsi-script:
   stage: binaryindex
+  image: $OPSI_BUILDER_IMAGE
   tags:
-    - laz-linux
+    - docker
+    - x64
   dependencies:
-    - get version
-    - compile opsi-script windows
-    - compile opsi-script linux
-    - compile opsi-script macos
+    - init:version
+    - build:opsi-script:windows:x86
+    - build:opsi-script:windows:x64
+    - build:opsi-script:linux:x64
+    - build:opsi-script:linux:arm64
+    - build:opsi-script:macos:x64
+    - build:opsi-script:macos:arm64
   rules: 
     - !reference [.opsi-script_defaults, rules]
   script:
     - echo "deploy to binaryindex"
+    - opsi-dev-cli self upgrade
     - rm -rf upload
     - cd opsi-script
     - opsi-dev-cli -l info binary pull
-    - cp compiler_out/binarys/i386-win32/opsi-script.exe upload/win32/opsi-script
-    - cp compiler_out/binarys/x86_64-win64/opsi-script.exe upload/win64/opsi-script
-    - cp compiler_out/binarys/x86_64-linux/opsi-script upload/lin64/opsi-script
-    - cp compiler_out/binarys/x86_64-linux/opsi-script-gui upload/lin64/opsi-script
-    - cp compiler_out/binarys/x86_64-darwin/opsi-script upload/mac64/opsi-script
-    - cp compiler_out/binarys/x86_64-darwin/opsi-script-gui upload/mac64/opsi-script
-    - opsi-dev-cli -l info signserver sign upload/win32/opsi-script/opsi-script.exe
-    - opsi-dev-cli -l info signserver sign upload/win64/opsi-script/opsi-script.exe
-    - opsi-dev-cli -l info signserver sign upload/win32/opsi-script/shutdown.exe
-    - opsi-dev-cli -l info signserver sign upload/win64/opsi-script/shutdown.exe
-    - opsi-dev-cli -l info signserver sign upload/win32/opsi-script/opsiwinstxmlplugin.exe
-    #- opsi-dev-cli -l info virustotal check upload/win32/opsi-script/opsi-script.exe upload/win64/opsi-script/opsi-script.exe --allow-detections=10
+    - mkdir -p upload/linux-arm64/opsi-script upload/macos-arm64/opsi-script
+    - cp compiler_out/binarys/windows-x86/opsi-script.exe upload/windows-x86/opsi-script
+    - cp compiler_out/binarys/windows-x64/opsi-script.exe upload/windows-x64/opsi-script
+    - cp compiler_out/binarys/linux-x64/opsi-script upload/linux-x64/opsi-script
+    - cp compiler_out/binarys/linux-x64/opsi-script-gui upload/linux-x64/opsi-script
+    - cp compiler_out/binarys/linux-arm64/opsi-script upload/linux-arm64/opsi-script
+    - cp compiler_out/binarys/linux-arm64/opsi-script-gui upload/linux-arm64/opsi-script
+    - cp compiler_out/binarys/macos-x64/opsi-script upload/macos-x64/opsi-script
+    - cp compiler_out/binarys/macos-x64/opsi-script-gui upload/macos-x64/opsi-script
+    - cp compiler_out/binarys/macos-arm64/opsi-script upload/macos-arm64/opsi-script
+    - cp compiler_out/binarys/macos-arm64/opsi-script-gui upload/macos-arm64/opsi-script
+    - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/opsi-script.exe
+    - opsi-dev-cli -l info signserver sign upload/windows-x64/opsi-script/opsi-script.exe
+    - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/shutdown.exe
+    - opsi-dev-cli -l info signserver sign upload/windows-x64/opsi-script/shutdown.exe
+    - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/opsiwinstxmlplugin.exe
+    #- opsi-dev-cli -l info virustotal check upload/windows-x86/opsi-script/opsi-script.exe upload/windows-x64/opsi-script/opsi-script.exe --allow-detections=10
     - ls -lah upload/*/opsi-script
     - echo "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture x86 --version "${BINARY_VERSION}" upload/win32/opsi-script
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture x64 --version "${BINARY_VERSION}" upload/win64/opsi-script  
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os linux --architecture x64 --version "${BINARY_VERSION}" upload/lin64/opsi-script
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os darwin --architecture x64 --version "${BINARY_VERSION}" upload/mac64/opsi-script  
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture x86 --version "${BINARY_VERSION}" upload/windows-x86/opsi-script
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture x64 --version "${BINARY_VERSION}" upload/windows-x64/opsi-script
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os linux --architecture x64 --version "${BINARY_VERSION}" upload/linux-x64/opsi-script
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os linux --architecture arm64 --version "${BINARY_VERSION}" upload/linux-arm64/opsi-script
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os macos --architecture x64 --version "${BINARY_VERSION}" upload/macos-x64/opsi-script
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os macos --architecture arm64 --version "${BINARY_VERSION}" upload/macos-arm64/opsi-script
 
 #*********************************
 # opsi-laz-gui-test
@@ -231,59 +267,88 @@ opsi-script to binaryindex:
     - when: manual
 
 
-compile opsi-laz-gui-test linux:
+.build:opsi-laz-gui-test:
   stage: build
-  tags:
-    - laz-linux
   dependencies:
-    - get version
+    - init:version
   rules:
     - !reference [.opsi-laz-gui-test_defaults, rules]
-  script:
-    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/opsi_laz_gui_test.lpi
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling opsi-laz-gui-testE for Linux"
-    - /usr/bin/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release
-    # - $BINARY_OUT_PATH = $PROJECT_NAME -eq "opsiscript")
   artifacts:
-    name: "opsi-laz-gui-test $BINARY_VERSION linux"
+    name: "opsi-laz-gui-test_${BINARY_VERSION}_${TARGET_OS}_${TARGET_ARCH}"
     paths:
-      - $PROJECT_REPOSITORY_PATH/binarys/linux/opsi-laz-gui-test
+      - $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/
 
-
-compile opsi-laz-gui-test macos:
-  stage: build
-  tags:
-    - laz-macos
-  dependencies:
-    - get version
-  rules:
-    - !reference [.opsi-laz-gui-test_defaults, rules]
+.build:opsi-laz-gui-test:linux:
+  extends: .build:opsi-laz-gui-test
+  image: $OPSI_BUILDER_IMAGE
   script:
-    #---BUILD BINARIES---
     - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling $PROJECT_NAME for MacOS"
-    - /Library/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_mac --ws=cocoa
-    # - $BINARY_OUT_PATH = $PROJECT_NAME -eq "opsiscript")
-  artifacts:
-    name: "opsi-laz-gui-test $BINARY_VERSION macos"
-    paths:
-      - $PROJECT_REPOSITORY_PATH/binarys/mac/opsi-laz-gui-test
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH}"
+    - lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH}
 
-opsi-laz-gui-test to binaryindex:
-  stage: binaryindex
+.build:opsi-laz-gui-test:macos:
+  extends: .build:opsi-laz-gui-test
+  script:
+    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH}"
+    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH} --ws=cocoa
+
+build:opsi-laz-gui-test:linux:x64:
+  extends: .build:opsi-laz-gui-test:linux
   tags:
-    - laz-linux
+    - docker
+    - x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+
+build:opsi-laz-gui-test:linux:arm64:
+  extends: .build:opsi-laz-gui-test:linux
+  tags:
+    - docker
+    - arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+
+build:opsi-laz-gui-test:macos:x64:
+  extends: .build:opsi-laz-gui-test:macos
+  tags:
+    - laz-macos-x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
+
+build:opsi-laz-gui-test:macos:arm64:
+  extends: .build:opsi-laz-gui-test:macos
+  tags:
+    - laz-macos-arm64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
+
+binaryindex:opsi-laz-gui-test:
+  stage: binaryindex
+  image: $OPSI_BUILDER_IMAGE
+  tags:
+    - docker
+    - x64
   dependencies:
-    - get version
+    - init:version
+    - build:opsi-laz-gui-test:linux:x64
+    - build:opsi-laz-gui-test:linux:arm64
+    - build:opsi-laz-gui-test:macos:x64
+    - build:opsi-laz-gui-test:macos:arm64
   rules:
     - !reference [.opsi-laz-gui-test_defaults, rules]
   script:
     - echo "deploy to binaryindex"
+    - opsi-dev-cli self upgrade
     - cd helper/opsi-laz-gui-test
-    - opsi-dev-cli binary push binarys/linux/opsi-laz-gui-test --product=opsi-laz-gui-test --system=linux --version="${BINARY_VERSION}"
-    - opsi-dev-cli binary push binarys/mac/opsi-laz-gui-test --product=opsi-laz-gui-test --system=darwin --version="${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push compiler_out/binarys/linux-x64/opsi-laz-gui-test --product opsi-laz-gui-test --os linux --architecture x64 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push compiler_out/binarys/linux-arm64/opsi-laz-gui-test --product opsi-laz-gui-test --os linux --architecture arm64 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push compiler_out/binarys/macos-x64/opsi-laz-gui-test --product opsi-laz-gui-test --os macos --architecture x64 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push compiler_out/binarys/macos-arm64/opsi-laz-gui-test --product opsi-laz-gui-test --os macos --architecture arm64 --version "${BINARY_VERSION}"
 
 
 
@@ -298,77 +363,118 @@ opsi-laz-gui-test to binaryindex:
       when: always
     - when: manual
 
-compile opsi-client-systray windows:
+.build:opsi-client-systray:
   stage: build
-  tags:
-    - laz-win10
   dependencies:
-    - get version
+    - init:version
   variables:
     BINARY_NAME: "opsi-client-systray"
   rules:
     - !reference [.opsi-client-systray_defaults, rules]
+  artifacts:
+    name: "${BINARY_NAME}_${BINARY_VERSION}_${TARGET_OS}_${TARGET_ARCH}"
+    paths:
+      - $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/
+
+.build:opsi-client-systray:windows:
+  extends: .build:opsi-client-systray
+  tags:
+    - laz-windows
   script:
     - $LAZ_PROJECT_FILE=Join-Path ${PROJECT_REPOSITORY_PATH}\  "${PROJECT_NAME}.lpi"
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling $PROJECT_NAME for Win32"
-    - C:\lazarus\lazbuild.exe $LAZ_PROJECT_FILE --build-mode=Release
-    - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys
-    - ls -lah
-    - opsi-dev-cli -l info signserver sign i386-win32\$BINARY_NAME.exe
-    - opsi-dev-cli -l info signserver sign x86_64-win64\$BINARY_NAME.exe
-    #- opsi-dev-cli -l info virustotal check i386-win32\$BINARY_NAME.exe x86_64-win64\$BINARY_NAME.exe --allow-detections=10
-    - opsi-dev-cli binary push i386-win32\$BINARY_NAME.exe --product opsi-client-systray --system windows --architecture x86 --version "${BINARY_VERSION}"
-    - opsi-dev-cli binary push x86_64-win64\$BINARY_NAME.exe --product opsi-client-systray --system windows --architecture x64 --version "${BINARY_VERSION}"
-  artifacts:
-    name: "$BINARY_NAME $BINARY_VERSION windows"
-    paths:
-      - $PROJECT_REPOSITORY_PATH\$BINARY_NAME
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH}"
+    - C:\lazarus\lazbuild.exe $LAZ_PROJECT_FILE --build-all --build-mode="Release_${TARGET_OS}_${TARGET_ARCH}"
 
+.build:opsi-client-systray:linux:
+  extends: .build:opsi-client-systray
+  image: $OPSI_BUILDER_IMAGE
+  script:
+    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH}"
+    - lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH}
 
-compile opsi-client-systray linux:
-  stage: build
+.build:opsi-client-systray:macos:
+  extends: .build:opsi-client-systray
+  script:
+    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
+    - echo "Compiling $PROJECT_NAME for ${TARGET_OS} ${TARGET_ARCH}"
+    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH} --ws=cocoa
+
+build:opsi-client-systray:windows:x86:
+  extends: .build:opsi-client-systray:windows
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x86
+
+build:opsi-client-systray:windows:x64:
+  extends: .build:opsi-client-systray:windows
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x64
+
+build:opsi-client-systray:linux:x64:
+  extends: .build:opsi-client-systray:linux
   tags:
-    - laz-linux
+    - docker
+    - x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+
+build:opsi-client-systray:linux:arm64:
+  extends: .build:opsi-client-systray:linux
+  tags:
+    - docker
+    - arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+
+build:opsi-client-systray:macos:x64:
+  extends: .build:opsi-client-systray:macos
+  tags:
+    - laz-macos-x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
+
+build:opsi-client-systray:macos:arm64:
+  extends: .build:opsi-client-systray:macos
+  tags:
+    - laz-macos-arm64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
+
+binaryindex:opsi-client-systray:
+  stage: binaryindex
+  image: $OPSI_BUILDER_IMAGE
+  tags:
+    - docker
+    - x64
   dependencies:
-    - get version
+    - init:version
+    - build:opsi-client-systray:windows:x86
+    - build:opsi-client-systray:windows:x64
+    - build:opsi-client-systray:linux:x64
+    - build:opsi-client-systray:linux:arm64
+    - build:opsi-client-systray:macos:x64
+    - build:opsi-client-systray:macos:arm64
   variables:
     BINARY_NAME: "opsi-client-systray"
   rules:
     - !reference [.opsi-client-systray_defaults, rules]
   script:
-    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling $PROJECT_NAME for Linux x64"
-    - /usr/bin/lazbuild $LAZ_PROJECT_FILE --build-mode=Release
+    - echo "deploy to binaryindex"
+    - opsi-dev-cli self upgrade
     - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys
-    - ls -lah
-    - opsi-dev-cli binary push x86_64-linux/$BINARY_NAME --product opsi-client-systray --system linux --version "${BINARY_VERSION}"
-  artifacts:
-    name: "$BINARY_NAME $BINARY_VERSION linux"
-    paths:
-      - $PROJECT_REPOSITORY_PATH/$BINARY_NAME
-
-compile opsi-client-systray macos:
-  stage: build
-  tags:
-    - laz-macos
-  dependencies:
-    - get version
-  variables:
-    BINARY_NAME: "opsi-client-systray"
-  rules:
-    - !reference [.opsi-client-systray_defaults, rules]
-  script:
-    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
-    - echo "$LAZ_PROJECT_FILE"
-    - echo "Compiling $PROJECT_NAME for MacOS x64"
-    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-mode=Release_mac --ws=cocoa
-    - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys
-    - ls -lah
-    - opsi-dev-cli binary push x86_64-darwin/$BINARY_NAME --product opsi-client-systray --system darwin --version "${BINARY_VERSION}"
-    # - $BINARY_OUT_PATH = $PROJECT_NAME -eq "opsiscript")
-  artifacts:
-    name: "$BINARY_NAME $BINARY_VERSION macos"
-    paths:
-      - $PROJECT_REPOSITORY_PATH/$BINARY_NAME
+    - ls -lah */
+    - opsi-dev-cli -l info signserver sign windows-x86/$BINARY_NAME.exe
+    - opsi-dev-cli -l info signserver sign windows-x64/$BINARY_NAME.exe
+    #- opsi-dev-cli -l info virustotal check windows-x86/$BINARY_NAME.exe windows-x64/$BINARY_NAME.exe --allow-detections=10
+    - opsi-dev-cli -l info binary push windows-x86/$BINARY_NAME.exe --product opsi-client-systray --os windows --architecture x86 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push windows-x64/$BINARY_NAME.exe --product opsi-client-systray --os windows --architecture x64 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push linux-x64/$BINARY_NAME --product opsi-client-systray --os linux --architecture x64 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push linux-arm64/$BINARY_NAME --product opsi-client-systray --os linux --architecture arm64 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push macos-x64/$BINARY_NAME --product opsi-client-systray --os macos --architecture x64 --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push macos-arm64/$BINARY_NAME --product opsi-client-systray --os macos --architecture arm64 --version "${BINARY_VERSION}"
