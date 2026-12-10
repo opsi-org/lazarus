@@ -4,7 +4,7 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
-## [Unreleased]
+## [4.12.25.0] - 2026-12-10
 
 ### New
 
@@ -25,6 +25,12 @@ Each entry ends with the name of the person who made the change.
   and `%ProgramFilesDir%` and `%ProgramFiles32Dir%` point to `Program Files (x86)`.
   `/64Bit` and `/SysNative` behave as before. (Jan Schneider <j.schneider@uib.de>)
 - The package of the 64-bit Windows build contains `opsiwinstxmlplugin.exe`.
+  (Jan Schneider <j.schneider@uib.de>)
+
+### Fixed
+
+- The macOS arm64 binaries are linked with the minimum macOS version 10.15. Without it,
+  the Cocoa LCL could not be linked with Apple linkers from macOS 15.4 / Xcode 16.3.
   (Jan Schneider <j.schneider@uib.de>)
 
 ## [4.12.24.0] - 2026-12-07
