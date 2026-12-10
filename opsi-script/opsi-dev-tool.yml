@@ -24,7 +24,9 @@ pull-binaries:
     server-type: binaryindex
     destination: upload/windows-x86/opsi-script
     extract: true
-    post-script: []
+    post-script:
+      - mkdir -p upload/windows-x64/opsi-script
+      - cp upload/windows-x86/opsi-script/opsiwinstxmlplugin.exe upload/windows-x64/opsi-script/
     os: windows
     architecture: x86
     version: 4.1.0.0

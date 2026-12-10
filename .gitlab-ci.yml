@@ -219,6 +219,7 @@ binaryindex:opsi-script:
     - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/shutdown.exe
     - opsi-dev-cli -l info signserver sign upload/windows-x64/opsi-script/shutdown.exe
     - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/opsiwinstxmlplugin.exe
+    - opsi-dev-cli -l info signserver sign upload/windows-x64/opsi-script/opsiwinstxmlplugin.exe
     #- opsi-dev-cli -l info virustotal check upload/windows-x86/opsi-script/opsi-script.exe upload/windows-x64/opsi-script/opsi-script.exe --allow-detections=10
     - ls -lah upload/*/opsi-script
     - echo "${BINARY_VERSION}"

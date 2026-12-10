@@ -17,6 +17,15 @@ Each entry ends with the name of the person who made the change.
 - The command line help (`--help`) now follows the usual Linux conventions: it shows usage,
   arguments, options and examples in sections. The console version uses colors if the output
   is a terminal. `NO_COLOR` and `TERM=dumb` turn the colors off. (Jan Schneider <j.schneider@uib.de>)
+- The 64-bit build for Windows now has the same functions as the 32-bit build, among them
+  `RunAs`, the temporary administrator, background installation, SID and user functions, links
+  and process lists. It also keeps the WOW64 views of existing scripts: sections and functions
+  without access mode use the 32-bit view of the registry and the file system
+  (`system32` is `SysWOW64`), started programs and their environment are 32-bit,
+  and `%ProgramFilesDir%` and `%ProgramFiles32Dir%` point to `Program Files (x86)`.
+  `/64Bit` and `/SysNative` behave as before. (Jan Schneider <j.schneider@uib.de>)
+- The package of the 64-bit Windows build contains `opsiwinstxmlplugin.exe`.
+  (Jan Schneider <j.schneider@uib.de>)
 
 ## [4.12.24.0] - 2026-12-07
 
