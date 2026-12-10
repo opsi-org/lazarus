@@ -12,6 +12,7 @@ variables:
 stages:
   - init
   - build
+  - sign
   - test_windows
   # - test_linux
   # - test_macos
@@ -58,6 +59,64 @@ init:version:
   artifacts:
     reports:
       dotenv: version.env
+
+
+#***************************************#
+#  Signing of the macOS binaries        #
+#***************************************#
+# The binaries for Windows are signed in the binaryindex jobs (signserver).
+# The binaries for macOS have to be signed on a macOS runner (codesign). The sign jobs
+# do this with opsi-dev-cli (apple sign) and provide the signed binaries as artifacts.
+# The binaryindex jobs use only these artifacts, so no unsigned macOS binary is published.
+#
+# Prerequisites (see HowToBuild.md):
+# - The CI/CD variables APPLE_SIGN_CERTIFICATE (file) and APPLE_SIGN_LOGIN_KEYCHAIN_PASSWORD.
+# - The variables OPSIDEVTOOLS_INSTALLER_URL_MACOS_X64 and OPSIDEVTOOLS_INSTALLER_URL_MACOS_ARM64
+#   (installer of opsi-dev-cli, version 2.6.0 or newer for --entitlements).
+# - The Developer ID certificate with its private key in the login keychain of the runner user.
+.sign:macos:
+  stage: sign
+  variables:
+    TARGET_OS: macos
+  script:
+    - echo "Sign the ${TARGET_OS} ${TARGET_ARCH} binaries of ${PRODUCT_NAME}"
+    - curl -sS "${OPSIDEVTOOLS_INSTALLER_URL}" | sh
+    - |
+      set -e
+      # The hardened runtime is always enabled. Entitlements (SIGN_ENTITLEMENTS) are optional
+      # and relative to the project directory.
+      entitlements=""
+      if [ -n "${SIGN_ENTITLEMENTS}" ]; then
+        entitlements="--entitlements ${CI_PROJECT_DIR}/${PROJECT_REPOSITORY_PATH}/${SIGN_ENTITLEMENTS}"
+      fi
+      cd ${PROJECT_REPOSITORY_PATH}/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}
+      for binary in ${SIGN_FILES}; do
+        opsi-dev-cli -l info apple sign ${entitlements} "${binary}"
+        # Only for the log, a failure here must not fail the job
+        opsi-dev-cli -l info apple sign-info "${binary}" || true
+      done
+  artifacts:
+    name: "${PRODUCT_NAME}_${BINARY_VERSION}_${TARGET_OS}_${TARGET_ARCH}_signed"
+    paths:
+      - $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/
+
+.sign:macos:x64:
+  extends: .sign:macos
+  tags:
+    - macos
+    - x64
+  variables:
+    TARGET_ARCH: x64
+    OPSIDEVTOOLS_INSTALLER_URL: $OPSIDEVTOOLS_INSTALLER_URL_MACOS_X64
+
+.sign:macos:arm64:
+  extends: .sign:macos
+  tags:
+    - macos
+    - arm64
+  variables:
+    TARGET_ARCH: arm64
+    OPSIDEVTOOLS_INSTALLER_URL: $OPSIDEVTOOLS_INSTALLER_URL_MACOS_ARM64
 
 
 #***************************************#
@@ -164,6 +223,30 @@ build:opsi-script:macos:arm64:
     TARGET_ARCH: arm64
     ENTITLEMENTS: "--entitlements $PROJECT_REPOSITORY_PATH/opsi-script.entitlements" #maybe needed later
 
+.sign:opsi-script:macos:
+  rules:
+    - !reference [.opsi-script_defaults, rules]
+  variables:
+    PRODUCT_NAME: "opsi-script"
+    SIGN_FILES: "opsi-script opsi-script-gui"
+    SIGN_ENTITLEMENTS: "opsi-script.entitlements"
+
+sign:opsi-script:macos:x64:
+  extends:
+    - .sign:macos:x64
+    - .sign:opsi-script:macos
+  dependencies:
+    - init:version
+    - build:opsi-script:macos:x64
+
+sign:opsi-script:macos:arm64:
+  extends:
+    - .sign:macos:arm64
+    - .sign:opsi-script:macos
+  dependencies:
+    - init:version
+    - build:opsi-script:macos:arm64
+
 
 test:opsi-script:windows:x86:
   stage: test_windows
@@ -197,8 +280,8 @@ binaryindex:opsi-script:
     - build:opsi-script:windows:x64
     - build:opsi-script:linux:x64
     - build:opsi-script:linux:arm64
-    - build:opsi-script:macos:x64
-    - build:opsi-script:macos:arm64
+    - sign:opsi-script:macos:x64
+    - sign:opsi-script:macos:arm64
   rules: 
     - !reference [.opsi-script_defaults, rules]
   script:
@@ -308,6 +391,29 @@ build:opsi-laz-gui-test:macos:arm64:
     TARGET_OS: macos
     TARGET_ARCH: arm64
 
+.sign:opsi-laz-gui-test:macos:
+  rules:
+    - !reference [.opsi-laz-gui-test_defaults, rules]
+  variables:
+    PRODUCT_NAME: "opsi-laz-gui-test"
+    SIGN_FILES: "opsi-laz-gui-test"
+
+sign:opsi-laz-gui-test:macos:x64:
+  extends:
+    - .sign:macos:x64
+    - .sign:opsi-laz-gui-test:macos
+  dependencies:
+    - init:version
+    - build:opsi-laz-gui-test:macos:x64
+
+sign:opsi-laz-gui-test:macos:arm64:
+  extends:
+    - .sign:macos:arm64
+    - .sign:opsi-laz-gui-test:macos
+  dependencies:
+    - init:version
+    - build:opsi-laz-gui-test:macos:arm64
+
 binaryindex:opsi-laz-gui-test:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE
@@ -318,8 +424,8 @@ binaryindex:opsi-laz-gui-test:
     - init:version
     - build:opsi-laz-gui-test:linux:x64
     - build:opsi-laz-gui-test:linux:arm64
-    - build:opsi-laz-gui-test:macos:x64
-    - build:opsi-laz-gui-test:macos:arm64
+    - sign:opsi-laz-gui-test:macos:x64
+    - sign:opsi-laz-gui-test:macos:arm64
   rules:
     - !reference [.opsi-laz-gui-test_defaults, rules]
   script:
@@ -430,6 +536,30 @@ build:opsi-client-systray:macos:arm64:
     TARGET_OS: macos
     TARGET_ARCH: arm64
 
+.sign:opsi-client-systray:macos:
+  rules:
+    - !reference [.opsi-client-systray_defaults, rules]
+  variables:
+    PRODUCT_NAME: "opsi-client-systray"
+    SIGN_FILES: "opsi-client-systray"
+    SIGN_ENTITLEMENTS: "opsi-script.entitlements"
+
+sign:opsi-client-systray:macos:x64:
+  extends:
+    - .sign:macos:x64
+    - .sign:opsi-client-systray:macos
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:macos:x64
+
+sign:opsi-client-systray:macos:arm64:
+  extends:
+    - .sign:macos:arm64
+    - .sign:opsi-client-systray:macos
+  dependencies:
+    - init:version
+    - build:opsi-client-systray:macos:arm64
+
 .binaryindex:opsi-client-systray:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE
@@ -505,7 +635,7 @@ binaryindex:opsi-client-systray:macos:x64:
   extends: .binaryindex:opsi-client-systray:unix
   dependencies:
     - init:version
-    - build:opsi-client-systray:macos:x64
+    - sign:opsi-client-systray:macos:x64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: x64
@@ -514,7 +644,7 @@ binaryindex:opsi-client-systray:macos:arm64:
   extends: .binaryindex:opsi-client-systray:unix
   dependencies:
     - init:version
-    - build:opsi-client-systray:macos:arm64
+    - sign:opsi-client-systray:macos:arm64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: arm64
@@ -615,6 +745,30 @@ build:opsi-notifier:macos:arm64:
     TARGET_OS: macos
     TARGET_ARCH: arm64
 
+.sign:opsi-notifier:macos:
+  rules:
+    - !reference [.opsi-notifier_defaults, rules]
+  variables:
+    PRODUCT_NAME: "opsi-notifier"
+    SIGN_FILES: "opsi-notifier"
+    SIGN_ENTITLEMENTS: "opsi-notifier.entitlements"
+
+sign:opsi-notifier:macos:x64:
+  extends:
+    - .sign:macos:x64
+    - .sign:opsi-notifier:macos
+  dependencies:
+    - init:version
+    - build:opsi-notifier:macos:x64
+
+sign:opsi-notifier:macos:arm64:
+  extends:
+    - .sign:macos:arm64
+    - .sign:opsi-notifier:macos
+  dependencies:
+    - init:version
+    - build:opsi-notifier:macos:arm64
+
 # The client agents expect the archive to contain the directory opsi-notifier with the
 # executable and the directory notifier.d (opsi-notifier/opsi-notifier, opsi-notifier/notifier.d/*).
 # The binaryindex job collects these files and uploads the directory.
@@ -697,7 +851,7 @@ binaryindex:opsi-notifier:macos:x64:
   extends: .binaryindex:opsi-notifier
   dependencies:
     - init:version
-    - build:opsi-notifier:macos:x64
+    - sign:opsi-notifier:macos:x64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: x64
@@ -706,7 +860,7 @@ binaryindex:opsi-notifier:macos:arm64:
   extends: .binaryindex:opsi-notifier
   dependencies:
     - init:version
-    - build:opsi-notifier:macos:arm64
+    - sign:opsi-notifier:macos:arm64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: arm64

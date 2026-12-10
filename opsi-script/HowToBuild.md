@@ -12,16 +12,22 @@
 
 4. Check gitlab runners:
 In GitLab under `uib/lazarus` go to `Settings -> CI/CD -> Runners` and check that all runners for compiling opsi-script are online. The jobs select the runner by tag:
-    - `laz-windows`: Windows (x86 and x64 are built on the same runner)
+    - `windows` and `x64`: Windows (x86 and x64 are built on the same runner)
     - `docker` and `x64`: Docker executor on x64, image `opsi-builder:deb9`. Runs the job `build:opsi-script:linux:x64` and the job `binaryindex:opsi-script`.
     - `docker` and `arm64`: Docker executor on arm64, image `opsi-builder:deb9`
-    - `laz-macos-x64`: macOS on Intel
-    - `laz-macos-arm64`: macOS on Apple Silicon
+    - `macos` and `x64`: macOS on Intel
+    - `macos` and `arm64`: macOS on Apple Silicon
 
     How to set up the runners (all with the opsi products from `uib/opsiproducts`):
     - **Runner software**: product `gitlab-runner`. Register the runners with their tags in the property `runners`. For the Docker runners use the executor `docker` with the tags `docker` and `x64` or `arm64`.
     - **Lazarus on Windows and macOS**: product `lazarus-ide` with version `4.8`. On Windows keep the default property `install_architecture` = `32 with 64bit cross`: it installs to `C:\lazarus` and can build x86 and x64, which is the path used by the CI. On macOS the product installs Lazarus and FPC to `/Applications/Lazarus` and the Xcode command line tools if they are missing. It selects the Apple Silicon version automatically on an arm64 Mac.
     - **Linux**: nothing to install. Lazarus 4.8 and FPC 3.2.2 are part of the image `opsi-builder:deb9` (build argument `LAZARUS_VERSION`).
+
+    Signing of the binaries in the CI (with `opsi-dev-cli`):
+    - **Windows**: the `binaryindex:*` jobs sign the `.exe` files with `opsi-dev-cli signserver sign` before they upload them. `opsi-dev-cli` reads the access data of the signserver from the CI/CD variables `CODESIGN_SERVER_URL`, `CODESIGN_SERVER_USERNAME` and `CODESIGN_SERVER_PASSWORD`.
+    - **macOS**: the jobs `sign:<project>:macos:<arch>` (stage `sign`) sign the binaries on the macOS runners with `opsi-dev-cli apple sign` (Developer ID certificate, hardened runtime, timestamp). The `binaryindex:*` jobs use only the artifacts of these jobs, so a macOS binary is never uploaded unsigned. The binaries are not notarized (`opsi-dev-cli apple sign-and-notarize` would do that). The sign jobs pass the `*.entitlements` file of the project to `opsi-dev-cli` (`--entitlements`, variable `SIGN_ENTITLEMENTS`; requires `opsi-dev-cli` 2.6.0 or newer). `opsi-script` and `opsi-client-systray` use `disable-library-validation` to load the OpenSSL libraries, which are signed by someone else.
+    - **Requirements on the macOS runners**, as described in the section "Runner setup" of the README of `opsi-dev-tools`: the runner runs as LaunchAgent in the GUI session of the runner user (property `macos-service-mode` = `launchagent` of the product `gitlab-runner`), the Developer ID Application certificate with its private key and the intermediate certificate are in the login keychain of the runner user.
+    - **CI/CD variables for macOS**: `APPLE_SIGN_CERTIFICATE` (file) and `APPLE_SIGN_LOGIN_KEYCHAIN_PASSWORD`, and `OPSIDEVTOOLS_INSTALLER_URL_MACOS_X64` and `OPSIDEVTOOLS_INSTALLER_URL_MACOS_ARM64` (installer of `opsi-dev-cli`, the sign jobs install it on the runner). The sign jobs fail if they cannot sign.
 
     The Lazarus version is 4.8 everywhere. FPC is 3.2.2, only on macOS it is 3.2.4rc1.
 
