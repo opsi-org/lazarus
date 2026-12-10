@@ -414,28 +414,57 @@ sign:opsi-laz-gui-test:macos:arm64:
     - init:version
     - build:opsi-laz-gui-test:macos:arm64
 
-binaryindex:opsi-laz-gui-test:
+.binaryindex:opsi-laz-gui-test:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE
   tags:
     - docker
     - x64
-  dependencies:
-    - init:version
-    - build:opsi-laz-gui-test:linux:x64
-    - build:opsi-laz-gui-test:linux:arm64
-    - sign:opsi-laz-gui-test:macos:x64
-    - sign:opsi-laz-gui-test:macos:arm64
   rules:
     - !reference [.opsi-laz-gui-test_defaults, rules]
   script:
-    - echo "deploy to binaryindex"
+    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
     - opsi-dev-cli self upgrade
-    - cd helper/opsi-laz-gui-test
-    - opsi-dev-cli -l info binary push compiler_out/binarys/linux-x64/opsi-laz-gui-test --product opsi-laz-gui-test --os linux --architecture x64 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push compiler_out/binarys/linux-arm64/opsi-laz-gui-test --product opsi-laz-gui-test --os linux --architecture arm64 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push compiler_out/binarys/macos-x64/opsi-laz-gui-test --product opsi-laz-gui-test --os macos --architecture x64 --version "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push compiler_out/binarys/macos-arm64/opsi-laz-gui-test --product opsi-laz-gui-test --os macos --architecture arm64 --version "${BINARY_VERSION}"
+    - cd helper/opsi-laz-gui-test/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}
+    - ls -lah
+    - opsi-dev-cli -l info binary push opsi-laz-gui-test --product opsi-laz-gui-test --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+
+binaryindex:opsi-laz-gui-test:linux:x64:
+  extends: .binaryindex:opsi-laz-gui-test
+  dependencies:
+    - init:version
+    - build:opsi-laz-gui-test:linux:x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+
+binaryindex:opsi-laz-gui-test:linux:arm64:
+  extends: .binaryindex:opsi-laz-gui-test
+  dependencies:
+    - init:version
+    - build:opsi-laz-gui-test:linux:arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+
+binaryindex:opsi-laz-gui-test:macos:x64:
+  extends: .binaryindex:opsi-laz-gui-test
+  dependencies:
+    - init:version
+    - sign:opsi-laz-gui-test:macos:x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
+
+binaryindex:opsi-laz-gui-test:macos:arm64:
+  extends: .binaryindex:opsi-laz-gui-test
+  dependencies:
+    - init:version
+    - sign:opsi-laz-gui-test:macos:arm64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
+
 
 
 
