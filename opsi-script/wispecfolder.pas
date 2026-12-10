@@ -30,9 +30,7 @@ uses
   oswow64,
   osfuncwin2,
 osfuncwin3,
-{$IFNDEF WIN64}
   DSiWin32,
-{$ENDIF WIN64}
   oslog,
   shellapi,
   JwaWindows,
@@ -47,9 +45,9 @@ var
   specialFolders, debugmessages: TStringList;
 
 //procedure initializeFoldersForUserWith(const SID : String);
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 procedure initializeFoldersForUser(const domain: string; const user: string);
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 procedure initializeFoldersForToken(hToken: THandle);
 function getSpecialFolder(csidlValue: integer): string;
 procedure retrieveFoldersFromWinApi;
@@ -632,7 +630,7 @@ begin
   //Logdatei.Log('getSpecialFolder: '+inttostr(csidlValue)+' -> ' + result, LLDebug2);
 end;
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 procedure initializeFoldersForUser(const domain: string; const user: string);
 begin
   if Impersonate2User(domain, user) then
@@ -647,7 +645,7 @@ begin
   else
     LogDatei.Log('Error: could not impersonate for user:' + user, LLError);
 end;
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 procedure initializeFoldersForToken(hToken: THandle);
 begin

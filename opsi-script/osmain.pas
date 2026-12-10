@@ -61,10 +61,10 @@ uses
   osregistry,
   systemcriticalu,
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
   osfuncwin2,
   osbackgroundinstall,
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
   shellapi,
   wispecfolder,
   osfuncwin3,
@@ -294,7 +294,7 @@ implementation
 
 {$IFDEF GUI}
 uses osshowsysinfo
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
   //, osshowlog
 {$ENDIF}
   , osinteractivegui;
@@ -926,7 +926,7 @@ end;
 function CheckForProcessProduct(produktname : string):boolean;
 begin
   Result := True; //Process product?
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
   // start with background handling:
   // are we in a background situation (users are logged in) ?
   if userAreLoggedIn then
@@ -1007,7 +1007,7 @@ begin
       LLdebug);
   // end with background handling:
   end;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   LogDatei.log('CheckForProcessProduct ContinueWithInstallation: '+ BoolToStr(Result, True), LLInfo);
 end;
 
@@ -1846,9 +1846,9 @@ begin
         Inc(trycounter);
         //we got no usercontext yet (by param string) - so let us try to detect
         //##LINUX
-        {$IFDEF WIN32}
+        {$IFDEF WINDOWS}
         usercontext := getloggedonDomUser;
-        {$ENDIF WIN32}
+        {$ENDIF WINDOWS}
       end;
     until (trycounter > maxtries) or (not (usercontext = '\'));
   LogDatei.log_prog('usercontext: '+usercontext, LLinfo);
@@ -1862,7 +1862,7 @@ begin
   else
     user := usercontext;
   itemlist.Free;
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   initializeFoldersForUser(dom, user);
   sid := GetLocalUserSidStr(user);
   //LogDatei.log('sidStr :'+sid,LLDebug);
@@ -1881,7 +1881,7 @@ begin
   usercontextSID := sid;
   usercontextUser := user;
   usercontextDomain := dom;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   DontUpdateMemo := True;
 
   OpsiData.setActualClient(computername);

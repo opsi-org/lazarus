@@ -34,9 +34,9 @@ uses
 {$ENDIF}
   LResources,
   RichMemo,
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
   //RichBox,
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
   SysUtils,
   Classes, Forms,
   StdCtrls, ExtCtrls, Buttons, Strutils, Spin, IdCompressorZLib,

@@ -197,7 +197,7 @@ var
   counter: integer;
   winlogonpid: DWORD;
   winlogonProcess: THandle;
-  myToken, myduptoken: cardinal;
+  myToken, myduptoken: THandle;
   //pSecAttrib: jwawinbase.LPSECURITY_ATTRIBUTES;
   toktype: TOKEN_TYPE;
   dwProcessId, dwThreadId,dwLogonType: DWORD;

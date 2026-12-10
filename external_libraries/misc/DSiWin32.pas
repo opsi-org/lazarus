@@ -1109,12 +1109,14 @@ type
 
 { Interlocked }
 
+{$IFDEF CPU32}
 function  DSiInterlockedDecrement64(var addend: int64): int64; register;
 function  DSiInterlockedIncrement64(var addend: int64): int64; register;
 function  DSiInterlockedExchangeAdd64(var addend: int64; value: int64): int64; register;
 function  DSiInterlockedExchange64(var target: int64; value: int64): int64; register;
 function  DSiInterlockedCompareExchange64(var destination: int64; exchange, comparand: int64): int64; register; overload;
 function  DSiInterlockedCompareExchange64(destination: PInt64; exchange, comparand: int64): int64; register; overload;
+{$ENDIF CPU32}
 
 { DynaLoad }
 
@@ -3103,7 +3105,7 @@ const
   }
   function DSiEnablePrivilege(const privilegeName: string): boolean;
   var
-    hToken   : DWORD;
+    hToken   : THandle;
     retLength: DWORD;
     tokenPriv, dummytokenPriv: TTokenPrivileges;
   begin
@@ -3379,12 +3381,15 @@ if not AdjustTokenPrivileges(hToken, false, @tokenPriv, SizeOf(tokenPriv),@dummy
   }        
   function DSiGetProcessAffinityMask: DWORD;
   var
-    systemAffinityMask: DWORD;
+    processAffinityMask: PtrUInt;
+    systemAffinityMask: PtrUInt;
   begin
     if not DSiIsWinNT then
       Result := 1
-    else 
-      GetProcessAffinityMask(GetCurrentProcess, Result, systemAffinityMask);
+    else begin
+      GetProcessAffinityMask(GetCurrentProcess, processAffinityMask, systemAffinityMask);
+      Result := DWORD(processAffinityMask);
+    end;
   end; { DSiGetProcessAffinityMask }
 
   {:Returns memory counters for the current process.
@@ -3607,12 +3612,15 @@ if not AdjustTokenPrivileges(hToken, false, @tokenPriv, SizeOf(tokenPriv),@dummy
   }
   function DSiGetSystemAffinityMask: DWORD;
   var
-    processAffinityMask: DWORD;
+    processAffinityMask: PtrUInt;
+    systemAffinityMask: PtrUInt;
   begin
     if not DSiIsWinNT then
       Result := 1
-    else 
-      GetProcessAffinityMask(GetCurrentProcess, processAffinityMask, Result);
+    else begin
+      GetProcessAffinityMask(GetCurrentProcess, processAffinityMask, systemAffinityMask);
+      Result := DWORD(systemAffinityMask);
+    end;
   end; { TDSiRegistry.DSiGetSystemAffinityMask }
   
   {:Retrieves affinity mask of the current thread as a list of CPU IDs (0..9,
@@ -3634,15 +3642,17 @@ if not AdjustTokenPrivileges(hToken, false, @tokenPriv, SizeOf(tokenPriv),@dummy
   }
   function DSiGetThreadAffinityMask: DWORD;
   var
-    processAffinityMask: DWORD;
-    systemAffinityMask : DWORD;
+    processAffinityMask: PtrUInt;
+    systemAffinityMask : PtrUInt;
+    oldMask            : PtrUInt;
   begin
     if not DSiIsWinNT then
       Result := 1
     else begin
       GetProcessAffinityMask(GetCurrentProcess, processAffinityMask, systemAffinityMask);
-      Result := SetThreadAffinityMask(GetCurrentThread, processAffinityMask);
-      SetThreadAffinityMask(GetCurrentThread, Result);
+      oldMask := SetThreadAffinityMask(GetCurrentThread, processAffinityMask);
+      SetThreadAffinityMask(GetCurrentThread, oldMask);
+      Result := DWORD(oldMask);
     end;
   end; { DSiGetThreadAffinityMask }
 
@@ -3724,8 +3734,8 @@ if not AdjustTokenPrivileges(hToken, false, @tokenPriv, SizeOf(tokenPriv),@dummy
   function DSiIncrementWorkingSet(incMinSize, incMaxSize: integer): boolean;
   var
     hProcess         : THandle;
-    maxWorkingSetSize: DWORD;
-    minWorkingSetSize: DWORD;
+    maxWorkingSetSize: SIZE_T;
+    minWorkingSetSize: SIZE_T;
   begin
     Result := false;
     hProcess := OpenProcess(PROCESS_QUERY_INFORMATION OR PROCESS_SET_QUOTA, false,
@@ -4291,7 +4301,7 @@ type
   {xtreme}
   procedure DSiRebuildDesktopIcons;
   var
-    dwResult: cardinal;
+    dwResult: PtrUInt;
     oldSize : integer;
     registry: TRegistry;
   const
@@ -6018,6 +6028,7 @@ var
 
 { Interlocked }
 
+{$IFDEF CPU32}
 function DSiInterlockedDecrement64(var addend: int64): int64; register;
 asm
 {     ->          EAX     addend }
@@ -6179,6 +6190,7 @@ LOCK      CMPXCHG8B [EDI]
           POP     EDI
           POP     EBX
 end; { DSiInterlockedCompareExchange64 }
+{$ENDIF CPU32}
 
 { DynaLoad }
 

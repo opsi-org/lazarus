@@ -62,11 +62,11 @@ uses
   VersionInfoX,
   registry,
   osregistry,
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
   osfuncwin2,
   osfuncwin3,
   //osshowlog {ShowTextFile},
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
   shellapi,
   wispecfolder,
 {$ENDIF WINDOWS}
@@ -264,7 +264,7 @@ implementation
 //{$R manifest.rc}
 
 uses osshowsysinfo
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
   //, osshowlog
 {$ENDIF};
 

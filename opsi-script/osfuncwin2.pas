@@ -27,10 +27,8 @@ uses
   Windows,
   osregistry,
   osfuncwin3,
-{$IFNDEF WIN64}
   DSiWin32,
   uCpuUsage,
-{$ENDIF WIN64}
   registry,
   oslog,
   JwaWinnt,
@@ -89,12 +87,12 @@ function getloggedonDomUser: string;
 //function GetLoggedInUserSID: string;
 function GetUserName_: string;
 function GetUserNameEx_: string;
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 function GetProcessActivityByPid(pid: DWORD): real;
 function GetProcessActivityByName(const exename: string; var found: boolean): real;
 function DeleteTemporaryLocalAdmin: boolean;
 function getWinlogonHandleForUser(const myuser: string; var myhandle: THandle): boolean;
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 
 
@@ -134,9 +132,7 @@ uses
 
   osfunc, osfuncwin, wispecfolder
 
-{$IFNDEF WIN64}
-  , oslocaladmin
-  {$ENDIF WIN64};
+  , oslocaladmin;
 
 
 (*
@@ -1205,7 +1201,7 @@ var
   hProcess: THandle;
 begin
   Result := False;
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   if not DSiEnablePrivilege('SE_DEBUG_NAME') then
     Logdatei.Log(
       'Warning: Could not get SE_DEBUG_NAME Privelege to kill process -> will try with out',
@@ -1218,7 +1214,7 @@ begin
     Logdatei.Log('killed process with pid: ' + IntToStr(pid), LLDebug);
     CloseHandle(hProcess);
   end;// if hProcess <> 0 then begin
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
 end;// KillProcessbypid(pid: DWORD): Boolean;
 
 
@@ -1549,7 +1545,7 @@ begin
   end;
 end;
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 
 function DeleteTemporaryLocalAdmin: boolean;
 var
@@ -1662,7 +1658,7 @@ begin
   Logdatei.Log('current appdata is now: ' + GetAppDataPath, LLDebug2);
 end;
 
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 function OpenShellProcessInSessionToken(ProcessName: string;
   Sessionid: DWORD; Username: ansistring; horgToken: THandle;
@@ -2404,11 +2400,11 @@ begin
 end;
 *)
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 function getWinlogonHandleForUser(const myuser: string; var myhandle: THandle): boolean;
 var
-  myorgtoken: cardinal = 0;
-  myduptoken: cardinal = 0;
+  myorgtoken: THandle = 0;
+  myduptoken: THandle = 0;
 begin
   Result := False;
   if OpenShellProcessInSessionToken('explorer.exe', WTSGetActiveConsoleSessionId,
@@ -2467,7 +2463,7 @@ begin
   end;
 end;
 
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 
 function CreateHardLinkA(lpFileName: PChar; lpExistingFileName: PChar;
@@ -2522,13 +2518,13 @@ begin
   try
     // try api
     // get needed privilege
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     if not DSiEnablePrivilege('SeCreateSymbolicLinkPrivilege') then
     begin
       LogDatei.log('EnablePrivilege Error: ' + IntToStr(GetLastError) +
         ' (' + SysErrorMessage(GetLastError) + ')', LLError);
     end;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
     //next try
     if not SetProcessPrivilege('SeCreateSymbolicLinkPrivilege') then
     begin
@@ -2552,18 +2548,18 @@ begin
     if not Result then
     begin
       // plan B: try elevated process
-      {$IFDEF WIN32}
+      {$IFDEF WINDOWS}
       opsiSetupAdmin_runElevated := True;
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
       CmdLinePasStr := 'cmd.exe /c mklink "' + lpSymlinkFileName +
         '" "' + lpExistingFileName + '"';
       LogDatei.log('Missing Priviliges for API Call - start process elevated: ' +
         CmdLinePasStr, LLInfo);
       Result := StartProcess(CmdLinePasStr, SW_HIDE, False, False,
         False, False, True, traInvoker, '', 10, Report, ExitCode);
-      {$IFDEF WIN32}
+      {$IFDEF WINDOWS}
       opsiSetupAdmin_runElevated := False;
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
       (*
       LogDatei.log('Reading symlink via dir to reread the cache', LLInfo);
       Result := StartProcess('cmd.exe /c dir "' + lpSymlinkFileName+'"', SW_HIDE, False, False,

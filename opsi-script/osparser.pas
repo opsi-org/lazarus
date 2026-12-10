@@ -36,18 +36,16 @@ uses
   osswaudit,
   shlwapi,
   oswow64,
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   DSiWin32,
   osfuncwin2,
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   osfuncwin,
   wispecfolder,
   shlobj,
   VersionInfoX,
-  {$IFNDEF WIN64}
   osbackgroundinstall,
   oslocaladmin,
-  {$ENDIF WIN64}
   {$ENDIF}
   {$IFDEF UNIX}
   oslinmount,
@@ -6085,7 +6083,7 @@ begin
 end;
 
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 function TuibInstScript.doRegistryAllNTUserDats(const Sektion: TWorkSection;
   rfSelected: TRegistryFormat; const flag_force64: boolean): TSectionResult;
 var
@@ -6271,7 +6269,7 @@ begin
     Result := tsrExitProcess;
 end;
 
-{$ELSE WIN32}
+{$ELSE WINDOWS}
 function TuibInstScript.doRegistryAllNTUserDats(const Sektion: TWorkSection;
   rfSelected: TRegistryFormat; const flag_force64: boolean): TSectionResult;
 begin
@@ -6279,9 +6277,9 @@ begin
   Result := tsrExitProcess;
 end;
 
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 function TuibInstScript.doRegistryAllUsrClassDats(const Sektion: TWorkSection;
   rfSelected: TRegistryFormat; const flag_force64: boolean): TSectionResult;
 var
@@ -6467,7 +6465,7 @@ begin
     Result := tsrExitProcess;
 end;
 
-{$ELSE WIN32}
+{$ELSE WINDOWS}
 function TuibInstScript.doRegistryAllUsrClassDats(const Sektion: TWorkSection;
   rfSelected: TRegistryFormat; const flag_force64: boolean): TSectionResult;
 begin
@@ -6475,7 +6473,7 @@ begin
   Result := tsrExitProcess;
 end;
 
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 
 function TuibInstScript.doRegistryNTUserDat(const Sektion: TWorkSection;
@@ -9901,7 +9899,7 @@ begin
 
       else if LowerCase(Expressionstr) = 'delete_subfolder' then
       begin
-        {$IFDEF WIN32}
+        {$IFDEF WINDOWS}
         if not getString(Remaining, deletefoldername, Remaining, errorinfo, False)
         then
         begin
@@ -9934,7 +9932,7 @@ begin
         UibInstScript.reportError(Sektion, i, 'delete_subfolder',
           'is only defined for win32.');
         syntaxcheck := False;
-        {$ENDIF WIN32}
+        {$ENDIF WINDOWS}
       end
 
 
@@ -10025,7 +10023,7 @@ begin
               {$IFDEF UNIX}
               logdatei.log('Option icon_index is ignored at Linux', LLWarning);
               {$ENDIF UNIX}
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               if s = '' then
                 link_icon_index := 0
               else
@@ -10037,7 +10035,7 @@ begin
                   '"' + s + '" could not converted to an integer.');
               end;
               LogDatei.log_prog('link_icon_index: ' + s, LLDebug);
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
             end
 
             else if LowerCase(Expressionstr) = 'shortcut' then
@@ -10048,7 +10046,7 @@ begin
               {$IFDEF UNIX}
               logdatei.log('Option shurtcut is ignored at Linux', LLWarning);
               {$ENDIF UNIX}
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               if s = '' then
                 link_shortcut := 0
               else
@@ -10060,7 +10058,7 @@ begin
                   '"' + s + '" could not converted to a shortcut key.');
               end;
               LogDatei.log_prog('link_shortcut: ' + s, LLDebug);
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
             end
 
             else if LowerCase(Expressionstr) = 'window_state' then
@@ -10075,7 +10073,7 @@ begin
                 logdatei.log('Option window_state is ignored at Linux', LLWarning);
                 {$ENDIF UNIX}
               end;
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               if s = '' then
                 link_showwindow := 0
               else
@@ -10092,7 +10090,7 @@ begin
                     '"' + s + '" could not be converted to a window_state key.');
                 LogDatei.log_prog('link_showwindow: ' + s, LLDebug);
               end;
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
             end
 
             else if LowerCase(Expressionstr) = 'link_categories' then
@@ -10100,9 +10098,9 @@ begin
               if not getString(Remaining, s, Remaining, errorinfo, False)
               then
                 link_categories := Remaining;
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               logdatei.log('Option link_categories is ignored at WIN32', LLWarning);
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
             end
 
             else if LowerCase(Expressionstr) = 'end_link' then
@@ -10132,7 +10130,7 @@ begin
 
         if not testSyntax then
         begin
-          {$IFDEF WIN32}
+          {$IFDEF WINDOWS}
           if csidl_set then
           begin
             if syntaxCheck then
@@ -10149,7 +10147,7 @@ begin
                 link_icon_index, link_shortcut, link_showwindow);
             end;
           end;
-          {$ENDIF WIN32}
+          {$ENDIF WINDOWS}
           {$IFDEF UNIX}
           ShellLinks.MakeShellLink(link_name, link_target,
             link_paramstr, link_working_dir, link_icon_file,
@@ -10179,7 +10177,7 @@ begin
 
 
   // doLinkFolder main
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   //Install := TuibFileInstall.create;
   if runLoginScripts then
   begin
@@ -10199,7 +10197,7 @@ begin
   begin
     linkActionsMain(Sektion, self, testSyntax);
   end;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   {$IFDEF UNIX}
   begin
     linkActionsMain(Sektion, self, testSyntax);
@@ -10252,9 +10250,9 @@ begin
   end;
 
   runAs := traInvoker;
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   opsiSetupAdmin_runElevated := False;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   WaitSecs := 0;
   flag_force64 := False;
   GetWord(Remaining, expr, Remaining, WordDelimiterSet0);
@@ -10337,9 +10335,9 @@ begin
     begin
       onlyWindows := True;
       runAs := traInvoker;
-      {$IFDEF WIN32}
+      {$IFDEF WINDOWS}
       WaitConditions := WaitConditions + [ttpWaitForWindowVanished];
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
 
       if EvaluateString(Remaining, Remaining, ident, InfoSyntaxError) then
       begin
@@ -10841,7 +10839,7 @@ begin
       force64 := False;
 
     (*
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     if force64 then
       if not cmd64checked then
       begin
@@ -10905,7 +10903,7 @@ begin
         else
           LogDatei.log('no cmd64.exe - will use cmd.exe instead', LLError);
       end;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
     *)
 
     if (GetUibOsType(errorinfo) = tovLinux) or
@@ -11090,9 +11088,9 @@ begin
     goon := False;
     remaining := winstparam;
 
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     opsiSetupAdmin_runElevated := False;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
 
     if length(winstparam) > 0 then
       goon := True;
@@ -11849,10 +11847,10 @@ begin
       end
       else if lowercase(trim(expr)) = LowerCase(ParameterRunElevated) then
       begin
-        {$IFDEF WIN32}
+        {$IFDEF WINDOWS}
         opsiSetupAdmin_runElevated := True;
         LogDatei.log('Found Parameter: /runelevated .', LLDebug);
-        {$ENDIF WIN32}
+        {$ENDIF WINDOWS}
         runAs := traInvoker;
       end;
     end;
@@ -11964,7 +11962,7 @@ begin
       end;
       {$ENDIF WINDOWS}
 
-      {$IFDEF WIN32}
+      {$IFDEF WINDOWS}
 
       // allow the executing user access to the tmp file
       sysError := NO_ERROR;
@@ -11973,7 +11971,7 @@ begin
         LogDatei.log('Warning: could not modify tmp file permissions: ' +
           SysErrorMessage(sysError) + ' (' + IntToStr(sysError) + ')', LLWarning);
       end;
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
 
       {$IFDEF WINDOWS}
       Wow64FsRedirectionDisabled := False;
@@ -14637,7 +14635,7 @@ begin
       end;
     end
 
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     else if LowerCase(s) = LowerCase('getIpMacMap')
     //does not work (do 15.6.2012)
     then
@@ -14652,7 +14650,7 @@ begin
         end;
       end;
     end
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
 
     else if LowerCase(s) = LowerCase('getLocaleInfo') then
     begin
@@ -15988,10 +15986,6 @@ begin
             syntaxCheck := True;
             if not testSyntax then
             begin
-              {$IFDEF WIN64}
-              StringResult := '';
-              Logdatei.log('Error: Not implemented for winst64', LLerror);
-              {$ELSE}
               if isip(s1) then
                 StringResult := getMyIpByTarget(s1)
               else
@@ -16000,7 +15994,6 @@ begin
                 Logdatei.log('Error: ' + s1 +
                   ' is not a valid IPv4 Address', LLerror);
               end;
-              {$ENDIF}
             end;
           end;
     end
@@ -18646,7 +18639,7 @@ begin
           if Skip(')', r, r, InfoSyntaxError) then
           begin
             syntaxCheck := True;
-            {$IFDEF WIN32}
+            {$IFDEF WINDOWS}
             try
               if not testSyntax then
                 StringResult := StrSIDToName(s1);
@@ -18656,11 +18649,11 @@ begin
                 InfoSyntaxError := '"' + s1 + '" is not a valid sid string';
               end
             end;
-            {$ELSE WIN32}
+            {$ELSE WINDOWS}
             InfoSyntaxError := 'Only implemented for Windows32';
             StringResult := 'Error';
             LogDatei.log('Error: SidToName only implemented for Windows32', LLError);
-            {$ENDIF WIN32}
+            {$ENDIF WINDOWS}
           end;
     end
 
@@ -18671,7 +18664,7 @@ begin
           if Skip(')', r, r, InfoSyntaxError) then
           begin
             syntaxCheck := True;
-            {$IFDEF WIN32}
+            {$IFDEF WINDOWS}
             try
               if not testSyntax then
                 StringResult := GetLocalUserSidStr(s1);
@@ -18681,11 +18674,11 @@ begin
                 InfoSyntaxError := '"' + s1 + '" is not a valid sid string';
               end;
             end;
-            {$ELSE WIN32}
+            {$ELSE WINDOWS}
             InfoSyntaxError := 'Only implemented for Windows32';
             StringResult := 'Error';
             LogDatei.log('Error: NameToSID only implemented for Windows32', LLError);
-            {$ENDIF WIN32}
+            {$ENDIF WINDOWS}
           end;
     end
 
@@ -18944,7 +18937,7 @@ begin
             else
             begin
               SyntaxCheck := True;
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               if not testSyntax then
               begin
                 itemlist := TXStringlist.Create;
@@ -18982,12 +18975,12 @@ begin
                 end;
                 FreeAndNil(itemlist);
               end;
-              {$ELSE WIN32}
+              {$ELSE WINDOWS}
               InfoSyntaxError := 'Only implemented for WIN32';
               StringResult := 'Error';
               LogDatei.log('Error: GetRegistryStringValue* only implemented for WIN32',
                 LLError);
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
             end;
           end;
     end
@@ -21486,10 +21479,10 @@ begin
     runAs := traInvoker
   else if trimmed = LowerCase(ParameterRunElevated) then
   begin
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     opsiSetupAdmin_runElevated := True;
     LogDatei.log('Found Parameter: /runelevated .', LLDebug);
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
     runAs := traInvoker;
   end
   else if trimmed = LowerCase(ParameterRunAsLoggedOnUser) then
@@ -24935,7 +24928,6 @@ begin
                 then
                 begin
                   syntaxCheck := True;
-                  {$IFNDEF WIN64}
                   if not testSyntax then
                     if KillTask(Fname, Info) then
                     begin
@@ -24946,9 +24938,6 @@ begin
                       LogDatei.log('"' + Fname + '" could not be killed, ' +
                         info, LLWarning);
                     end;
-                  {$ELSE WIN64}
-                  LogDatei.Log('Not implemnted on win64', LLWarning);
-                  {$ENDIF WIN64}
                 end
                 else
                   ActionResult :=
@@ -25144,32 +25133,32 @@ begin
                   begin
                     syntaxCheck := True;
                     ActionResult := tsrPositive;
-                    {$IFDEF WIN32}
+                    {$IFDEF WINDOWS}
                     if not testSyntax then
                       if winBlockInput(True) then
                         LogDatei.log('Blocking Input', LLInfo)
                       else
                         LogDatei.log('Failed Blocking Input ...', LLWarning);
-                    {$ELSE WIN32}
+                    {$ELSE WINDOWS}
                     LogDatei.log('BlockInput is only implemented for Win32',
                       LLError);
-                    {$ENDIF WIN32}
+                    {$ENDIF WINDOWS}
                   end
 
                   else if UpperCase(Parameter) = UpperCase('False') then
                   begin
                     syntaxCheck := True;
                     ActionResult := tsrPositive;
-                    {$IFDEF WIN32}
+                    {$IFDEF WINDOWS}
                     if not testSyntax then
                       if winBlockInput(False) then
                         LogDatei.log('Unblocking Input', LLInfo)
                       else
                         LogDatei.log('Failed Unblocking Input ...', LLWarning);
-                    {$ELSE WIN32}
+                    {$ELSE WINDOWS}
                     LogDatei.log('BlockInput is only implemented for Win32',
                       LLError);
-                    {$ENDIF WIN32}
+                    {$ENDIF WINDOWS}
                   end;
                 end;
                 if not syntaxCheck then
@@ -25930,12 +25919,12 @@ begin
                 ;
 
               tsUpdateEnvironment:
-                {$IFDEF WIN32}
+                {$IFDEF WINDOWS}
               begin
                 if not testSyntax then
                   dummybool := updateEnvironment;
               end
-                {$ENDIF WIN32}
+                {$ENDIF WINDOWS}
                 ;
 
               tsLoadProductProperties:
@@ -26374,7 +26363,7 @@ begin
 
               tsLinkFolder:
               begin
-                //{$IFDEF WIN32}
+                //{$IFDEF WINDOWS}
                 logdatei.log('Execution of: ' + ArbeitsSektion.Name +
                   ' ' + Remaining, LLNotice);
                 if Remaining = '' then
@@ -26393,9 +26382,9 @@ begin
                     doLinkFolderActions(ArbeitsSektion, False);
                   end;
                 end;
-                //{$ELSE WIN32}
+                //{$ELSE WINDOWS}
                 //logdatei.log('Linkfolder sections are not implemented for Linux right now', LLWarning);
-                //{$ENDIF WIN32}
+                //{$ENDIF WINDOWS}
               end;
 
 
@@ -26406,7 +26395,7 @@ begin
                   parseAndCallWinbatch(ArbeitsSektion, Remaining, linecounter, output);
               end;
 
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               tsStayWhileWindowOpen:
               begin
                 SyntaxCheck := False;
@@ -26426,7 +26415,7 @@ begin
                   ActionResult :=
                     reportError(Sektion, linecounter, Expressionstr, InfoSyntaxError);
               end;
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
 
               tsShellInAnIcon, tsShellBatchFile, tsDosInAnIcon,
               tsDosBatchFile, tsShellScript:
@@ -26478,7 +26467,7 @@ begin
                   ActionResult := doDDEwithProgman(ArbeitsSektion, Remaining, False);
               end;
 
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               tsAddConnection:
               begin
                 syntaxCheck := True;
@@ -26503,7 +26492,7 @@ begin
                   ActionResult :=
                     reportError(Sektion, linecounter, Expressionstr, InfoSyntaxError);
               end;
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
 
               tsDefineVar:
               begin
@@ -27555,11 +27544,11 @@ begin
         [mrOk]);
       {$ENDIF GUI}
     end;
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     if opsiSetupAdmin_created then
       if DeleteTemporaryLocalAdmin then
         LogDatei.log('Temporary Local Admin deleted', LLDebug2);
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
     if Logdatei.LogLevel < LLconfidential then
     begin
       deleteTempBatFiles('');
@@ -27578,10 +27567,10 @@ begin
     scriptdeferstate := script.Deferred;
     scriptexitstate := script.ExitByCommand;
 
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     // Unblock Input
     winBlockInput(False);
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
 
     try
       Script.Free;

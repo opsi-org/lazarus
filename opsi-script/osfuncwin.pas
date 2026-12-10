@@ -19,9 +19,7 @@ uses
   osfunc,
   ostxstringlist,
   Windows,
-{$IFNDEF WIN64}
   DSiWin32,
-{$ENDIF WIN64}
 {$IFDEF GUI}
   Forms,
   Graphics,

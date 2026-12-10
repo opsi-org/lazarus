@@ -49,14 +49,14 @@ uses
   osfuncwin2,
   osfuncwin3,
   oswmi,
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
   osregistry,
   DSiWin32,
   oslocaladmin,
   packdefs,
   zipinter,
   //uCpuUsage,
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
   //unitImpersonator,
   (* for infozip  *)
 
@@ -133,7 +133,7 @@ type
   tbytearray = array [0..BytesarrayLength] of byte;
 
   FileNameStr = string;
-{$IFNDEF  WIN32}
+{$IFNDEF WINDOWS}
   TRunAs = (traPcpatch, traInvoker, traAdmin, traAdminProfile, traAdminProfileExplorer,
     traAdminProfileImpersonate, traAdminProfileImpersonateExplorer, traLoggedOnUser);
 {$ENDIF}
@@ -477,14 +477,12 @@ function GetNetDrive(const pathname: string): string;
 
 
 
-{$IFNDEF WIN64}
 function KillTask(ExeFileName: string; var info: string): boolean;
-{$ENDIF WIN64}
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 function SetFilePermissionForRunAs(filename: string; runas: TRunAs;
   var errorCode: DWORD): boolean;
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 function StartProcess(CmdLinePasStr: string; ShowWindowFlag: integer;
   WaitForReturn: boolean; WaitForWindowVanished: boolean;
@@ -830,11 +828,11 @@ end;
 function getProfilesDirList: TStringList;
 begin
   {$IFDEF WINDOWS}
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   Result := getProfilesDirListWin;
-  {$ELSE WIN32}
+  {$ELSE WINDOWS}
   Result := TStringList.Create;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   {$ENDIF WINDOWS}
   {$IFDEF LINUX}
   Result := getProfilesDirListLin;
@@ -1321,7 +1319,6 @@ end;
 
 {$ENDIF WINDOWS}
 
-{$IFNDEF WIN64}
 function KillTask(ExeFileName: string; var info: string): boolean;
 var
   stopped, found: integer;
@@ -1373,14 +1370,13 @@ begin
   {$ENDIF WINDOWS}
 end;
 
-{$ENDIF WIN64}
 
 function getProcessList: TStringList;
 begin
   {$IFDEF WINDOWS}
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   Result := getWinProcessList;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   {$ENDIF WINDOWS}
   {$IFDEF LINUX}
   Result := getLinProcessList;
@@ -1394,9 +1390,9 @@ end;
 function getProcessListWithPath: TStringList;
 begin
   {$IFDEF WINDOWS}
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   Result := getWinProcessListWithPath;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   {$ENDIF WINDOWS}
   {$IFDEF LINUX}
   // Result := getLinProcessListWithPath;
@@ -1513,7 +1509,7 @@ end;
 
 {$ENDIF WINDOWS}
 
-{$IFDEF WIN32}//ToDo: Ask Detlef why this works not for winst64 e.g.IFDEF WINDOWS
+{$IFDEF WINDOWS}//ToDo: Ask Detlef why this works not for winst64 e.g.IFDEF WINDOWS
 function SetFilePermissionForRunAs(filename: string; runas: TRunAs;
   var errorCode: DWORD): boolean;
 
@@ -1881,7 +1877,7 @@ begin
     end;
 end;}
 
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 {$IFDEF WINDOWS}
 function StartProcess_se(CmdLinePasStr: string; ShowWindowFlag: integer;
@@ -2614,7 +2610,7 @@ end;
 {$ENDIF WINDOWS}
 
 
-{$IFDEF WIN32}
+{$IFDEF WINDOWS}
 function ReadPipe(var Buffer: string; var hReadPipe: THandle;
   var BytesRead: longword; var output: TXStringList; showoutput: boolean): boolean;
 var
@@ -4086,7 +4082,7 @@ begin
   end;
 end;
 
-{$ENDIF WIN32}
+{$ENDIF WINDOWS}
 
 
 function StartProcess(CmdLinePasStr: string; ShowWindowFlag: integer;
@@ -4196,12 +4192,12 @@ var
 
   dwThreadId: dword;
   sessionId: dword;
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   adminmode: Tadminmode;
   WTSGetActiveConsoleSessionId: function: DWord; stdcall;
   WTSQueryUserToken: function(SessionId: ULONG; var phToken: THandle): BOOL; stdcall;
   myduptoken, mytoken: THandle;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
 
   showoutput: boolean;
 const
@@ -4295,17 +4291,7 @@ begin
     WaitForProcessEnding, waitsecsAsTimeout, Ident, WaitSecs, Report,
     ExitCode, catchout, output);
   {$ENDIF UNIX}
-  {$IFDEF WIN64}
-  // we start as Invoker
-  // we assume that this is a executable
-  // we try it via createprocess (Tprocess)
-  LogDatei.log('Start process as invoker.', LLInfo);
-  Result := StartProcess_cp(CmdLinePasStr, ShowWindowFlag, showoutput,
-    WaitForReturn, WaitForWindowVanished, WaitForWindowAppearing,
-    WaitForProcessEnding, waitsecsAsTimeout, Ident, WaitSecs, Report,
-    ExitCode, catchout, output);
-  {$ENDIF WIN64}
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   ext := ExtractFileExt(filename);
   if FileExists(filename) and not ((LowerCase(ext) = '.exe') or
     (LowerCase(ext) = '.com')) then
@@ -4466,7 +4452,7 @@ begin
       end;
     end;
   end;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
 
   {$IFDEF GUI}
   if showoutput then
@@ -4960,13 +4946,9 @@ end;
 
 function runningAsAdmin: boolean;
 begin
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   Result := DSiIsAdmin;
-  {$ENDIF WIN32}
-  {$IFDEF WIN64}
-  // not implemented
-  Result := False;
-  {$ENDIF WIN64}
+  {$ENDIF WINDOWS}
   {$IFDEF UNIX}
   Result := False;
   if FpGeteuid = 0 then
@@ -4981,7 +4963,7 @@ var
   dom: string = '';
 begin
   {$IFDEF WINDOWS}
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   if usercontext = '' then
   begin
     // we have no usercontext so let us try to find out
@@ -5012,9 +4994,9 @@ begin
 
     Result := user;
   end;
-  {$ELSE WIN32}
+  {$ELSE WINDOWS}
   Result := user;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   {$ENDIF WINDOWS}
   {$IFDEF LINUX}
   //Result := execShellCall('who | awk ''{print $1}'' | uniq','sysnative');
@@ -7841,7 +7823,7 @@ begin
       new + ' Error: ' + SysErrorMessage(fpgeterrno), LLerror);
   end;
   {$ENDIF LINUX}
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   exitbool := winCreateHardLink(new, exist, nil);
   if exitbool then
     Result := True
@@ -7852,7 +7834,7 @@ begin
       new + ' Error: ' + removeLineBreaks(SysErrorMessage(GetLastError)) +
       ' (' + SysErrorMessage(GetLastError) + ')', LLerror);
   end;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   StrDispose(exist);
   StrDispose(new);
 
@@ -7898,7 +7880,7 @@ begin
       new + ' Error: ' + SysErrorMessage(fpgeterrno), LLerror);
   end;
   {$ENDIF LINUX}
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   if DirectoryExistsUTF8(existingfilename) then
     existisdir := 1
   else
@@ -7927,7 +7909,7 @@ begin
   end;
   *)
   end;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   //StrDispose(exist);
   //StrDispose(new);
 end;
@@ -8903,9 +8885,9 @@ var
   var FileFound: boolean; var cpSpecify: TcpSpecify; var RebootWanted: boolean);
 
   var
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     ZipFileName: tdirtype;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
     CompleteName, Extension, SourcePath, SourceFilemask, SourceName,
     TargetPath, TargetName: FileNameStr;
     PSourceName: PChar;
@@ -9052,7 +9034,7 @@ var
       end;
     end;
 
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     procedure HandleArchive(CompressMethod: TCompressMethod);
     var
       NumberOfExtractedFiles, fileI: integer;
@@ -9198,7 +9180,7 @@ var
       //freemem(PExtractTempDir);
     end;
 
-   {$ENDIF WIN32}
+   {$ENDIF WINDOWS}
 
   begin
     Recursion_Level := Recursion_Level + 1;
@@ -9301,7 +9283,7 @@ var
           {$ENDIF GUI}
           LogS := 'Source ' + SourceName;
           LogDatei.log(LogS, LLDebug);
-          //{$IFDEF WIN32}
+          //{$IFDEF WINDOWS}
           if cpSpecify and cpExtract = cpExtract then
           begin
             try
@@ -9333,7 +9315,7 @@ var
             *)
           end
           else
-            //{$ENDIF WIN32}
+            //{$ENDIF WINDOWS}
             LogDatei.log_prog('copy candidate: ' + SourceName +
               ' to: ' + TargetName, LLDebug2);
           ToCopyOrNotToCopy(SourceName, TargetName);
