@@ -6,7 +6,8 @@ variables:
       - "opsiscript"
       - "opsi_laz_gui_test"
       - "opsi_client_systray"
-    description: "Name of the lazarus project (name of .lpi, without the lpi extension)"
+      - "notifier"
+    description: "Name of the lazarus project (name of .lpi, without the lpi extension). notifier is opsi-notifier."
 
 stages:
   - init
@@ -31,6 +32,9 @@ workflow:
     - if: $PROJECT_NAME == "opsi_client_systray"
       variables:
         PROJECT_REPOSITORY_PATH: "helper/opsi-client-systray"
+    - if: $PROJECT_NAME == "notifier"
+      variables:
+        PROJECT_REPOSITORY_PATH: "helper/notifier"
 
 #**********************************************#
 #  Get the binary version from the             # 
@@ -511,6 +515,198 @@ binaryindex:opsi-client-systray:macos:arm64:
   dependencies:
     - init:version
     - build:opsi-client-systray:macos:arm64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
+
+
+#***************************************#
+#  opsi-notifier pipeline               #
+#***************************************#
+.opsi-notifier_defaults:
+  rules:
+    - if: ($PROJECT_NAME != "notifier")
+      when: never
+    - if: $CI_COMMIT_TAG
+      when: always
+    - when: manual
+
+.build:opsi-notifier:
+  stage: build
+  dependencies:
+    - init:version
+  rules:
+    - !reference [.opsi-notifier_defaults, rules]
+  artifacts:
+    name: "opsi-notifier_${BINARY_VERSION}_${TARGET_OS}_${TARGET_ARCH}"
+    paths:
+      - $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/
+
+.build:opsi-notifier:windows:
+  extends: .build:opsi-notifier
+  tags:
+    - windows
+    - x64
+  script:
+    - $LAZ_PROJECT_FILE=Join-Path ${PROJECT_REPOSITORY_PATH}\  "${PROJECT_NAME}.lpi"
+    - echo "Compiling opsi-notifier for ${TARGET_OS} ${TARGET_ARCH}"
+    - C:\lazarus\lazbuild.exe $LAZ_PROJECT_FILE --build-all --build-mode="Release_${TARGET_OS}_${TARGET_ARCH}"
+
+.build:opsi-notifier:linux:
+  extends: .build:opsi-notifier
+  image: $OPSI_BUILDER_IMAGE
+  script:
+    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
+    - echo "Compiling opsi-notifier for ${TARGET_OS} ${TARGET_ARCH}"
+    - lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH}
+
+.build:opsi-notifier:macos:
+  extends: .build:opsi-notifier
+  script:
+    - LAZ_PROJECT_FILE=${PROJECT_REPOSITORY_PATH}/${PROJECT_NAME}.lpi
+    - echo "Compiling opsi-notifier for ${TARGET_OS} ${TARGET_ARCH}"
+    - /Applications/Lazarus/lazbuild $LAZ_PROJECT_FILE --build-all --build-mode=Release_${TARGET_OS}_${TARGET_ARCH} --ws=cocoa
+
+build:opsi-notifier:windows:x86:
+  extends: .build:opsi-notifier:windows
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x86
+
+build:opsi-notifier:windows:x64:
+  extends: .build:opsi-notifier:windows
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x64
+
+build:opsi-notifier:linux:x64:
+  extends: .build:opsi-notifier:linux
+  tags:
+    - docker
+    - x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+
+build:opsi-notifier:linux:arm64:
+  extends: .build:opsi-notifier:linux
+  tags:
+    - docker
+    - arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+
+build:opsi-notifier:macos:x64:
+  extends: .build:opsi-notifier:macos
+  tags:
+    - macos
+    - x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
+
+build:opsi-notifier:macos:arm64:
+  extends: .build:opsi-notifier:macos
+  tags:
+    - macos
+    - arm64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
+
+# The client agents expect the archive to contain the directory opsi-notifier with the
+# executable and the directory notifier.d (opsi-notifier/opsi-notifier, opsi-notifier/notifier.d/*).
+# The binaryindex job collects these files and uploads the directory.
+.binaryindex:opsi-notifier:collect:
+  script:
+    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
+    - opsi-dev-cli self upgrade
+    - cd $PROJECT_REPOSITORY_PATH
+    - rm -rf upload
+    - mkdir -p upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier
+    - cp compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/${BINARY_FILE} upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier/
+    - cp -r notifier.d upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier/
+    - ls -lahR upload
+
+.binaryindex:opsi-notifier:push:
+  script:
+    - opsi-dev-cli -l info binary push upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier --product opsi-notifier --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+
+.binaryindex:opsi-notifier:
+  stage: binaryindex
+  image: $OPSI_BUILDER_IMAGE
+  tags:
+    - docker
+    - x64
+  variables:
+    BINARY_FILE: "opsi-notifier"
+  rules:
+    - !reference [.opsi-notifier_defaults, rules]
+  script:
+    - !reference [.binaryindex:opsi-notifier:collect, script]
+    - !reference [.binaryindex:opsi-notifier:push, script]
+
+.binaryindex:opsi-notifier:windows:
+  extends: .binaryindex:opsi-notifier
+  variables:
+    BINARY_FILE: "opsi-notifier.exe"
+  script:
+    - !reference [.binaryindex:opsi-notifier:collect, script]
+    - opsi-dev-cli -l info signserver sign upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier/${BINARY_FILE}
+    #- opsi-dev-cli -l info virustotal check upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier/${BINARY_FILE} --allow-detections=10
+    - !reference [.binaryindex:opsi-notifier:push, script]
+
+binaryindex:opsi-notifier:windows:x86:
+  extends: .binaryindex:opsi-notifier:windows
+  dependencies:
+    - init:version
+    - build:opsi-notifier:windows:x86
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x86
+
+binaryindex:opsi-notifier:windows:x64:
+  extends: .binaryindex:opsi-notifier:windows
+  dependencies:
+    - init:version
+    - build:opsi-notifier:windows:x64
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x64
+
+binaryindex:opsi-notifier:linux:x64:
+  extends: .binaryindex:opsi-notifier
+  dependencies:
+    - init:version
+    - build:opsi-notifier:linux:x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+
+binaryindex:opsi-notifier:linux:arm64:
+  extends: .binaryindex:opsi-notifier
+  dependencies:
+    - init:version
+    - build:opsi-notifier:linux:arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+
+binaryindex:opsi-notifier:macos:x64:
+  extends: .binaryindex:opsi-notifier
+  dependencies:
+    - init:version
+    - build:opsi-notifier:macos:x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
+
+binaryindex:opsi-notifier:macos:arm64:
+  extends: .binaryindex:opsi-notifier
+  dependencies:
+    - init:version
+    - build:opsi-notifier:macos:arm64
   variables:
     TARGET_OS: macos
     TARGET_ARCH: arm64

@@ -1,4 +1,11 @@
 [changelog]
+opsi-notifier  4.3.3.2
+
+  * Build for Windows x64, Linux arm64 and macOS arm64 in addition to
+    Windows x86, Linux x64 and macOS x64.
+  * The version now follows the 4.3.x line of the binaryindex.
+    The last binaryindex version before this was 4.3.3.1.
+
 opsi-notifier  4.2.0.11
 
   * Position automatic layouts within the primary monitor's work area,
