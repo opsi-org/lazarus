@@ -46,7 +46,11 @@ uses
   ostxstringlist,
   LAZUTF8,
   lazfileutils,
-  Process;
+  Process,
+  JwaLmAccess,
+  JwaLmCons,
+  JwaLmErr,
+  ostlhelp32;
 
 //JclSecurity,
 //JclWin32;
@@ -449,7 +453,7 @@ end; { TDSiRegistry.DSiGetUserNameEx }
 function WinGetSidStr(Sid: PSid): string;
 var
   SidToStr: TConvertSidToStringSidA;
-  h: longword;
+  h: HMODULE;
   Buf: array [0..MAX_PATH - 1] of char;
   p: pansichar;
 begin
@@ -464,7 +468,7 @@ begin
         if SidToStr(Sid, p) then
           Result := '[' + string(p) + ']';
 
-        LocalFree(longword(p));
+        LocalFree(HLOCAL(p));
       end;
     finally
       FreeLibrary(h);
@@ -1465,7 +1469,7 @@ begin
   end;
 
   if Assigned(Sid) then
-    LocalFree(DWORD(Sid));
+    LocalFree(HLOCAL(Sid));
 end;
 
 //http://www.delphi-forum.de/topic_Name+der+Benutzergruppe+Administratoren+ermiltteln_56660,0.html
@@ -1500,7 +1504,7 @@ begin
       end;
     end;
     if Assigned(SID) then
-      LocalFree(DWORD(SID));
+      LocalFree(HLOCAL(SID));
     //result := err;
   end;
 end;

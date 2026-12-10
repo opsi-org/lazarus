@@ -9,6 +9,7 @@ uses
   {$IFDEF WINDOWS}
   Windows,
   jwatlhelp32,
+  ostlhelp32,
   {$ENDIF WINDOWS}
   {$IFDEF UNIX}
   baseunix,
@@ -261,7 +262,7 @@ var
   seccounter: integer;
   totalbytes: int64;
   seconds, hhword, ddword, mmword, msword: word;
-  handle: dword;
+  handle: PtrUInt;
   comparestr: string;
   winText: array [0..1024] of char;
   lengthvar: longint;

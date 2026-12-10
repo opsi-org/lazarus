@@ -13,6 +13,7 @@ uses
   {$IFDEF WINDOWS}
   Windows,
   JwaWindows,
+  ostlhelp32,
   lazutf8,
   {$ENDIF WINDOWS}
   {$IFDEF WIN32}

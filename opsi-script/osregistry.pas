@@ -222,7 +222,7 @@ begin
 
   while (total < cbdata) do
   begin
-    p := Pointer((DWord(p) + len + 1));
+    p := Pointer((PtrUInt(p) + len + 1));
     Text := Text + PChar(p) + #13#10;
     len := StrLen(PChar(p));
     total := total + len + 1;

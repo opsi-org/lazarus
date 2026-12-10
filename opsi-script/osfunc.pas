@@ -41,6 +41,7 @@ uses
   //JclBase,
   //JclSecurity,
   Windows,
+  ostlhelp32,
   ActiveX, (* zur Laufzeit von CoCreateInstance benoetigt *)
   winsock,
   //registry,
@@ -1691,7 +1692,7 @@ begin
 
         if Assigned(sid) then
           if doLocalFree then
-            LocalFree(DWORD(sid))
+            LocalFree(HLOCAL(sid))
           else
             FreeMem(sid, sidSize);
 
@@ -1699,7 +1700,7 @@ begin
           FreeMem(refDomain, refDomainSize);
 
         if Assigned(acl) then
-          LocalFree(DWORD(acl));
+          LocalFree(HLOCAL(acl));
       end;
     end;
 end;
@@ -1866,13 +1867,13 @@ begin
         errorCode := status;
         if Assigned(sid) then
           if doLocalFree then
-            LocalFree(DWORD(sid))
+            LocalFree(HLOCAL(sid))
           else
             FreeMem(sid, sidSize);
         if Assigned(refDomain) then
           FreeMem(refDomain, refDomainSize);
         if Assigned(acl) then
-          LocalFree(DWORD(acl));
+          LocalFree(HLOCAL(acl));
       end;
     end;
 end;}
