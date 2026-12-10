@@ -83,6 +83,7 @@ uses
   osinteractivegui,
   osshowsysinfo,
   {$ENDIF GUI}
+  oswow64,
   osmain;
 
 
@@ -120,6 +121,7 @@ var
 
 begin
   Result := True;
+  cmd := Wow64ResolveCommandLine(cmd);
   //lines.add ('start');
   sa.nLength := sizeof(sa);
   sa.lpSecurityDescriptor := nil;

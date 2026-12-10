@@ -13,13 +13,14 @@ uses
   LConvEncoding,
   osparserhelper,
   ostxstringlist,
+  oswow64,
   LAZUTF8;
 
 const
   BytesarrayLength = 5000;
   PATHSEPARATOR = PathDelim;
-  KEY_WOW64_64KEY = $0100;
-  KEY_WOW64_32KEY = $0200;
+  KEY_WOW64_64KEY = oswow64.KEY_WOW64_64KEY;
+  KEY_WOW64_32KEY = oswow64.KEY_WOW64_32KEY;
 
 type
   TuibRegDataType = (trdUnknown, trdDefaultString, trdString,
@@ -719,7 +720,7 @@ begin
   keyopened := False;
   baseindentlevel := LogDatei.LogLevel;
   force64 := False;
-  KeyOpenMode := KEY_ALL_ACCESS;
+  KeyOpenMode := KEY_ALL_ACCESS or KEY_WOW64_32KEY;
   LogDatei.log('Registry started with redirection (32 Bit)', LLdebug);
 end;
 

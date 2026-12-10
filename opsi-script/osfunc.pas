@@ -24,6 +24,7 @@ unit osfunc;
 interface
 
 uses
+  oswow64,
 {$IFDEF WINDOWS}
   oswinacl,
   JwaWindows,
@@ -555,6 +556,7 @@ function FileCopy
 
 function Is64BitSystem: boolean;
 function getOSArchitecture: string;
+function getOpsiScriptArchitecture: string;
 function runningAsAdmin: boolean;
 function isUefi: boolean;
 function isWinPE: boolean;
@@ -4208,6 +4210,9 @@ const
 
 begin
   params := '';
+  {$IFDEF WINDOWS}
+  CmdLinePasStr := Wow64ResolveCommandLine(CmdLinePasStr);
+  {$ENDIF WINDOWS}
 
   if CmdLinePasStr[1] = '"' then
   begin
@@ -4813,7 +4818,7 @@ begin
     tmp := opsiUnquoteStr(FileName, '"');
     tmp := opsiUnquoteStr(tmp, '''');
     {$IFDEF WINDOWS}
-    Result := ExpandFileNameUTF8(tmp);
+    Result := Wow64Path(ExpandFileNameUTF8(tmp));
     {$ENDIF WINDOWS}
     {$IFDEF UNIX}
     Result := CleanAndExpandFilename(tmp);
@@ -4840,6 +4845,24 @@ begin
   {$IFDEF UNIX}
   Result := Is64BitSystemLin;
   {$ENDIF LINUX}
+end;
+
+function getOpsiScriptArchitecture: string;
+begin
+  // architecture of the running opsi-script program, not of the operating system
+  {$IFDEF CPUX86_64}
+  Result := 'x86_64';
+  {$ELSE}
+  {$IFDEF CPUI386}
+  Result := 'x86_32';
+  {$ELSE}
+  {$IFDEF CPUAARCH64}
+  Result := 'arm_64';
+  {$ELSE}
+  Result := 'arm';
+  {$ENDIF}
+  {$ENDIF}
+  {$ENDIF}
 end;
 
 function getOSArchitecture: string;
@@ -7780,6 +7803,8 @@ var
   maxretry, retries: integer;
   ActionInfo: string;
 begin
+  existingfilename := Wow64Path(existingfilename);
+  newfilename := Wow64Path(newfilename);
   Result := False;
 
   exist := StrAlloc(length(existingfilename) + 1);
@@ -7844,6 +7869,8 @@ var
   ActionInfo: string;
   list1: TStringList;
 begin
+  existingfilename := Wow64Path(existingfilename);
+  newfilename := Wow64Path(newfilename);
   Result := False;
   //exist:=StrAlloc (length(existingfilename)+1);
   //new:=StrAlloc (length(newfilename)+1);
@@ -7919,6 +7946,8 @@ var
   exitbool: winbool;
 {$ENDIF WINDOWS}
 begin
+  existingfilename := Wow64Path(existingfilename);
+  newfilename := Wow64Path(newfilename);
   Result := False;
   //exist:=StrAlloc (length(existingfilename)+1);
   //new:=StrAlloc (length(newfilename)+1);
@@ -7990,6 +8019,8 @@ var
   exitbool: winbool;
 {$ENDIF WINDOWS}
 begin
+  existingdirname := Wow64Path(existingdirname);
+  newdirname := Wow64Path(newdirname);
   Result := False;
   //exist:=StrAlloc (length(existingfilename)+1);
   //new:=StrAlloc (length(newfilename)+1);
@@ -9453,7 +9484,8 @@ begin
   FileFound := False;
   Recursion_Level := -1;
   AllCopyRecursive
-  (Recursion_Level, SourceMask, Target, FileFound, cpSpecify, RebootWanted);
+  (Recursion_Level, Wow64Path(SourceMask), Wow64Path(Target), FileFound,
+    cpSpecify, RebootWanted);
 
   if CountModus = tccmCounting then
     NumberCounted := CopyCount.ActCount
@@ -9486,7 +9518,7 @@ var
 begin
   Result := True;
   try
-    exdirname := ExpandFileName(Dirname);
+    exdirname := ExpandFileName(Wow64Path(Dirname));
   except
     on e: Exception do
     begin
@@ -9808,7 +9840,7 @@ begin
     CompleteName := '';
   end
   else
-    CompleteName := Filename;
+    CompleteName := Wow64Path(Filename);
 
 
        {  if (FileGetAttr (CompleteName) and faDirectory = faDirectory)

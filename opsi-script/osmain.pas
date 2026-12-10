@@ -437,7 +437,7 @@ begin
   {$IFDEF WINDOWS}
   Result := True;
   try
-    regist := TRegistry.Create;
+    regist := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
     regist.RootKey := HKEY_LOCAL_MACHINE;
 
     if regist.openKey(opsiorggeneralkey, False) then
@@ -497,7 +497,7 @@ begin
   fromRegistry := True;
 
   try
-    regist := TRegistry.Create;
+    regist := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
     regist.RootKey := HKEY_LOCAL_MACHINE;
 
     if regist.openKey(opsiorggeneralkey, False) then
@@ -554,7 +554,7 @@ begin
   Result := True;
 {$IFDEF WINDOWS}
   try
-    regist := TRegistry.Create;
+    regist := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
     regist.RootKey := HKEY_LOCAL_MACHINE;
 
     Result := regist.openKey(opsiorgSyslogDKey, False);
@@ -2032,7 +2032,7 @@ var
   rkey: HKEY;
   RegLogfileOptions: TRegistry;
 begin
-  RegLogfileOptions := TRegistry.Create;
+  RegLogfileOptions := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
   with RegLogfileOptions do
   begin
     GetHKey(WinstRegHive, rkey);
@@ -2462,7 +2462,7 @@ begin
                   LLinfo);
               {$IFDEF WINDOWS}
                 opsiclientdconf :=
-                  getSpecialFolder(CSIDL_PROGRAM_FILES) +
+                  getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
                   '\opsi.org\opsi-client-agent\opsiclientd\opsiclientd.conf';
               {$ENDIF WINDOWS}
               {$IFDEF UNIX}
@@ -2718,7 +2718,7 @@ begin
                 //LogDatei.log('extremeErrorLevel is : '+IntToStr(extremeErrorLevel), LLDebug2);
                 //##LINUX
               {$IFDEF WINDOWS}
-                reg := TRegistry.Create;
+                reg := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
                 GetHKey(WinstRegHive, rkey);
                 reg.RootKey := rkey;
                 reg.OpenKey(WinstRegKey, True);
@@ -3619,7 +3619,7 @@ begin
   end
   else
   begin
-    regist := TRegistry.Create;
+    regist := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
     regist.RootKey := HKEY_LOCAL_MACHINE;
     if Regist.OpenKey('\SOFTWARE\opsi.org\preloginloader', False) then
       try
@@ -3633,7 +3633,7 @@ begin
 
 
   ShellIsExplorer := True;
-  regist := TRegistry.Create;
+  regist := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
   regist.RootKey := HKEY_LOCAL_MACHINE;
   if Regist.OpenKey('\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon', False) then
     if not (LowerCase(Regist.ReadString('Shell')) = 'explorer.exe') then

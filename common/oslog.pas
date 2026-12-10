@@ -590,7 +590,7 @@ var
     rkey: HKEY;
     RegLogFileOptions: TRegistry;
   begin
-    RegLogfileOptions := TRegistry.Create;
+    RegLogfileOptions := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
     with RegLogfileOptions do
     begin
       //get rkey from RegHive
@@ -2068,7 +2068,7 @@ begin
 {$IFDEF WINDOWS}
   Result := '';
   try
-    regist := TRegistry.Create;
+    regist := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
     regist.RootKey := HKEY_LOCAL_MACHINE;
 
     if regist.openKey('\SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName',

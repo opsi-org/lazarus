@@ -35,6 +35,7 @@ uses
   oswmi,
   osswaudit,
   shlwapi,
+  oswow64,
   {$IFDEF WIN32}
   DSiWin32,
   osfuncwin2,
@@ -2026,7 +2027,7 @@ begin
     saveIndent := Logdatei.LogSIndentLevel;
     {$IFDEF WINDOWS}
     // %ProgramFilesDir%, %ProgramFiles32Dir%
-    ValueToTake := getSpecialFolder(CSIDL_PROGRAM_FILES);
+    ValueToTake := getSpecialFolder(CSIDL_PROGRAM_FILESX86);
     LogDatei.LogSIndentLevel := saveIndent;
     Add('%ProgramFilesDir%='+ValueToTake);
     Add('%ProgramFiles32Dir%='+ValueToTake);
@@ -2205,7 +2206,7 @@ begin
 
     {$IFDEF WINDOWS}
     // %opsiScriptHelperPath%
-    ValueToTake := getSpecialFolder(CSIDL_PROGRAM_FILES) +
+    ValueToTake := getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
       '\opsi.org\opsiScriptHelper';
     Add('%opsiScriptHelperPath%='+ValueToTake);
 
@@ -4117,25 +4118,25 @@ begin
     patchHosts(HostsFilename, Result)
   else
   begin
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     if Is64BitSystem then
     begin
-      boolresult := DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+      boolresult := Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus);
       Wow64FsRedirectionDisabled := True;
     end
     else
       Wow64FsRedirectionDisabled := False;
-    {$ENDIF}
+    {$ENDIF WINDOWS}
     HostsLocation := DefaultHosts;
     if FileExists(HostsLocation) then
       patchHosts(HostsLocation, Result);
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     if Wow64FsRedirectionDisabled then
     begin
-      boolresult := DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+      boolresult := Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
       Wow64FsRedirectionDisabled := False;
     end;
-    {$ENDIF}
+    {$ENDIF WINDOWS}
 
   end;
 
@@ -5714,12 +5715,12 @@ begin
           // Workaround for RegDeleteKey 64 Bit problem
           //errorcode := RegDeleteKeyEx(mykey, PChar(keytoopen), KeyOpenMode,0);
           output := TXStringList.Create;
-          {$IFDEF WIN32}
-          if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+          {$IFDEF WINDOWS}
+          if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
             LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo)
           else
             LogDatei.log('Error: DisableWow64FsRedirection failed', LLError);
-          {$ENDIF WIN32}
+          {$ENDIF WINDOWS}
           //commandline := 'cmd64.exe /c "reg delete ""' + key_completepath + '"" /f"';
           commandline := '"' + GetWinSystemDirectory +
             '\cmd.exe" /c "reg delete ""' + key_completepath + '"" /f"';
@@ -5746,12 +5747,12 @@ begin
             LogDatei.log('', LLDebug);
             output.Free;
           end;
-          {$IFDEF WIN32}
-          dummybool := DSiRevertWow64FsRedirection(
+          {$IFDEF WINDOWS}
+          dummybool := Wow64RevertFsRedirection(
             oldDisableWow64FsRedirectionStatus);
           LogDatei.log('RevertWow64FsRedirection succeeded',
             LLinfo);
-          {$ENDIF WIN32}
+          {$ENDIF WINDOWS}
         end
         else // workaround
         begin
@@ -7165,7 +7166,7 @@ begin
             serviceurl := 'https://localhost:4441/opsiclientd';
             {$IFDEF WINDOWS}
             opsiclientd_conf :=
-              getSpecialFolder(CSIDL_PROGRAM_FILES) +
+              getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
               '\opsi.org\opsi-client-agent\opsiclientd\opsiclientd.conf';
             {$ENDIF WINDOWS}
             {$IFDEF UNIX}
@@ -9682,18 +9683,18 @@ begin
 
   Install := TuibFileInstall.Create;
 
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   // disable  critical-error-handler message box. (Drive not ready)
   //OldWinapiErrorMode := SetErrorMode(SEM_FAILCRITICALERRORS);
   if (0 < pos(lowercase(Parameter_64Bit), lowercase(CopyParameter))) or
     (0 < pos(lowercase(Parameter_SysNative), lowercase(CopyParameter))) then
   begin
-    boolresult := DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+    boolresult := Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus);
     Wow64FsRedirectionDisabled := True;
   end
   else
     Wow64FsRedirectionDisabled := False;
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
 
   if (0 < pos(lowercase(Parameter_AllNTUserProfiles), lowercase(CopyParameter))) or
     (0 < pos(lowercase(Parameter_AllUserProfiles), lowercase(CopyParameter))) or
@@ -9730,14 +9731,14 @@ begin
     if runLoginScripts then
       PresetDirectory := GetUserProfilePath;
     fileActionsMain(Sektion, presetdirectory);
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     //setErrorMode(OldWinapiErrorMode);
     if Wow64FsRedirectionDisabled then
     begin
-      boolresult := DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+      boolresult := Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
       Wow64FsRedirectionDisabled := False;
     end;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
   end;
 
   FreeAndNil(Install);
@@ -10418,7 +10419,7 @@ begin
       Remaining := '';
     end;
 
-    {$IFNDEF WIN32}
+    {$IFNDEF WINDOWS}
     if onlyWindows then
     begin
       LogDatei.log(expr + ' is only supported on Win32', LLerror);
@@ -10428,7 +10429,7 @@ begin
       break;
       *)
     end;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
 
     GetWord(Remaining, expr, Remaining, WordDelimiterSet0);
   end;
@@ -10474,16 +10475,16 @@ begin
 
     StartIndentLevel := LogDatei.LogSIndentLevel;
 
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     Wow64FsRedirectionDisabled := False;
     if flag_force64 then
     begin
-      boolresult := DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+      boolresult := Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus);
       Wow64FsRedirectionDisabled := True;
     end
     else
       Wow64FsRedirectionDisabled := False;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
 
     WaitForReturn := ttpWaitOnTerminate in WaitConditions;
 
@@ -10678,13 +10679,13 @@ from defines.inc
         end;
       end;
     end;
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     if Wow64FsRedirectionDisabled then
     begin
-      boolresult := DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+      boolresult := Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
       Wow64FsRedirectionDisabled := False;
     end;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
     finishSection(Sektion, OldNumberOfErrors, OldNumberOfWarnings,
       DiffNumberOfErrors, DiffNumberOfWarnings);
 
@@ -10850,7 +10851,7 @@ begin
           Logdatei.log(GetWinDirectory + '\cmd64.exe not found - try to get it',
             LLDebug2 + logleveloffset);
           try
-            if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+            if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
             begin
               LogDatei.log('DisableWow64FsRedirection succeeded',
                 LLinfo + logleveloffset);
@@ -10883,7 +10884,7 @@ begin
               else
                 LogDatei.log('could see: ' + GetWinSystemDirectory +
                   '\cmd.exe', LLError);
-              dummybool := DSiRevertWow64FsRedirection(
+              dummybool := Wow64RevertFsRedirection(
                 oldDisableWow64FsRedirectionStatus);
               LogDatei.log('RevertWow64FsRedirection succeeded',
                 LLinfo + logleveloffset);
@@ -10925,12 +10926,12 @@ begin
       *)
       if force64 then
       begin
-        {$IFDEF WIN32}
-        if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+        {$IFDEF WINDOWS}
+        if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
           LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo + logleveloffset)
         else
           LogDatei.log('Error: DisableWow64FsRedirection failed', LLError);
-        {$ENDIF WIN32}
+        {$ENDIF WINDOWS}
       end;
       FileName := '"' + GetWinSystemDirectory + '\cmd.exe"';
       Parameters := ' /C "' + command + '" ';
@@ -10985,12 +10986,12 @@ begin
     {$IFDEF WINDOWS}
     if force64 then
     begin
-      {$IFDEF WIN32}
-      dummybool := DSiRevertWow64FsRedirection(
+      {$IFDEF WINDOWS}
+      dummybool := Wow64RevertFsRedirection(
         oldDisableWow64FsRedirectionStatus);
       LogDatei.log('RevertWow64FsRedirection succeeded',
         LLinfo + logleveloffset);
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
     end;
     {$ENDIF WINDOWS}
   finally
@@ -11297,12 +11298,12 @@ begin
         {$IFDEF WINDOWS}
         if force64 then
         begin
-          {$IFDEF WIN32}
-          if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+          {$IFDEF WINDOWS}
+          if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
             LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo + logleveloffset)
           else
             LogDatei.log('Error: DisableWow64FsRedirection failed', LLError);
-          {$ENDIF WIN32}
+          {$ENDIF WINDOWS}
         end;
         FileName := '"' + GetWinSystemDirectory + '\cmd.exe"';
         // Quote tempfile only if contains spaces, only if not quoted parameters may be quoted
@@ -11423,12 +11424,12 @@ begin
     {$IFDEF WINDOWS}
     if force64 then
     begin
-      {$IFDEF WIN32}
-      dummybool := DSiRevertWow64FsRedirection(
+      {$IFDEF WINDOWS}
+      dummybool := Wow64RevertFsRedirection(
         oldDisableWow64FsRedirectionStatus);
       LogDatei.log('RevertWow64FsRedirection succeeded',
         LLinfo + logleveloffset);
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
     end;
     {$ENDIF WINDOWS}
   end;
@@ -11972,16 +11973,18 @@ begin
         LogDatei.log('Warning: could not modify tmp file permissions: ' +
           SysErrorMessage(sysError) + ' (' + IntToStr(sysError) + ')', LLWarning);
       end;
+      {$ENDIF WIN32}
 
+      {$IFDEF WINDOWS}
       Wow64FsRedirectionDisabled := False;
       if force64 then
       begin
-        boolresult := DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+        boolresult := Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus);
         Wow64FsRedirectionDisabled := True;
       end
       else
         Wow64FsRedirectionDisabled := False;
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
       {$IFDEF GUI}
       if AutoActivityDisplay then
         FBatchOberflaeche.SetElementVisible(True, eActivityBar); //showActivityBar(True);
@@ -12059,13 +12062,13 @@ begin
           LogDatei.log('Shell command produce no or empty output', LLDebug2);
       end;
 
-      {$IFDEF WIN32}
+      {$IFDEF WINDOWS}
       if Wow64FsRedirectionDisabled then
       begin
-        boolresult := DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+        boolresult := Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
         Wow64FsRedirectionDisabled := False;
       end;
-      {$ENDIF WIN32}
+      {$ENDIF WINDOWS}
     end;
     finishSection(Sektion, OldNumberOfErrors, OldNumberOfWarnings,
       DiffNumberOfErrors, DiffNumberOfWarnings);
@@ -13682,11 +13685,11 @@ begin
                   if Skip(',', r, r, InfoSyntaxError) then
                     if EvaluateString(r, r, s4, InfoSyntaxError) then
                     begin
-                      {$IFDEF WIN32}
+                      {$IFDEF WINDOWS}
                       if (lowercase(s4) = '64bit') or
                         (lowercase(s4) = 'sysnative') then
                       begin
-                        DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+                        Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus);
                         LogDatei.Log('Disable redirection to SysWOW64', LLInfo);
                       end
                       else
@@ -13695,7 +13698,7 @@ begin
                           ' Valid values are "64bit" or "SysNative". Redirection to SysWOW64 is still enabled.',
                           LLInfo);
                       end;
-                      {$ENDIF WIN32}
+                      {$ENDIF WINDOWS}
                     end;
                   if Skip(')', r, r, InfoSyntaxError) then
                   begin
@@ -13706,15 +13709,15 @@ begin
                         try
                           FindAllFiles(list, s1, s2, StrToBool(s3));
                         finally
-                          {$IFDEF WIN32}
+                          {$IFDEF WINDOWS}
                           if (lowercase(s4) = '64bit') or
                             (lowercase(s4) = 'sysnative') then
                           begin
-                            DSiRevertWow64FsRedirection(
+                            Wow64RevertFsRedirection(
                               oldDisableWow64FsRedirectionStatus);
                             LogDatei.Log('Revert redirection to SysWOW64', LLInfo);
                           end;
-                          {$ENDIF WIN32}
+                          {$ENDIF WINDOWS}
                         end;
                       except
                         on e: Exception do
@@ -14923,9 +14926,9 @@ begin
             {$IFDEF WINDOWS}
             if not testSyntax then
             begin
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               Wow64FsRedirectionDisabled := False;
-              if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+              if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
               begin
                 LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo);
                 Wow64FsRedirectionDisabled := True;
@@ -14935,9 +14938,9 @@ begin
                 Wow64FsRedirectionDisabled := False;
                 LogDatei.log('Error: DisableWow64FsRedirection failed', LLError);
               end;
-              {$ENDIF WIN32}
+              {$ENDIF WINDOWS}
           (*
-              if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+              if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
               begin
                 LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo);
           *)
@@ -14974,17 +14977,17 @@ begin
 
                 versionInfo.Free;
               end;
-              {$IFDEF WIN32}
+              {$IFDEF WINDOWS}
               if Wow64FsRedirectionDisabled then
               begin
                 boolresult :=
-                  DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+                  Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
                 Wow64FsRedirectionDisabled := False;
                 LogDatei.log('RevertWow64FsRedirection succeeded', LLinfo);
               end;
-              {$ENDIF}
+              {$ENDIF WINDOWS}
           (*
-                dummybool := DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+                dummybool := Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
                 LogDatei.log('RevertWow64FsRedirection succeeded', LLinfo);
                 *)
               (*
@@ -15018,9 +15021,9 @@ begin
               begin
                 LogDatei.log(
                   '  Starting getFileInfoMap (SysNative 64 Bit mode)...', LLInfo);
-                {$IFDEF WIN32}
+                {$IFDEF WINDOWS}
                 Wow64FsRedirectionDisabled := False;
-                if DSiDisableWow64FsRedirection(
+                if Wow64DisableFsRedirection(
                   oldDisableWow64FsRedirectionStatus) then
                 begin
                   LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo);
@@ -15031,9 +15034,9 @@ begin
                   Wow64FsRedirectionDisabled := False;
                   LogDatei.log('Error: DisableWow64FsRedirection failed', LLError);
                 end;
-                {$ENDIF WIN32}
+                {$ENDIF WINDOWS}
                  (*
-                if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+                if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
                 begin
                   LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo);
                  *)
@@ -15070,17 +15073,17 @@ begin
 
                   versionInfo.Free;
                 end;
-                {$IFDEF WIN32}
+                {$IFDEF WINDOWS}
                 if Wow64FsRedirectionDisabled then
                 begin
                   boolresult :=
-                    DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+                    Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
                   Wow64FsRedirectionDisabled := False;
                   LogDatei.log('RevertWow64FsRedirection succeeded', LLinfo);
                 end;
-                {$ENDIF}
+                {$ENDIF WINDOWS}
                   (*
-                  dummybool := DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+                  dummybool := Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
                   LogDatei.log('RevertWow64FsRedirection succeeded', LLinfo);
                 end
                 else
@@ -15711,6 +15714,13 @@ begin
       syntaxcheck := True;
       if not testSyntax then
         StringResult := getOSArchitecture;
+    end
+
+    else if LowerCase(s) = LowerCase('GetOpsiScriptArchitecture') then
+    begin
+      syntaxcheck := True;
+      if not testSyntax then
+        StringResult := getOpsiScriptArchitecture;
     end
 
 
@@ -19466,7 +19476,7 @@ var
   begin
     //s2 := TrimAndExpandFilename(s1);
     // call the osfunc.expandfilname to handle quotes
-    s2 := Trim(ExpandFilename(s1));
+    s2 := Trim(ExpandFilename(Wow64Path(s1)));
     LogDatei.log('  Starting query if file ' + s2 + ' exists ...', LLInfo);
     OldWinapiErrorMode := SetErrorMode(SEM_FAILCRITICALERRORS);
     try
@@ -19487,7 +19497,7 @@ var
     end;
   end;
 
-  {$IFDEF WIN32}
+  {$IFDEF WINDOWS}
   // function for FileExists64
   function handleFileExists64(s1: string): boolean;
   begin
@@ -19496,11 +19506,11 @@ var
     s2 := Trim(ExpandFilename(s1));
     LogDatei.log('  Starting query if file ' + s2 + ' exists (64 Bit mode)...', LLInfo);
     try
-      if DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+      if Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
       begin
         LogDatei.log('DisableWow64FsRedirection succeeded', LLinfo);
         Result := handleFileExists32(s1);
-        dummybool := DSiRevertWow64FsRedirection(
+        dummybool := Wow64RevertFsRedirection(
           oldDisableWow64FsRedirectionStatus);
         LogDatei.log('RevertWow64FsRedirection succeeded', LLinfo);
       end
@@ -19532,7 +19542,7 @@ var
     end;
   end;
 
-  {$ENDIF WIN32}
+  {$ENDIF WINDOWS}
   {$ENDIF WINDOWS}
 begin
   syntaxCheck := False;
@@ -19574,7 +19584,7 @@ begin
         if Skip(')', r, r, InfoSyntaxError) then
         begin
           Syntaxcheck := True;
-          {$IFDEF WIN32}
+          {$IFDEF WINDOWS}
           if not testSyntax then
           begin
             BooleanResult := handleFileExists64(s1);
@@ -19585,10 +19595,10 @@ begin
             end;
             //syntaxCheck := True;
           end;
-          {$ELSE WIN32}
+          {$ELSE WINDOWS}
           InfoSyntaxError := 'Only implemented for Windows32';
           LogDatei.log('Error: FileExists32 only implemented for Windows32', LLError);
-          {$ENDIF WIN32}
+          {$ENDIF WINDOWS}
         end;
   end
 
@@ -19599,7 +19609,7 @@ begin
         if Skip(')', r, r, InfoSyntaxError) then
         begin
           Syntaxcheck := True;
-          {$IFDEF WIN32}
+          {$IFDEF WINDOWS}
           if not testSyntax then
           begin
             BooleanResult := handleFileExistsSysNative(s1);
@@ -19610,10 +19620,10 @@ begin
             end;
             //syntaxCheck := True;
           end;
-          {$ELSE WIN32}
+          {$ELSE WINDOWS}
           InfoSyntaxError := 'Only implemented for Windows32';
           LogDatei.log('Error: FileExists32 only implemented for Windows32', LLError);
-          {$ENDIF WIN32}
+          {$ENDIF WINDOWS}
         end;
   end
 
@@ -19624,7 +19634,7 @@ begin
         if Skip(')', r, r, InfoSyntaxError) then
         begin
           Syntaxcheck := True;
-          {$IFDEF WIN32}
+          {$IFDEF WINDOWS}
           if not testSyntax then
           begin
             BooleanResult := handleFileExists32(s1);
@@ -19635,10 +19645,10 @@ begin
             end;
             //syntaxCheck := True;
           end;
-          {$ELSE WIN32}
+          {$ELSE WINDOWS}
           InfoSyntaxError := 'Only implemented for Windows32';
           LogDatei.log('Error: FileExists32 only implemented for Windows32', LLError);
-          {$ENDIF WIN32}
+          {$ENDIF WINDOWS}
         end;
   end
 
@@ -19689,7 +19699,7 @@ begin
         if Skip(',', tmpstr, tmpstr1, tmpstr3) then
           EvaluateString(tmpstr1, tmpstr2, s2, tmpstr3);
 
-    {$IFDEF WIN32}
+    {$IFDEF WINDOWS}
     if s2 = '' then
     begin
       // with 1 parameter
@@ -19739,7 +19749,7 @@ begin
         end;
       end;
     end;
-    {$ELSE WIN32}
+    {$ELSE WINDOWS}
     if s2 <> '' then
     begin
       Logdatei.log('Error: Second parameter is ignored in non Win32 bit opsi-script ',
@@ -19769,7 +19779,7 @@ begin
         end;
       end;
     end;
-    {$ENDIF WIN32}
+    {$ENDIF WINDOWS}
   end
 
   else if Skip('DirectoryExists', Input, r, sx) then
@@ -19823,12 +19833,12 @@ begin
       begin
         tmpstr := TrimAndExpandFilename(s1);
         LogDatei.log('Starting query if directory ' + tmpstr + ' exists ...', LLInfo);
-        {$IFDEF WIN32}
+        {$IFDEF WINDOWS}
         try
           tmpbool1 := True;
           if Is64BitSystem and tmpbool then
           begin
-            if not DSiDisableWow64FsRedirection(oldDisableWow64FsRedirectionStatus) then
+            if not Wow64DisableFsRedirection(oldDisableWow64FsRedirectionStatus) then
             begin
               LogDatei.log('Error: DisableWow64FsRedirection failed', LLError);
               BooleanResult := False;
@@ -19862,7 +19872,7 @@ begin
           end;
           if Is64BitSystem and tmpbool then
           begin
-            dummybool := DSiRevertWow64FsRedirection(oldDisableWow64FsRedirectionStatus);
+            dummybool := Wow64RevertFsRedirection(oldDisableWow64FsRedirectionStatus);
             LogDatei.log('RevertWow64FsRedirection succeeded', LLinfo);
           end;
         except
@@ -23312,7 +23322,7 @@ begin
                 begin
                   // search in %opsiScriptHelperPath%\lib
                   testincfilename :=
-                    getSpecialFolder(CSIDL_PROGRAM_FILES) +
+                    getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
                     '\opsi.org\opsiScriptHelper\lib' + PathDelim + FName;
                   if FileExistsUTF8(testincfilename) then
                   begin
@@ -23743,7 +23753,7 @@ begin
                     begin
                       // search in %opsiScriptHelperPath%\lib
                       testincfilename :=
-                        getSpecialFolder(CSIDL_PROGRAM_FILES) +
+                        getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
                         '\opsi.org\opsiScriptHelper\lib' + PathDelim + incfilename;
                       testincfilename := ExpandFilename(testincfilename);
                       LogDatei.log_prog('Looking for: ' + testincfilename, LLNotice);
@@ -24102,7 +24112,7 @@ begin
                     begin
                       // search in %opsiScriptHelperPath%\lib
                       testincfilename :=
-                        getSpecialFolder(CSIDL_PROGRAM_FILES) +
+                        getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
                         '\opsi.org\opsiScriptHelper\lib' + PathDelim + incfilename;
                       testincfilename := ExpandFilename(testincfilename);
                       LogDatei.log_prog('Looking for: ' + testincfilename, LLDebug2);
@@ -24312,7 +24322,7 @@ begin
                     begin
                       // search in %opsiScriptHelperPath%\lib
                       testincfilename :=
-                        getSpecialFolder(CSIDL_PROGRAM_FILES) +
+                        getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
                         '\opsi.org\opsiScriptHelper\lib' + PathDelim + incfilename;
                       testincfilename := ExpandFilename(testincfilename);
                       if FileExistsUTF8(testincfilename) then

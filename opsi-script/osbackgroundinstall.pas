@@ -138,7 +138,7 @@ begin
   serviceurl := 'https://localhost:4441/opsiclientd';
   {$IFDEF WINDOWS}
   opsiclientd_conf :=
-    getSpecialFolder(CSIDL_PROGRAM_FILES) +
+    getSpecialFolder(CSIDL_PROGRAM_FILESX86) +
     '\opsi.org\opsi-client-agent\opsiclientd\opsiclientd.conf';
   {$ENDIF WINDOWS}
   {$IFDEF UNIX}

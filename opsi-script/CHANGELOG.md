@@ -6,6 +6,12 @@ Each entry ends with the name of the person who made the change.
 
 ## [Unreleased]
 
+### New
+
+- New string function `GetOpsiScriptArchitecture`. It returns the architecture of the running
+  opsi-script program (`x86_32`, `x86_64`, `arm_64` or `arm`), in contrast to `GetOSArchitecture`,
+  which returns the architecture of the operating system. (Jan Schneider <j.schneider@uib.de>)
+
 ### Changed
 
 - The command line help (`--help`) now follows the usual Linux conventions: it shows usage,

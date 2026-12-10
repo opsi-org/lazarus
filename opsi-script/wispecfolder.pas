@@ -27,6 +27,7 @@ uses
   activex,
   comobj,
   registry,
+  oswow64,
   osfuncwin2,
 osfuncwin3,
 {$IFNDEF WIN64}
@@ -684,7 +685,7 @@ var
   end;
 
 begin
-  Reg := TRegistry.Create(KEY_READ);
+  Reg := TRegistry.Create(KEY_READ or KEY_WOW64_32KEY);
   try
     //Reg.RootKey := HKEY_USERS;
     //Reg.OpenKey(SID+'\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders', False);
@@ -755,7 +756,7 @@ var
   i: integer;
 
 begin
-  Reg := TRegistry.Create(KEY_READ);
+  Reg := TRegistry.Create(KEY_READ or KEY_WOW64_32KEY);
   try
     Reg.RootKey := HKEY_LOCAL_MACHINE;
     Reg.OpenKey('Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders', False);
@@ -862,7 +863,7 @@ begin
     if profiledir = '' then
     begin
       Logdatei.Log('Api Call GetProfilesDirectory failed: '+removeLineBreaks(SysErrorMessage(GetLastError)),LLWarning);
-      Reg := TRegistry.Create(KEY_READ);
+      Reg := TRegistry.Create(KEY_READ or KEY_WOW64_32KEY);
       Reg.RootKey := HKEY_LOCAL_MACHINE;
       Reg.OpenKey('SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList', False);
       profiledir :=  Reg.ReadString('ProfilesDirectory');

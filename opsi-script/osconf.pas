@@ -36,6 +36,7 @@ uses
   machoreader, // {needed for reading mac executables}
   {$ENDIF DARWIN}
 {$IFDEF WINDOWS}
+  oswow64,
   winpeimagereader, {need this for reading exe info}
   //VersionInfoX,
   Windows,
@@ -315,7 +316,7 @@ begin
 
     {$IFDEF WINDOWS}
     try
-      regist := TRegistry.Create;
+      regist := TRegistry.Create(KEY_ALL_ACCESS or KEY_WOW64_32KEY);
       regist.RootKey := HKEY_LOCAL_MACHINE;
 
       Result := regist.openKey(opsiorgshareinfokey, False);
