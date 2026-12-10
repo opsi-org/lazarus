@@ -1108,7 +1108,7 @@
         <PackageName Value="FCL"/>
       </Item3>
     </RequiredPackages>
-    <Units Count="81">
+    <Units Count="79">
       <Unit0>
         <Filename Value="opsiscript.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -1341,136 +1341,128 @@
         <IsPartOfProject Value="True"/>
       </Unit51>
       <Unit52>
-        <Filename Value="notarize_os.bash"/>
+        <Filename Value="info-os.plist"/>
         <IsPartOfProject Value="True"/>
       </Unit52>
       <Unit53>
-        <Filename Value="info-os.plist"/>
+        <Filename Value="info-osgui.plist"/>
         <IsPartOfProject Value="True"/>
       </Unit53>
       <Unit54>
-        <Filename Value="info-osgui.plist"/>
-        <IsPartOfProject Value="True"/>
-      </Unit54>
-      <Unit55>
-        <Filename Value="notarize_osgui.bash"/>
-        <IsPartOfProject Value="True"/>
-      </Unit55>
-      <Unit56>
         <Filename Value="osviewcontrol.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osViewControl"/>
-      </Unit56>
-      <Unit57>
+      </Unit54>
+      <Unit55>
         <Filename Value="osguicontrol.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osGUIControl"/>
-      </Unit57>
-      <Unit58>
+      </Unit55>
+      <Unit56>
         <Filename Value="ossimplewinbatchgui.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="SimpleWinBatchGUI"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="osSimpleWinBatchGUI"/>
+      </Unit56>
+      <Unit57>
+        <Filename Value="opsi-script.entitlements"/>
+        <IsPartOfProject Value="True"/>
+      </Unit57>
+      <Unit58>
+        <Filename Value="../common/osfuncunix.pas"/>
+        <IsPartOfProject Value="True"/>
       </Unit58>
       <Unit59>
-        <Filename Value="opsi-script.entitlements"/>
+        <Filename Value="../common/osfilehelper.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit59>
       <Unit60>
-        <Filename Value="../common/osfuncunix.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit60>
-      <Unit61>
-        <Filename Value="../common/osfilehelper.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit61>
-      <Unit62>
         <Filename Value="../external_libraries/synapse/ossslpaths.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osSSLPaths"/>
+      </Unit60>
+      <Unit61>
+        <Filename Value="osregistry.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit61>
+      <Unit62>
+        <Filename Value="../common/oswinacl.pas"/>
+        <IsPartOfProject Value="True"/>
       </Unit62>
       <Unit63>
-        <Filename Value="osregistry.pas"/>
+        <Filename Value="../common/osfuncmac.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit63>
       <Unit64>
-        <Filename Value="../common/oswinacl.pas"/>
+        <Filename Value="../common/oscertificates.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit64>
       <Unit65>
-        <Filename Value="../common/osfuncmac.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit65>
-      <Unit66>
-        <Filename Value="../common/oscertificates.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit66>
-      <Unit67>
         <Filename Value="../common/osevaluatebooleanfunctions.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osEvaluateBooleanFunctions"/>
-      </Unit67>
-      <Unit68>
+      </Unit65>
+      <Unit66>
         <Filename Value="osgetregistryfunctions.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osGetRegistryFunctions"/>
-      </Unit68>
-      <Unit69>
+      </Unit66>
+      <Unit67>
         <Filename Value="../common/osdoregistryfunctions.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osDoRegistryFunctions"/>
+      </Unit67>
+      <Unit68>
+        <Filename Value="../external_libraries/HashLib4Pascal/HashLib/src/Base/HlpHashFactory.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit68>
+      <Unit69>
+        <Filename Value="oshash.pas"/>
+        <IsPartOfProject Value="True"/>
       </Unit69>
       <Unit70>
-        <Filename Value="../external_libraries/HashLib4Pascal/HashLib/src/Base/HlpHashFactory.pas"/>
+        <Filename Value="osdefinedfunctions.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit70>
       <Unit71>
-        <Filename Value="oshash.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit71>
-      <Unit72>
-        <Filename Value="osdefinedfunctions.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit72>
-      <Unit73>
         <Filename Value="../common/custommessagebox.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="CustomMessageForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="CustomMessageBox"/>
-      </Unit73>
-      <Unit74>
+      </Unit71>
+      <Unit72>
         <Filename Value="osmeta.pas"/>
         <IsPartOfProject Value="True"/>
-      </Unit74>
-      <Unit75>
+      </Unit72>
+      <Unit73>
         <Filename Value="../common/ostoml.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osTOML"/>
+      </Unit73>
+      <Unit74>
+        <Filename Value="osbackgroundinstall.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit74>
+      <Unit75>
+        <Filename Value="backgroundinstall.txt"/>
+        <IsPartOfProject Value="True"/>
       </Unit75>
       <Unit76>
-        <Filename Value="osbackgroundinstall.pas"/>
+        <Filename Value="osbglistwinuser.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit76>
       <Unit77>
-        <Filename Value="backgroundinstall.txt"/>
+        <Filename Value="oswinandproclist.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit77>
       <Unit78>
-        <Filename Value="osbglistwinuser.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit78>
-      <Unit79>
-        <Filename Value="oswinandproclist.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit79>
-      <Unit80>
         <Filename Value="oscliparams.pas"/>
         <IsPartOfProject Value="True"/>
-      </Unit80>
+      </Unit78>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
