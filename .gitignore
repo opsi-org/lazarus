@@ -60,3 +60,6 @@ helper/notifier/opsi-notifier
 
 # skin is copied from opsi-script/skin into the macOS bundle at build time
 /opsi-script/opsi-script.app/Contents/Resources/skin/
+
+# macOS
+.DS_Store
