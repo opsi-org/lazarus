@@ -542,7 +542,7 @@ build:opsi-client-systray:macos:arm64:
   variables:
     PRODUCT_NAME: "opsi-client-systray"
     SIGN_FILES: "opsi-client-systray"
-    SIGN_ENTITLEMENTS: "opsi-script.entitlements"
+    SIGN_ENTITLEMENTS: "opsi-client-systray.entitlements"
 
 sign:opsi-client-systray:macos:x64:
   extends:

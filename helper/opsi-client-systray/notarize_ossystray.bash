@@ -10,7 +10,7 @@ BUNDLE_ID=org.opsi.opsi-client-systray
 EXECUTABLE_NAME=opsi-client-systray
 EXECUTABLE_DIR=`pwd`/${EXECUTABLE_NAME}.dir
 FULLPATHTOEXE=${EXECUTABLE_DIR}/${EXECUTABLE_NAME}
-ENTITLEMENTS="--entitlements opsi-script.entitlements"
+ENTITLEMENTS="--entitlements opsi-client-systray.entitlements"
 
 echo signature "$CODE_SIGN_SIGNATURE" 
 echo passwd $APP_SPECIFIC_PASSWORD
@@ -49,7 +49,7 @@ codesign -vvv --deep --strict $FULLPATHTOEXE
 exit
 
 #echo "Code signing .app..."
-#codesign -vvv --force --strict --options=runtime --entitlements opsi-script.entitlements --timestamp -s "$CODE_SIGN_SIGNATURE" $EXECUTABLE_DIR
+#codesign -vvv --force --strict --options=runtime --entitlements opsi-client-systray.entitlements --timestamp -s "$CODE_SIGN_SIGNATURE" $EXECUTABLE_DIR
 #codesign --verify --verbose --strict $EXECUTABLE_DIR
 #codesign -dv -r- $EXECUTABLE_DIR
 #codesign -vvv --deep --strict $EXECUTABLE_DIR
