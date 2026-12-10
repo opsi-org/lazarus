@@ -464,11 +464,13 @@ begin
       if @SidToStr <> nil then
       begin
         FillChar(Buf, SizeOf(Buf), 0);
+        p := nil;
 
         if SidToStr(Sid, p) then
+        begin
           Result := '[' + string(p) + ']';
-
-        LocalFree(HLOCAL(p));
+          LocalFree(HLOCAL(p));
+        end;
       end;
     finally
       FreeLibrary(h);
@@ -1682,11 +1684,12 @@ var
   FoundUserName, FoundDomain: ansistring;
 var
   Count: ULONG;
-  Luid: PLUID;
+  Luid: PLUID = nil; // buffer of the Lsa API, has to be freed unchanged
+  CurLuid: PLUID;
   myLuid: TLuid;
   dupUser, dupDomain: ansistring;
   Return: DWORD;
-  PSesDat: PSecurityLogonSessionData;
+  PSesDat: PSecurityLogonSessionData = nil;
   i: integer;
   sid: cardinal;
   SizeNeeded, SizeNeeded2: DWORD;
@@ -1708,11 +1711,13 @@ begin
     if (LsaNtStatusToWinError(LsaEnumerateLogonSessions(@Count, Luid)) = 0) then
     begin
       i := -1;
+      CurLuid := Luid;
       if Count > 0 then
         repeat
           Inc(i);
+          PSesDat := nil;
           // Prüfe auf mögliche Fehler (z.B. Access denied)
-          if LsaNtStatusToWinError(LsaGetLogonSessionData(Luid, PSesDat)) = 0 then
+          if LsaNtStatusToWinError(LsaGetLogonSessionData(CurLuid, PSesDat)) = 0 then
           begin
             // Prüfe, ob es sich um eine Konsolen- oder Remote-Anmeldung handelt
             if (PSesDat^.LogonType = Interactive) or
@@ -1774,15 +1779,15 @@ begin
               end;
             end;
           end;
-          Inc(Luid);
-          try
+          Inc(CurLuid);
+          if PSesDat <> nil then
             LSAFreeReturnBuffer(PSesDat);
-          except
-          end;
+          PSesDat := nil;
         until (i = Count - 1) or Result;
     end;
   finally
-    LSAFreeReturnBuffer(Luid);
+    if Luid <> nil then
+      LSAFreeReturnBuffer(Luid);
     //FreeLibrary(Wtsapi32Handle); FreeLibrary(Secur32Handle);
   end;
  (*

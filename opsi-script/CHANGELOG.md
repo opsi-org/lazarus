@@ -4,6 +4,12 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [unreleased]
+
+### Fixed
+
+- The 64-bit program crashed with exit code `0xC0000374` (heap corruption) when it was started as action processor by opsiclientd while a user was logged in. The list of logged-in users freed a pointer into the middle of the WTS session buffer instead of its start. A 32-bit process ignores such an invalid free, a 64-bit process terminates. The same defect was fixed in the search for the logon token of a user session, where the buffer of the Lsa API was freed after the pointer was advanced and the session data was freed even if it was not retrieved. Further pointers that were freed without being initialized are now set to `nil`. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.25.0] - 2026-12-10
 
 ### New

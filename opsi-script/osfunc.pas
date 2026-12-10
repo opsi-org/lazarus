@@ -1585,6 +1585,8 @@ begin
         procToken := INVALID_HANDLE_VALUE;
 
         sid := nil;
+        refDomain := nil;
+        acl := nil;
 
         // Determine the SID of the user that the file will be run as
 

@@ -93,7 +93,8 @@ end;
 
 function getLoggedInUserList(activeonly : boolean = false): TStringList;
 var
-  pSessionInfo: PWtsSessionInfoW; //A pointer to an array of WTS_SESSION_INFO structures that represent the retrieved sessions. To free the returned buffer, call the WTSFreeMemory function.
+  pSessionInfo: PWtsSessionInfoW = nil; //A pointer to an array of WTS_SESSION_INFO structures that represent the retrieved sessions. To free the returned buffer, call the WTSFreeMemory function.
+  pSession: PWtsSessionInfoW; // walks through the array, pSessionInfo stays the pointer to free
   Count: DWord; //number of WTS_SESSION_INFO structures returned in pSessionInfo
   WinStationName: string; //The WinStation name is a name that Windows associates with the session, for example, "services", "console", or "RDP-Tcp#0".
   State : TWTSConnectStateClass; //A value from the WTS_CONNECTSTATE_CLASS enumeration type that indicates the session's current connection state.
@@ -109,11 +110,12 @@ begin
       begin
         LogDatei.log_prog('WtsEnum: WtsEnumerateSessions success', LLnotice);
         LogDatei.log_prog('WtsEnum: Count=' + IntToStr(Count), LLnotice);
+        pSession := pSessionInfo;
         for i := 0 to Count - 1 do //loop through array of WTS_SESSION_INFO structures
         begin
-          SetString(WinStationName, pSessionInfo^.pWinStationName, lstrlenW(pSessionInfo^.pWinStationName));
-          SessionID := pSessionInfo^.SessionId;
-          State := pSessionInfo^.State;
+          SetString(WinStationName, pSession^.pWinStationName, lstrlenW(pSession^.pWinStationName));
+          SessionID := pSession^.SessionId;
+          State := pSession^.State;
           LogDatei.log_prog('WtsEnum: SessionID=' + IntToStr(SessionID), LLnotice);
           LogDatei.log_prog('WtsEnum: WinStationName=' + WinStationName, LLnotice);
           LogDatei.log_prog('WtsEnum: State=' + ConStateToStr(State), LLnotice);
@@ -127,7 +129,7 @@ begin
                 IntToStr(SessionID) + ')', LLDebug);
             end;
           end;
-          Inc(pSessionInfo); // next structure
+          Inc(pSession); // next structure
         end;
         LogDatei.log('Logged-in users: ' + IntToStr(Result.Count) +
           ' of ' + IntToStr(Count) + ' sessions', LLDebug);
@@ -141,7 +143,8 @@ begin
       end;
     end;
   finally
-    WtsFreeMemory(pSessionInfo);
+    if pSessionInfo <> nil then
+      WtsFreeMemory(pSessionInfo);
   end;
 end;
 
