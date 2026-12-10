@@ -36,11 +36,22 @@ In GitLab under `uib/lazarus` go to `Settings -> CI/CD -> Runners` and check tha
 - **Manually (for testing)**: In `GitLab`under `uib/lazarus` go to `Build -> Pipelines` (left side panel). Click there on the `blocked` pipline symbole in column "Status" and run the jobs manually or run the jobs manually direct under the column "Stages". 
 - **By tag (for release)**: Push the tag created in step 3 (`git push origin opsi-script_<version>`). Pipline should run automatically.
 
+The helper tools have their own version in their project file and are released in the same way, with a tag whose prefix selects the project. The pipeline starts automatically and builds only this project:
+
+| Tag | Project (`PROJECT_NAME`) | Project file |
+|---|---|---|
+| `opsi-script_<version>` | `opsiscript` | `opsi-script/opsiscript.lpi` |
+| `opsi-laz-gui-test_<version>` | `opsi_laz_gui_test` | `helper/opsi-laz-gui-test/opsi_laz_gui_test.lpi` |
+| `opsi-client-systray_<version>` | `opsi_client_systray` | `helper/opsi-client-systray/opsi_client_systray.lpi` |
+| `opsi-notifier_<version>` | `notifier` | `helper/notifier/notifier.lpi` |
+
+Set the version in the project file, in the plist for macOS (`Info.plist`, `info-ossyst.plist` or `info-opsi-notifier.plist`) and in the changelog of the project before you create the tag. Only for `opsi-script` the job `init:version` checks the version against the tag. The tag has to be on a commit that contains the tag rules in the `workflow` of `.gitlab-ci.yml`. For a different project or a test run, start the pipeline manually and choose `PROJECT_NAME`.
+
 
 # How to build a new opsi-script package
 
 1. (OPTIONAL) Build opsi-script helper tools if necessary (helper tools are listed in `lazarus/opsi-script/opsi-dev-tool.yml`):
-    - opsi-laz-gui-test: build binary with CI/CD (PROJECT_NAME = opsi_laz_gui_test) as described in step 5 `How to build a new opsi-script binary`
+    - opsi-laz-gui-test: build binary with CI/CD by the tag `opsi-laz-gui-test_<version>` (or run the pipeline manually with PROJECT_NAME = opsi_laz_gui_test) as described in step 5 `How to build a new opsi-script binary`
     - For all other tools actual there is no CI/CD available thus build tool manually.
 
 2. (OPTIONAL): Check/Update the versions in `lazarus/opsi-script/opsi-dev-tool.yml`

@@ -7,7 +7,7 @@ variables:
       - "opsi_laz_gui_test"
       - "opsi_client_systray"
       - "notifier"
-    description: "Name of the lazarus project (name of .lpi, without the lpi extension). notifier is opsi-notifier."
+    description: "Name of the lazarus project (name of .lpi, without the lpi extension). notifier is opsi-notifier. A tag opsi-script_*, opsi-laz-gui-test_*, opsi-client-systray_* or opsi-notifier_* selects the project itself."
 
 stages:
   - init
@@ -22,8 +22,27 @@ default:
   before_script:
     - echo "Execute this command before any 'script:' commands."
 
+# A tag selects the project by its prefix. The rules for the tags set PROJECT_NAME together
+# with the repository path, because the rules below do not see the changed PROJECT_NAME.
+# Without a tag, PROJECT_NAME is the variable above (default or chosen when the pipeline is run).
 workflow:
   rules:
+    - if: $CI_COMMIT_TAG =~ /^opsi-script_/
+      variables:
+        PROJECT_NAME: "opsiscript"
+        PROJECT_REPOSITORY_PATH: "opsi-script"
+    - if: $CI_COMMIT_TAG =~ /^opsi-laz-gui-test_/
+      variables:
+        PROJECT_NAME: "opsi_laz_gui_test"
+        PROJECT_REPOSITORY_PATH: "helper/opsi-laz-gui-test"
+    - if: $CI_COMMIT_TAG =~ /^opsi-client-systray_/
+      variables:
+        PROJECT_NAME: "opsi_client_systray"
+        PROJECT_REPOSITORY_PATH: "helper/opsi-client-systray"
+    - if: $CI_COMMIT_TAG =~ /^opsi-notifier_/
+      variables:
+        PROJECT_NAME: "notifier"
+        PROJECT_REPOSITORY_PATH: "helper/notifier"
     - if: $PROJECT_NAME == "opsiscript"
       variables:
         PROJECT_REPOSITORY_PATH: "opsi-script"
