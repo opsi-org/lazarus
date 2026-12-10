@@ -268,54 +268,114 @@ test:opsi-script:windows:x86:
     #- git clone opsi-script-test
 
 
-binaryindex:opsi-script:
+# The archive of a target contains the binaries built in the CI and the files pulled with
+# "binary pull --id <id>" (see opsi-script/opsi-dev-tool.yml). It is pushed as product opsi-script-bin.
+.binaryindex:opsi-script:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE
   tags:
     - docker
     - x64
+  rules:
+    - !reference [.opsi-script_defaults, rules]
+  script:
+    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
+    - opsi-dev-cli self upgrade
+    - cd opsi-script
+    - opsi-dev-cli -l info binary pull --id ${PULL_ID}
+    - |
+      set -e
+      staging=upload/${TARGET_OS}-${TARGET_ARCH}/opsi-script
+      mkdir -p ${staging}
+      for file in ${BINARY_FILES}; do
+        cp compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/${file} ${staging}
+      done
+    - ls -lah upload/${TARGET_OS}-${TARGET_ARCH}/opsi-script
+    - echo "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}" upload/${TARGET_OS}-${TARGET_ARCH}/opsi-script
+
+.binaryindex:opsi-script:windows:
+  extends: .binaryindex:opsi-script
+  variables:
+    TARGET_OS: windows
+  script:
+    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
+    - opsi-dev-cli self upgrade
+    - cd opsi-script
+    - opsi-dev-cli -l info binary pull --id shutdownexe-windows-${TARGET_ARCH}
+    - opsi-dev-cli -l info binary pull --id opsiwinstxmlplugin-windows-${TARGET_ARCH}
+    - cp compiler_out/binarys/windows-${TARGET_ARCH}/opsi-script.exe upload/windows-${TARGET_ARCH}/opsi-script
+    - opsi-dev-cli -l info signserver sign upload/windows-${TARGET_ARCH}/opsi-script/opsi-script.exe
+    - opsi-dev-cli -l info signserver sign upload/windows-${TARGET_ARCH}/opsi-script/shutdown.exe
+    - opsi-dev-cli -l info signserver sign upload/windows-${TARGET_ARCH}/opsi-script/opsiwinstxmlplugin.exe
+    #- opsi-dev-cli -l info virustotal check upload/windows-${TARGET_ARCH}/opsi-script/opsi-script.exe --allow-detections=10
+    - ls -lah upload/windows-${TARGET_ARCH}/opsi-script
+    - echo "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}" upload/windows-${TARGET_ARCH}/opsi-script
+
+.binaryindex:opsi-script:unix:
+  extends: .binaryindex:opsi-script
+  variables:
+    BINARY_FILES: "opsi-script opsi-script-gui"
+
+binaryindex:opsi-script:windows:x86:
+  extends: .binaryindex:opsi-script:windows
   dependencies:
     - init:version
     - build:opsi-script:windows:x86
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x86
+
+binaryindex:opsi-script:windows:x64:
+  extends: .binaryindex:opsi-script:windows
+  dependencies:
+    - init:version
     - build:opsi-script:windows:x64
+  variables:
+    TARGET_OS: windows
+    TARGET_ARCH: x64
+
+binaryindex:opsi-script:linux:x64:
+  extends: .binaryindex:opsi-script:unix
+  dependencies:
+    - init:version
     - build:opsi-script:linux:x64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: x64
+    PULL_ID: opsi-laz-gui-test-linux-x64
+
+binaryindex:opsi-script:linux:arm64:
+  extends: .binaryindex:opsi-script:unix
+  dependencies:
+    - init:version
     - build:opsi-script:linux:arm64
+  variables:
+    TARGET_OS: linux
+    TARGET_ARCH: arm64
+    PULL_ID: opsi-laz-gui-test-linux-arm64
+
+binaryindex:opsi-script:macos:x64:
+  extends: .binaryindex:opsi-script:unix
+  dependencies:
+    - init:version
     - sign:opsi-script:macos:x64
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: x64
+    PULL_ID: opsi-laz-gui-test-macos-x64
+
+binaryindex:opsi-script:macos:arm64:
+  extends: .binaryindex:opsi-script:unix
+  dependencies:
+    - init:version
     - sign:opsi-script:macos:arm64
-  rules: 
-    - !reference [.opsi-script_defaults, rules]
-  script:
-    - echo "deploy to binaryindex"
-    - opsi-dev-cli self upgrade
-    - rm -rf upload
-    - cd opsi-script
-    - opsi-dev-cli -l info binary pull
-    - mkdir -p upload/linux-arm64/opsi-script upload/macos-arm64/opsi-script
-    - cp compiler_out/binarys/windows-x86/opsi-script.exe upload/windows-x86/opsi-script
-    - cp compiler_out/binarys/windows-x64/opsi-script.exe upload/windows-x64/opsi-script
-    - cp compiler_out/binarys/linux-x64/opsi-script upload/linux-x64/opsi-script
-    - cp compiler_out/binarys/linux-x64/opsi-script-gui upload/linux-x64/opsi-script
-    - cp compiler_out/binarys/linux-arm64/opsi-script upload/linux-arm64/opsi-script
-    - cp compiler_out/binarys/linux-arm64/opsi-script-gui upload/linux-arm64/opsi-script
-    - cp compiler_out/binarys/macos-x64/opsi-script upload/macos-x64/opsi-script
-    - cp compiler_out/binarys/macos-x64/opsi-script-gui upload/macos-x64/opsi-script
-    - cp compiler_out/binarys/macos-arm64/opsi-script upload/macos-arm64/opsi-script
-    - cp compiler_out/binarys/macos-arm64/opsi-script-gui upload/macos-arm64/opsi-script
-    - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/opsi-script.exe
-    - opsi-dev-cli -l info signserver sign upload/windows-x64/opsi-script/opsi-script.exe
-    - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/shutdown.exe
-    - opsi-dev-cli -l info signserver sign upload/windows-x64/opsi-script/shutdown.exe
-    - opsi-dev-cli -l info signserver sign upload/windows-x86/opsi-script/opsiwinstxmlplugin.exe
-    - opsi-dev-cli -l info signserver sign upload/windows-x64/opsi-script/opsiwinstxmlplugin.exe
-    #- opsi-dev-cli -l info virustotal check upload/windows-x86/opsi-script/opsi-script.exe upload/windows-x64/opsi-script/opsi-script.exe --allow-detections=10
-    - ls -lah upload/*/opsi-script
-    - echo "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture x86 --version "${BINARY_VERSION}" upload/windows-x86/opsi-script
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture x64 --version "${BINARY_VERSION}" upload/windows-x64/opsi-script
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os linux --architecture x64 --version "${BINARY_VERSION}" upload/linux-x64/opsi-script
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os linux --architecture arm64 --version "${BINARY_VERSION}" upload/linux-arm64/opsi-script
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os macos --architecture x64 --version "${BINARY_VERSION}" upload/macos-x64/opsi-script
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os macos --architecture arm64 --version "${BINARY_VERSION}" upload/macos-arm64/opsi-script
+  variables:
+    TARGET_OS: macos
+    TARGET_ARCH: arm64
+    PULL_ID: opsi-laz-gui-test-macos-arm64
+
 
 #*********************************
 # opsi-laz-gui-test

@@ -7,35 +7,62 @@ project:
   maintainer: uib GmbH info@uib.de
   licenses: AGPL-3.0
 
-# The binaryindex job (.gitlab-ci.yml) pulls the files below, which are not built from this
-# repository, into the staging directories upload/<os>-<arch>/opsi-script. It adds the
-# binaries built in the CI and pushes each of these directories as product opsi-script-bin.
+# The binaryindex jobs (.gitlab-ci.yml) pull the files below, which are not built from this
+# repository, with "opsi-dev-cli binary pull --id <id>" into the staging directory
+# upload/<os>-<arch>/opsi-script. They add the binaries built in the CI and push the directory
+# as product opsi-script-bin. shutdown.exe and opsiwinstxmlplugin.exe exist only as x86 binaries
+# and are used for x86 and x64.
 pull-binaries:
-  - name: shutdownexe
+  - id: shutdownexe-windows-x86
+    name: shutdownexe
     server-type: binaryindex
     destination: upload/windows-x86/opsi-script
     extract: true
-    post-script:
-      - mkdir -p upload/windows-x64/opsi-script
-      - cp upload/windows-x86/opsi-script/shutdown.exe upload/windows-x64/opsi-script/
+    post-script: []
     os: windows
     architecture: x86
     version: 4.1.0.0
     branch: development
     server-url: http://binaryindex.uib.gmbh
-  - name: opsiwinstxmlplugin
+
+  - id: shutdownexe-windows-x64
+    name: shutdownexe
     server-type: binaryindex
-    destination: upload/windows-x86/opsi-script
+    destination: upload/windows-x64/opsi-script
     extract: true
-    post-script:
-      - mkdir -p upload/windows-x64/opsi-script
-      - cp upload/windows-x86/opsi-script/opsiwinstxmlplugin.exe upload/windows-x64/opsi-script/
+    post-script: []
     os: windows
     architecture: x86
     version: 4.1.0.0
     branch: development
     server-url: http://binaryindex.uib.gmbh
-  - name: opsi-laz-gui-test
+
+  - id: opsiwinstxmlplugin-windows-x86
+    name: opsiwinstxmlplugin
+    server-type: binaryindex
+    destination: upload/windows-x86/opsi-script
+    extract: true
+    post-script: []
+    os: windows
+    architecture: x86
+    version: 4.1.0.0
+    branch: development
+    server-url: http://binaryindex.uib.gmbh
+
+  - id: opsiwinstxmlplugin-windows-x64
+    name: opsiwinstxmlplugin
+    server-type: binaryindex
+    destination: upload/windows-x64/opsi-script
+    extract: true
+    post-script: []
+    os: windows
+    architecture: x86
+    version: 4.1.0.0
+    branch: development
+    server-url: http://binaryindex.uib.gmbh
+
+  - id: opsi-laz-gui-test-linux-x64
+    name: opsi-laz-gui-test
     server-type: binaryindex
     destination: upload/linux-x64/opsi-script
     extract: true
@@ -45,17 +72,9 @@ pull-binaries:
     version: 4.3.0.0
     branch: development
     server-url: http://binaryindex.uib.gmbh
-  - name: opsi-laz-gui-test
-    server-type: binaryindex
-    destination: upload/macos-x64/opsi-script
-    extract: true
-    post-script: []
-    os: macos
-    architecture: x64
-    version: 4.3.0.0
-    branch: development
-    server-url: http://binaryindex.uib.gmbh
-  - name: opsi-laz-gui-test
+
+  - id: opsi-laz-gui-test-linux-arm64
+    name: opsi-laz-gui-test
     server-type: binaryindex
     destination: upload/linux-arm64/opsi-script
     extract: true
@@ -65,7 +84,21 @@ pull-binaries:
     version: 4.3.0.0
     branch: development
     server-url: http://binaryindex.uib.gmbh
-  - name: opsi-laz-gui-test
+
+  - id: opsi-laz-gui-test-macos-x64
+    name: opsi-laz-gui-test
+    server-type: binaryindex
+    destination: upload/macos-x64/opsi-script
+    extract: true
+    post-script: []
+    os: macos
+    architecture: x64
+    version: 4.3.0.0
+    branch: development
+    server-url: http://binaryindex.uib.gmbh
+
+  - id: opsi-laz-gui-test-macos-arm64
+    name: opsi-laz-gui-test
     server-type: binaryindex
     destination: upload/macos-arm64/opsi-script
     extract: true

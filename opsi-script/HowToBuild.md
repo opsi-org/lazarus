@@ -13,7 +13,7 @@
 4. Check gitlab runners:
 In GitLab under `uib/lazarus` go to `Settings -> CI/CD -> Runners` and check that all runners for compiling opsi-script are online. The jobs select the runner by tag:
     - `windows` and `x64`: Windows (x86 and x64 are built on the same runner)
-    - `docker` and `x64`: Docker executor on x64, image `opsi-builder:deb9`. Runs the job `build:opsi-script:linux:x64` and the job `binaryindex:opsi-script`.
+    - `docker` and `x64`: Docker executor on x64, image `opsi-builder:deb9`. Runs the job `build:opsi-script:linux:x64` and the jobs `binaryindex:*`, which push one target each (for example `binaryindex:opsi-script:windows:x64`).
     - `docker` and `arm64`: Docker executor on arm64, image `opsi-builder:deb9`
     - `macos` and `x64`: macOS on Intel
     - `macos` and `arm64`: macOS on Apple Silicon
