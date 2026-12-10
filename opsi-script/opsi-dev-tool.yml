@@ -7,6 +7,9 @@ project:
   maintainer: uib GmbH info@uib.de
   licenses: AGPL-3.0
 
+# The binaryindex job (.gitlab-ci.yml) pulls the files below, which are not built from this
+# repository, into the staging directories upload/<os>-<arch>/opsi-script. It adds the
+# binaries built in the CI and pushes each of these directories as product opsi-script-bin.
 pull-binaries:
   - name: shutdownexe
     server-type: binaryindex
@@ -49,6 +52,26 @@ pull-binaries:
     post-script: []
     os: macos
     architecture: x64
+    version: 4.3.0.0
+    branch: development
+    server-url: http://binaryindex.uib.gmbh
+  - name: opsi-laz-gui-test
+    server-type: binaryindex
+    destination: upload/linux-arm64/opsi-script
+    extract: true
+    post-script: []
+    os: linux
+    architecture: arm64
+    version: 4.3.0.0
+    branch: development
+    server-url: http://binaryindex.uib.gmbh
+  - name: opsi-laz-gui-test
+    server-type: binaryindex
+    destination: upload/macos-arm64/opsi-script
+    extract: true
+    post-script: []
+    os: macos
+    architecture: arm64
     version: 4.3.0.0
     branch: development
     server-url: http://binaryindex.uib.gmbh
