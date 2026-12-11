@@ -4,6 +4,12 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [unreleased]
+
+### Fixed
+
+- The 64-bit program started `cmd.exe` and other programs from `\Windows\SysWOW64` on a 64-bit Windows without WOW64, for example a Windows PE. It now detects that there is no WOW64: it does not translate paths to `SysWOW64`, does not change the environment of started programs and logs `WOW64: not available`. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.25.1] - 2026-12-10
 
 ### Fixed

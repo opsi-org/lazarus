@@ -22,6 +22,11 @@ function Wow64RevertFsRedirection(const OldStatus: pointer): boolean;
 { True if paths are currently translated to the 32-bit view (64-bit build only). }
 function Wow64FsViewIs32: boolean;
 
+{ False on a 64-bit system without WOW64 (for example Windows PE without the
+  WOW64 component). There is no 32-bit view then: the 32-bit views are the native
+  views, nothing is translated and the environment is not changed. }
+function Wow64Available: boolean;
+
 { Resolve the program of a command line for the current view. The program is the
   first element of the command line, quoted or not. A path is translated like
   Wow64Path. A name without a path is searched like a 32-bit process does it. }
@@ -46,6 +51,7 @@ uses
 var
   WindowsDir: string = '';
   {$IFDEF WIN64}
+  HasWow64: boolean = True;
   FsViewIs32: boolean = True;
   NativeArch, NativePF, NativeCPF, X86PF, X86CPF: string;
   {$ENDIF WIN64}
@@ -97,7 +103,7 @@ end;
 // The environment of a 32-bit process on 64-bit Windows differs from the native one.
 procedure ApplyEnvironment(View32: boolean);
 begin
-  if (X86PF = '') or (NativeArch = '') then
+  if (not HasWow64) or (X86PF = '') or (NativeArch = '') then
     exit;
   if View32 then
   begin
@@ -169,6 +175,16 @@ begin
   Result := FsViewIs32;
   {$ELSE WIN64}
   Result := False;
+  {$ENDIF WIN64}
+end;
+
+function Wow64Available: boolean;
+begin
+  {$IFDEF WIN64}
+  Result := HasWow64;
+  {$ELSE WIN64}
+  // a 32-bit process cannot run without WOW64 on a 64-bit system
+  Result := True;
   {$ENDIF WIN64}
 end;
 
@@ -359,13 +375,37 @@ end;
 {$ENDIF WIN64}
 
 {$IFDEF WIN64}
+function DetectWow64: boolean;
+type
+  TGetSystemWow64DirectoryW = function(lpBuffer: PWideChar; uSize: UINT): UINT; stdcall;
+var
+  fn: TGetSystemWow64DirectoryW;
+  buf: array[0..MAX_PATH] of WideChar;
+  n: UINT;
+  wowdir: string;
+begin
+  Result := False;
+  fn := TGetSystemWow64DirectoryW(GetProcAddress(GetModuleHandle('kernel32.dll'),
+    'GetSystemWow64DirectoryW'));
+  if not Assigned(fn) then
+    exit;
+  n := fn(@buf, MAX_PATH);
+  if (n = 0) or (n >= MAX_PATH) then
+    exit;
+  wowdir := UTF8Encode(WideString(PWideChar(@buf)));
+  // The directory is also missing in a Windows PE without the WOW64 component.
+  Result := DirectoryExists(wowdir) and FileExists(GetWindowsDir + '\System32\wow64.dll');
+end;
+
 initialization
+  HasWow64 := DetectWow64;
+  FsViewIs32 := HasWow64;
   NativeArch := GetEnvW('PROCESSOR_ARCHITECTURE');
   NativePF := GetEnvW('ProgramFiles');
   NativeCPF := GetEnvW('CommonProgramFiles');
   X86PF := GetEnvW('ProgramFiles(x86)');
   X86CPF := GetEnvW('CommonProgramFiles(x86)');
-  ApplyEnvironment(True);
+  ApplyEnvironment(FsViewIs32);
 {$ENDIF WIN64}
 
 end.

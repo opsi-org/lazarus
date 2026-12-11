@@ -27316,6 +27316,9 @@ begin
     tmpstr := tmpstr + ', Edition: ' + getProductInfoStrByNum(OSGetProductInfoNum);
     tmpstr := tmpstr + ', Build: ' + GetSystemOSVersionInfoEx('build_number')+ '.' + GetUpdateBuildRevision;
     LogDatei.log(tmpstr, LLessential);
+    if not Wow64Available then
+      LogDatei.log('  WOW64: not available, the 32-bit views are the native views',
+        LLessential);
     {$ENDIF WINDOWS}
     {$IFDEF LINUX}
     tmpstr := '  OS: ' + getLinuxDistroName + ' ' + getLinuxDistroDescription;
