@@ -51,7 +51,7 @@ Structure of the binaryindex archives: every archive contains its files directly
 |---|---|
 | `opsi-script-bin` | `opsi-script[.exe]`, Linux: `opsi-script-gui`, `opsi-laz-gui-test`, Windows: `shutdown.exe`, `opsiwinstxmlplugin.exe` |
 | `opsi-laz-gui-test` | `opsi-laz-gui-test` |
-| `opsi-client-systray` | `opsi-client-systray[.exe]` |
+| `opsi-client-systray` | `opsi-client-systray[.exe]`, `locale/*.po`; Linux: `opsi-client-systray.desktop`; macOS: all files in the directory `MacOS/` (executable, `locale/`, `opsi_client_systray_bw16.ico`), the client agent adds the OpenSSL libraries in `Frameworks/` |
 | `opsi-notifier` | `opsi-notifier[.exe]`, `notifier.d/` |
 
 Set the version in the project file, in the plist for macOS (`Info.plist`, `info-ossyst.plist` or `info-opsi-notifier.plist`) and in the changelog of the project before you create the tag. Only for `opsi-script` the job `init:version` checks the version against the tag. The tag has to be on a commit that contains the tag rules in the `workflow` of `.gitlab-ci.yml`. For a different project or a test run, start the pipeline manually and choose `PROJECT_NAME`.

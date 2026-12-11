@@ -669,6 +669,33 @@ sign:opsi-client-systray:macos:arm64:
     - init:version
     - build:opsi-client-systray:macos:arm64
 
+# The archive contains the executable and the translations (locale/*.po) directly, without a
+# surrounding directory. It also contains the files that the client agents need for the platform:
+# - linux: opsi-client-systray.desktop (autostart entry)
+# - macos: the executable, locale and the icon are in the directory MacOS. The client agent puts the
+#   OpenSSL libraries into the directory Frameworks next to it (see ossslpaths.pas).
+# The binaryindex job collects the files and uploads the content of the directory (--flat).
+.binaryindex:opsi-client-systray:collect:
+  script:
+    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
+    - opsi-dev-cli self upgrade
+    - cd $PROJECT_REPOSITORY_PATH
+    - |
+      set -e
+      rm -rf upload
+      target="upload/${TARGET_OS}-${TARGET_ARCH}/${BINARY_SUBDIR}"
+      mkdir -p "${target}/locale"
+      cp compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}/${BINARY_FILE} "${target}/"
+      cp locale/*.po "${target}/locale/"
+      for file in ${EXTRA_FILES}; do
+        cp ${file} "${target}/"
+      done
+    - ls -lahR upload
+
+.binaryindex:opsi-client-systray:push:
+  script:
+    - opsi-dev-cli -l info binary push --flat upload/${TARGET_OS}-${TARGET_ARCH} --product opsi-client-systray --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+
 .binaryindex:opsi-client-systray:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE
@@ -677,32 +704,36 @@ sign:opsi-client-systray:macos:arm64:
     - x64
   variables:
     BINARY_NAME: "opsi-client-systray"
+    BINARY_SUBDIR: ""
+    EXTRA_FILES: ""
   rules:
     - !reference [.opsi-client-systray_defaults, rules]
   script:
-    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
-    - opsi-dev-cli self upgrade
-    - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}
-    - ls -lah
-    - opsi-dev-cli -l info binary push $BINARY_FILE --product opsi-client-systray --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+    - !reference [.binaryindex:opsi-client-systray:collect, script]
+    - !reference [.binaryindex:opsi-client-systray:push, script]
 
 .binaryindex:opsi-client-systray:windows:
   extends: .binaryindex:opsi-client-systray
   variables:
     BINARY_FILE: "opsi-client-systray.exe"
   script:
-    - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
-    - opsi-dev-cli self upgrade
-    - cd $PROJECT_REPOSITORY_PATH/compiler_out/binarys/${TARGET_OS}-${TARGET_ARCH}
-    - ls -lah
-    - opsi-dev-cli -l info signserver sign $BINARY_FILE
-    #- opsi-dev-cli -l info virustotal check $BINARY_FILE --allow-detections=10
-    - opsi-dev-cli -l info binary push $BINARY_FILE --product opsi-client-systray --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+    - !reference [.binaryindex:opsi-client-systray:collect, script]
+    - opsi-dev-cli -l info signserver sign upload/${TARGET_OS}-${TARGET_ARCH}/${BINARY_FILE}
+    #- opsi-dev-cli -l info virustotal check upload/${TARGET_OS}-${TARGET_ARCH}/${BINARY_FILE} --allow-detections=10
+    - !reference [.binaryindex:opsi-client-systray:push, script]
 
-.binaryindex:opsi-client-systray:unix:
+.binaryindex:opsi-client-systray:linux:
   extends: .binaryindex:opsi-client-systray
   variables:
     BINARY_FILE: "opsi-client-systray"
+    EXTRA_FILES: "opsi-client-systray.desktop"
+
+.binaryindex:opsi-client-systray:macos:
+  extends: .binaryindex:opsi-client-systray
+  variables:
+    BINARY_FILE: "opsi-client-systray"
+    BINARY_SUBDIR: "MacOS"
+    EXTRA_FILES: "opsi_client_systray_bw16.ico"
 
 binaryindex:opsi-client-systray:windows:x86:
   extends: .binaryindex:opsi-client-systray:windows
@@ -723,7 +754,7 @@ binaryindex:opsi-client-systray:windows:x64:
     TARGET_ARCH: x64
 
 binaryindex:opsi-client-systray:linux:x64:
-  extends: .binaryindex:opsi-client-systray:unix
+  extends: .binaryindex:opsi-client-systray:linux
   dependencies:
     - init:version
     - build:opsi-client-systray:linux:x64
@@ -732,7 +763,7 @@ binaryindex:opsi-client-systray:linux:x64:
     TARGET_ARCH: x64
 
 binaryindex:opsi-client-systray:linux:arm64:
-  extends: .binaryindex:opsi-client-systray:unix
+  extends: .binaryindex:opsi-client-systray:linux
   dependencies:
     - init:version
     - build:opsi-client-systray:linux:arm64
@@ -741,7 +772,7 @@ binaryindex:opsi-client-systray:linux:arm64:
     TARGET_ARCH: arm64
 
 binaryindex:opsi-client-systray:macos:x64:
-  extends: .binaryindex:opsi-client-systray:unix
+  extends: .binaryindex:opsi-client-systray:macos
   dependencies:
     - init:version
     - sign:opsi-client-systray:macos:x64
@@ -750,7 +781,7 @@ binaryindex:opsi-client-systray:macos:x64:
     TARGET_ARCH: x64
 
 binaryindex:opsi-client-systray:macos:arm64:
-  extends: .binaryindex:opsi-client-systray:unix
+  extends: .binaryindex:opsi-client-systray:macos
   dependencies:
     - init:version
     - sign:opsi-client-systray:macos:arm64

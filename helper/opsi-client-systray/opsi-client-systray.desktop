@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=opsi-systray
+GenericName=opsisystray
+X-GNOME-FullName=opsi-systray
+Exec=/usr/bin/opsi-client-systray
+Icon=opsi
+Terminal=false
+Type=Application

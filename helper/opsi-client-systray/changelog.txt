@@ -7,6 +7,8 @@ opsi_client_systray  4.3.1.0
   and macOS (x64, arm64)
 * link the macOS arm64 binary with the minimum macOS version 10.15
 * fix the CFBundleShortVersionString and the ProductVersion of the binary
+* the archive in the binaryindex contains the translations (locale), the autostart entry (Linux)
+  and the icon (macOS), without a surrounding directory
 
 -- Jan Schneider <j.schneider@uib.de> 2026-12-10
 
