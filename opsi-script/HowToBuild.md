@@ -45,6 +45,15 @@ The helper tools have their own version in their project file and are released i
 | `opsi-client-systray_<version>` | `opsi_client_systray` | `helper/opsi-client-systray/opsi_client_systray.lpi` |
 | `opsi-notifier_<version>` | `notifier` | `helper/notifier/notifier.lpi` |
 
+Structure of the binaryindex archives: every archive contains its files directly, without a surrounding directory. The consumer chooses the target directory with `destination` in `opsi-dev-tool.yml` and needs no `post-script` to move files. Directories are pushed with `opsi-dev-cli binary push --flat` (requires a version of `opsi-dev-cli` with `--flat`).
+
+| Product (`--product`) | Content of the archive |
+|---|---|
+| `opsi-script-bin` | `opsi-script[.exe]`, Linux: `opsi-script-gui`, `opsi-laz-gui-test`, Windows: `shutdown.exe`, `opsiwinstxmlplugin.exe` |
+| `opsi-laz-gui-test` | `opsi-laz-gui-test` |
+| `opsi-client-systray` | `opsi-client-systray[.exe]` |
+| `opsi-notifier` | `opsi-notifier[.exe]`, `notifier.d/` |
+
 Set the version in the project file, in the plist for macOS (`Info.plist`, `info-ossyst.plist` or `info-opsi-notifier.plist`) and in the changelog of the project before you create the tag. Only for `opsi-script` the job `init:version` checks the version against the tag. The tag has to be on a commit that contains the tag rules in the `workflow` of `.gitlab-ci.yml`. For a different project or a test run, start the pipeline manually and choose `PROJECT_NAME`.
 
 

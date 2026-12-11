@@ -289,6 +289,7 @@ test:opsi-script:windows:x86:
 
 # The archive of a target contains the binaries built in the CI and the files pulled with
 # "binary pull --id <id>" (see opsi-script/opsi-dev-tool.yml). It is pushed as product opsi-script-bin.
+# The files are directly in the archive (no directory), see "Structure of the binaryindex archives" in HowToBuild.md.
 .binaryindex:opsi-script:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE
@@ -311,7 +312,7 @@ test:opsi-script:windows:x86:
       done
     - ls -lah upload/${TARGET_OS}-${TARGET_ARCH}/opsi-script
     - echo "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}" upload/${TARGET_OS}-${TARGET_ARCH}/opsi-script
+    - opsi-dev-cli -l info binary push --flat --product opsi-script-bin --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}" upload/${TARGET_OS}-${TARGET_ARCH}/opsi-script
 
 .binaryindex:opsi-script:windows:
   extends: .binaryindex:opsi-script
@@ -330,7 +331,7 @@ test:opsi-script:windows:x86:
     #- opsi-dev-cli -l info virustotal check upload/windows-${TARGET_ARCH}/opsi-script/opsi-script.exe --allow-detections=10
     - ls -lah upload/windows-${TARGET_ARCH}/opsi-script
     - echo "${BINARY_VERSION}"
-    - opsi-dev-cli -l info binary push --product opsi-script-bin --os windows --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}" upload/windows-${TARGET_ARCH}/opsi-script
+    - opsi-dev-cli -l info binary push --flat --product opsi-script-bin --os windows --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}" upload/windows-${TARGET_ARCH}/opsi-script
 
 .binaryindex:opsi-script:unix:
   extends: .binaryindex:opsi-script
@@ -877,9 +878,9 @@ sign:opsi-notifier:macos:arm64:
     - init:version
     - build:opsi-notifier:macos:arm64
 
-# The client agents expect the archive to contain the directory opsi-notifier with the
-# executable and the directory notifier.d (opsi-notifier/opsi-notifier, opsi-notifier/notifier.d/*).
-# The binaryindex job collects these files and uploads the directory.
+# The archive contains the executable and the directory notifier.d (opsi-notifier, notifier.d/*)
+# directly, without a surrounding directory. The binaryindex job collects these files and uploads
+# the content of the directory (--flat). The client agents extract the archive into the directory opsi-notifier.
 .binaryindex:opsi-notifier:collect:
   script:
     - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
@@ -893,7 +894,7 @@ sign:opsi-notifier:macos:arm64:
 
 .binaryindex:opsi-notifier:push:
   script:
-    - opsi-dev-cli -l info binary push upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier --product opsi-notifier --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
+    - opsi-dev-cli -l info binary push --flat upload/${TARGET_OS}-${TARGET_ARCH}/opsi-notifier --product opsi-notifier --os ${TARGET_OS} --architecture ${TARGET_ARCH} --version "${BINARY_VERSION}"
 
 .binaryindex:opsi-notifier:
   stage: binaryindex
