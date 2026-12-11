@@ -23,6 +23,10 @@ uses
   oslog,
   combobutton,
   fgl,
+  {$IFDEF LINUX}
+  GraphType,
+  IntfGraphics,
+  {$ENDIF LINUX}
   Lazfileutils;
 
 type
@@ -204,6 +208,40 @@ begin
   SetLayeredWindowAttributes(f, tpcolor, 0, LWA_COLORKEY);
   {$ENDIF WINDOWS}
 end;
+
+{$IFDEF LINUX}
+// Background images with an alpha channel (32 bit BMP) are rendered as
+// colored stripes on Ubuntu 26.04 (GNOME 50, Wayland/XWayland).
+// Convert them to a bitmap without alpha channel.
+procedure ConvertPictureToOpaque(pic: TPicture);
+var
+  srcImg, dstImg: TLazIntfImage;
+  rawImg: TRawImage;
+  bmp: TBitmap;
+  x, y: integer;
+begin
+  if not (pic.Graphic is TRasterImage) then
+    exit;
+  srcImg := TRasterImage(pic.Graphic).CreateIntfImage;
+  dstImg := TLazIntfImage.Create(0, 0);
+  bmp := TBitmap.Create;
+  try
+    rawImg.Init;
+    rawImg.Description.Init_BPP32_B8G8R8_BIO_TTB(srcImg.Width, srcImg.Height);
+    rawImg.CreateData(True);
+    dstImg.SetRawImage(rawImg);
+    for y := 0 to srcImg.Height - 1 do
+      for x := 0 to srcImg.Width - 1 do
+        dstImg.Colors[x, y] := srcImg.Colors[x, y];
+    bmp.LoadFromIntfImage(dstImg);
+    pic.Assign(bmp);
+  finally
+    bmp.Free;
+    dstImg.Free;
+    srcImg.Free;
+  end;
+end;
+{$ENDIF LINUX}
 
 procedure TTransparentMemo.onrepainttimer(Sender: TObject);
 begin
@@ -1463,6 +1501,15 @@ begin
       else
       begin
         nform.Image1.Picture.LoadFromFile(mytmpstr);
+        {$IFDEF LINUX}
+        try
+          ConvertPictureToOpaque(nform.Image1.Picture);
+        except
+          on E: Exception do
+            LogDatei.log('Warning: Could not convert background image: ' +
+              E.Message, LLWarning);
+        end;
+        {$ENDIF LINUX}
        // {$IFDEF WINDOWS}
         // scale new Picture:
         nform.Image1.AutoAdjustLayout(lapAutoAdjustForDPI, designPPI,

@@ -7,8 +7,11 @@ opsi-notifier  4.3.4.0
     including its desktop offset and reserved panels.
   * The version now follows the 4.3.x line of the binaryindex.
     The last binaryindex version before this was 4.3.3.1.
+  * Linux: Convert background images with an alpha channel (32 bit BMP) to a
+    bitmap without alpha channel when loading. Fixes the background being
+    rendered as colored stripes on Ubuntu 26.04 (GNOME 50).
 
--- Jan Schneider <j.schneider@uib.de> 2026-12-10
+-- Jan Schneider <j.schneider@uib.de> 2026-12-11
 
 opsi-notifier  4.2.0.11
 
