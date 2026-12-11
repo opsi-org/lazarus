@@ -4,7 +4,7 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
-## [unreleased]
+## [4.12.25.2] - 2026-12-11
 
 ### Fixed
 
