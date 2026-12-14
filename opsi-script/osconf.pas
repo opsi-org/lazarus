@@ -528,11 +528,29 @@ begin
 end;
 
 
+// the service (e.g. the opsiclientd cache in WAN/VPN mode) may not provide every config
+function TryGetConfigStateValue(const JSONObject: TJSONObject;
+  const ConfigID: string; out Value: string; Missing: TStringList): boolean;
+var
+  ConfigData: TJSONData;
+begin
+  Value := '';
+  ConfigData := JSONObject.Find(LowerCase(ConfigID));
+  Result := (ConfigData is TJSONArray) and (TJSONArray(ConfigData).Count > 0) and
+    not (TJSONArray(ConfigData).Items[0] is TJSONNull);
+  if Result then
+    Value := TJSONArray(ConfigData).Items[0].AsString
+  else
+    Missing.Append(ConfigID);
+end;
+
+
 procedure SetConfigsOpsi43(const JsonRpcResponse: string);
 var
   ConfigValue: string;
   JSONObject: TJSONObject;
   JSONResult: TJSONData;
+  Missing: TStringList;
 begin
   if JsonRpcResponse <> '' then
   begin
@@ -544,32 +562,40 @@ begin
       if (JSONResult <> nil) and not(JSONResult is TJSONNull) and (JSONResult.AsJSON <> '{}') then
        begin
          JSONObject := JSONResult as TJSONObject;
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.debug_prog')) as TJSONArray).Items[0].AsString;
-         debug_prog := ConfigValueToBool(ConfigValue, 'debug_prog', False);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.debug_lib')) as TJSONArray).Items[0].AsString;
-         debug_lib := ConfigValueToBool(ConfigValue, 'debug_lib', False);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.default_loglevel')) as TJSONArray).Items[0].AsString;
-         default_loglevel := ConfigValueToInt(ConfigValue, 'default_loglevel', 7);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.force_min_loglevel')) as TJSONArray).Items[0].AsString;
-         force_min_loglevel := ConfigValueToInt(ConfigValue, 'force_min_loglevel', 0);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.ScriptErrorMessages')) as TJSONArray).Items[0].AsString;
-         ScriptErrorMessages := ConfigValueToBool(ConfigValue, 'ScriptErrorMessages', False);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.AutoActivityDisplay')) as TJSONArray).Items[0].AsString;
-         AutoActivityDisplay := ConfigValueToBool(ConfigValue, 'AutoActivityDisplay', True);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.w10BitlockerSuspendOnReboot')) as TJSONArray).Items[0].AsString;
-         w10BitlockerSuspendOnReboot := ConfigValueToBool(ConfigValue, 'w10BitlockerSuspendOnReboot', True);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.ReverseProductOrderByUninstall')) as TJSONArray).Items[0].AsString;
-         configReverseProductOrderByUninstall := ConfigValueToBool(ConfigValue, 'ReverseProductOrderByUninstall', True);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.supressSystemEncodingWarning')) as TJSONArray).Items[0].AsString;
-         configsupressSystemEncodingWarning := ConfigValueToBool(ConfigValue, 'supressSystemEncodingWarning', False);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.log_rotation_count')) as TJSONArray).Items[0].AsString;
-         log_rotation_count := ConfigValueToInt(ConfigValue, 'log_rotation_count', 32);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.writeProductLogFile')) as TJSONArray).Items[0].AsString;
-         configwriteProductLogFile := ConfigValueToBool(ConfigValue, 'writeProductLogFile', False);
-         ConfigValue := (JSONObject.Find(LowerCase('opsi-script.global.testSyntax')) as TJSONArray).Items[0].AsString;
-         configtestSyntax := ConfigValueToBool(ConfigValue, 'testSyntax', False);
-         ConfigValue := (JSONObject.Find(LowerCase('clientconfig.depot.user')) as TJSONArray).Items[0].AsString;
-         DepotUser := ConfigValue;
+         Missing := TStringList.Create;
+         try
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.debug_prog', ConfigValue, Missing) then
+             debug_prog := ConfigValueToBool(ConfigValue, 'debug_prog', False);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.debug_lib', ConfigValue, Missing) then
+             debug_lib := ConfigValueToBool(ConfigValue, 'debug_lib', False);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.default_loglevel', ConfigValue, Missing) then
+             default_loglevel := ConfigValueToInt(ConfigValue, 'default_loglevel', 7);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.force_min_loglevel', ConfigValue, Missing) then
+             force_min_loglevel := ConfigValueToInt(ConfigValue, 'force_min_loglevel', 0);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.ScriptErrorMessages', ConfigValue, Missing) then
+             ScriptErrorMessages := ConfigValueToBool(ConfigValue, 'ScriptErrorMessages', False);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.AutoActivityDisplay', ConfigValue, Missing) then
+             AutoActivityDisplay := ConfigValueToBool(ConfigValue, 'AutoActivityDisplay', True);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.w10BitlockerSuspendOnReboot', ConfigValue, Missing) then
+             w10BitlockerSuspendOnReboot := ConfigValueToBool(ConfigValue, 'w10BitlockerSuspendOnReboot', True);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.ReverseProductOrderByUninstall', ConfigValue, Missing) then
+             configReverseProductOrderByUninstall := ConfigValueToBool(ConfigValue, 'ReverseProductOrderByUninstall', True);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.supressSystemEncodingWarning', ConfigValue, Missing) then
+             configsupressSystemEncodingWarning := ConfigValueToBool(ConfigValue, 'supressSystemEncodingWarning', False);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.log_rotation_count', ConfigValue, Missing) then
+             log_rotation_count := ConfigValueToInt(ConfigValue, 'log_rotation_count', 32);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.writeProductLogFile', ConfigValue, Missing) then
+             configwriteProductLogFile := ConfigValueToBool(ConfigValue, 'writeProductLogFile', False);
+           if TryGetConfigStateValue(JSONObject, 'opsi-script.global.testSyntax', ConfigValue, Missing) then
+             configtestSyntax := ConfigValueToBool(ConfigValue, 'testSyntax', False);
+           if TryGetConfigStateValue(JSONObject, 'clientconfig.depot.user', ConfigValue, Missing) then
+             DepotUser := ConfigValue;
+           if Missing.Count > 0 then
+             ConfigMsg('Configs not provided by the service, keeping current values: ' +
+               Missing.CommaText, LLwarning);
+         finally
+           FreeAndNil(Missing);
+         end;
        end;
     end
     else if JSONResult <> nil then
