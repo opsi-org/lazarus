@@ -743,7 +743,7 @@ begin
   Fforce_min_loglevel := osconf.force_min_loglevel;
   LogLevel := osconf.default_loglevel;
   Logdatei.logAt(startupmessages.TimeOf(0), 'opsi-script ' + OpsiscriptVersion +
-    ' started', LLessential);
+    ' (' + {$I %FPCTARGETCPU%} + ') started', LLessential);
   Logdatei.log('Log file: ' + LogDateiName, LLessential);
   Logdatei.log('Log file encoding: ' + DefaultEncoding, LLessential);
   for i := 0 to startupmessages.Count - 1 do
