@@ -9,6 +9,8 @@ Each entry ends with the name of the person who made the change.
 ### Fixed
 - Handle missing config values gracefully (Jan Schneider <j.schneider@uib.de>)
 
+### Changed
+- Log target CPU with version at startup (Jan Schneider <j.schneider@uib.de>)
 
 ## [4.12.25.2] - 2026-12-11
 
