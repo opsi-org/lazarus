@@ -1505,7 +1505,7 @@ begin
         begin
           LogDatei.log('installation failed: set product state: unknown' +
             initialProductState, LLInfo);
-          opsidata.ProductOnClient_update(opsidata.getActualProductActionRequest,
+          opsidata.ProductOnClient_update(logdatei.actionprogress,
             // progress
             tarFailed,    // result
             opsidata.actionRequestStringToActionRequest(
