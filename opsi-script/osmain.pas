@@ -1133,17 +1133,16 @@ begin
           LLnotice)
       else
       begin
-        opsidata.setProductActionRequest(tacUpdate);
-        LogDatei.log('product ' + Produkt + ' set to update', LLessential);
         LogDatei.log('get Update script name ...', LLdebug2);
         scriptname := opsidata.getProductScriptPath(tacUpdate);
-        LogDatei.log('Update script name: ' + opsidata.getProductScriptPath(
-          tacUpdate), LLdebug2);
+        LogDatei.log('Update script name: ' + scriptname, LLdebug2);
         absscriptname := makeAbsoluteScriptPath(Pfad, scriptname);
         LogDatei.log('Update script name: ' + absscriptname, LLessential);
 
         if absscriptname <> '' then
         begin
+          opsidata.setProductActionRequest(tacUpdate);
+          LogDatei.log('product ' + Produkt + ' set to update', LLessential);
           // get new productOnClient with update switch
           opsidata.initProduct;
           //updateAfterSetup := true;
@@ -1159,7 +1158,9 @@ begin
         end
         else
         begin
-          Logdatei.log('we have no update script', LLessential);
+          Logdatei.log('product ' + Produkt +
+            ' has no update script, so the action request is not set to update',
+            LLessential);
           //updateAfterSetup := false;
         end;
       end;

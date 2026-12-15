@@ -8,6 +8,7 @@ Each entry ends with the name of the person who made the change.
 
 ### Fixed
 - Handle missing config values gracefully (Jan Schneider <j.schneider@uib.de>)
+- After a setup script, opsi-script set the action request to `update` in the service even if the product has no update script. It now sets it only if an update script exists, and otherwise logs that the action request is not set to `update`. (Jan Schneider <j.schneider@uib.de>)
 
 ### Changed
 - Log target CPU with version at startup (Jan Schneider <j.schneider@uib.de>)
