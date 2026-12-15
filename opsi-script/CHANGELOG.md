@@ -15,6 +15,7 @@ Each entry ends with the name of the person who made the change.
 
 ### Changed
 - Log target CPU with version at startup (Jan Schneider <j.schneider@uib.de>)
+- At the start of a product opsi-script sent the product on client object three times to the service to set progress and state. It now sends it once. (Jan Schneider <j.schneider@uib.de>)
 
 ## [4.12.25.2] - 2026-12-11
 

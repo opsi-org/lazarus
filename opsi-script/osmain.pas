@@ -225,7 +225,6 @@ function ValueOfEnvVar(const VarName: string): string;
 procedure saveVersionToProfile;
 function readVersionFromProfile: string;
 function scriptWasExecutedBefore: boolean;
-procedure SetAndSendProductProgress(const Verfahren: TActionRequest);
 function makeAbsoluteScriptPath(const Pfad: string; const ScriptPath: string): string;
 function GetPathToScript: string;
 
@@ -878,21 +877,6 @@ begin
   end;
 end;
 
-procedure SetAndSendProductProgress(const Verfahren: TActionRequest);
-// set the progress according to the kind of request
-// and calls to send a update of the productOnClient object to the server
-begin
-  case Verfahren of
-    tacSetup: opsidata.setProductProgress(tppInstalling);
-    tacDeinstall: opsidata.setProductProgress(tppUninstalling);
-    tacOnce: opsidata.setProductProgress(tppInstalling);
-    tacAlways: opsidata.setProductProgress(tppInstalling);
-    tacCustom: opsidata.setProductProgress(tppInstalling);
-    tacLogin: opsidata.setProductProgress(tppInstalling);
-    tacUpdate: opsidata.setProductProgress(tppInstalling);
-  end;
-end;
-
 function GetPathToScript: string;
 var
   Pfad: string;
@@ -1089,11 +1073,8 @@ begin
 
     // this switches state and progress
     if Verfahren in [tacDeinstall, tacSetup, tacAlways] then
-    begin
-      opsidata.SetProductProgressByActionrequest(Verfahren);
-      SetAndSendProductProgress(Verfahren);
-      opsidata.setProductState(tpsUnkown);
-    end;
+      opsidata.setProductProgressAndState(
+        opsidata.actionRequestToProgress(Verfahren), tpsUnkown);
 
 
     if Verfahren in [tacDeinstall, tacSetup, tacOnce, tacAlways,
@@ -2664,10 +2645,7 @@ begin
             begin
               NestingLevel := 0;
               if batchUpdatePOC and not (opsidata = nil) then
-              begin
-                opsidata.setProductProgress(tppInstalling);
-                opsidata.setProductState(tpsUnkown);
-              end;
+                opsidata.setProductProgressAndState(tppInstalling, tpsUnkown);
               ScriptConstants.Init(scriptlist.Strings[scriptindex]);
               CreateAndProcessScript(scriptlist.Strings[scriptindex],
                 NestingLevel, False, extremeErrorLevel);

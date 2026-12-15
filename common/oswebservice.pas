@@ -444,6 +444,10 @@ type
     procedure setProductActionRequestWithDependencies(newAction: TActionRequest);
     procedure setProductState(newState: TProductState);
     procedure setProductProgress(newProgress: TActionProgress);
+    // sets progress and state with one update of the service
+    procedure setProductProgressAndState(newProgress: TActionProgress;
+      newState: TProductState);
+    function actionRequestToProgress(const Verfahren: TActionRequest): TActionProgress;
     procedure setProductStateActionRequest(newState: TProductState;
       newAction: TActionRequest);
     procedure SetProductProgressByActionrequest(const Verfahren: TActionRequest);
@@ -5417,6 +5421,19 @@ begin
     FProductStates.Values[actualProduct] := installationStatusToString(tpsUnkown);
 end;
 
+procedure TOpsi4Data.setProductProgressAndState(newProgress: TActionProgress;
+  newState: TProductState);
+begin
+  // the update with the state sends the progress as well
+  FSkipServiceUpdate := True;
+  try
+    setProductProgress(newProgress);
+  finally
+    FSkipServiceUpdate := False;
+  end;
+  setProductState(newState);
+end;
+
 procedure TOpsi4Data.ProductOnClient_update(actionProgressS: string;
   actionResult: TActionResult; actionRequest: TActionRequest;
   lastAction: TActionRequest; installationStatus: TProductstate);
@@ -5497,20 +5514,62 @@ begin
   SetProductProgressByActionrequest(newAction);
 end;
 
-procedure TOpsi4Data.SetProductProgressByActionrequest(const Verfahren: TActionRequest);
+function TOpsi4Data.actionRequestToProgress(const Verfahren: TActionRequest): TActionProgress;
 begin
   case Verfahren of
-    tacNone: opsidata.setProductProgress(tppNone);
-    tacSetup: opsidata.setProductProgress(tppInstalling);
-    tacDeinstall: opsidata.setProductProgress(tppUnInstalling);
-    tacOnce: opsidata.setProductProgress(tppInstalling);
-    tacAlways: opsidata.setProductProgress(tppInstalling);
-    tacCustom: opsidata.setProductProgress(tppInstalling);
-    tacLogin: opsidata.setProductProgress(tppInstalling);
-    tacUpdate: opsidata.setProductProgress(tppInstalling);
+    tacNone: Result := tppNone;
+    tacDeinstall: Result := tppUnInstalling;
+  else
+    Result := tppInstalling;
   end;
 end;
 
+procedure TOpsi4Data.SetProductProgressByActionrequest(const Verfahren: TActionRequest);
+begin
+  opsidata.setProductProgress(actionRequestToProgress(Verfahren));
+end;
+
+
+// Action request and last action which are set after a product was processed
+// with the action request given by ActionStr, and the product state after
+// a successful run. Returns False for an unknown action request.
+function ActionRequestAfterRun(const ActionStr: string;
+  out newRequest, lastAction: TActionRequest;
+  out successState: TProductState): boolean;
+begin
+  Result := True;
+  newRequest := tacNone;
+  successState := tpsInstalled;
+  if ActionStr = 'setup' then
+    lastAction := tacSetup
+  else if ActionStr = 'update' then
+    lastAction := tacUpdate
+  else if ActionStr = 'uninstall' then
+  begin
+    lastAction := tacDeinstall;
+    successState := tpsNotInstalled;
+  end
+  else if ActionStr = 'always' then
+  begin
+    lastAction := tacAlways;
+    newRequest := tacAlways;
+  end
+  else if ActionStr = 'once' then
+  begin
+    lastAction := tacOnce;
+    successState := tpsNotInstalled;
+  end
+  else if ActionStr = 'custom' then
+  begin
+    lastAction := tacCustom;
+    successState := tpsUnkown;
+  end
+  else
+  begin
+    lastAction := tacNone;
+    Result := False;
+  end;
+end;
 
 function TOpsi4Data.UpdateSwitches(extremeErrorLevel: TErrorLevel): boolean;
 begin
@@ -5535,6 +5594,9 @@ var
   ActionStr: string;
   str: string;
   testsyntaxmode: boolean = False;
+  newRequest, lastAction: TActionRequest;
+  actionResult: TActionResult;
+  newState, successState: TProductState;
 begin
   try
     Result := True;
@@ -5548,260 +5610,31 @@ begin
       testsyntaxmode := True;
     {$ENDIF OPSISCRIPT}
 
-    if testsyntaxmode then
+    if not ActionRequestAfterRun(ActionStr, newRequest, lastAction, successState) then
+      exit; // unknown combination, nothing to update
+
+    if extremeErrorLevel > levelfatal then
     begin
-      // testsyntax mode
-      Progress := 'testsyntax';
-      if extremeErrorLevel > levelfatal then
+      actionResult := tarSuccessful;
+      if testsyntaxmode then
       begin
         Progress := 'ok: testsyntax';
-        if ActionStr = 'setup' then
-        begin
-          //successful after setup
-          ProductOnClient_update(Progress,
-            tarSuccessful,
-            tacNone,
-            tacSetup,
-            tpsUnkown);
-        end
-        else if ActionStr = 'update' then
-        begin
-          //successful after update
-          ProductOnClient_update(Progress,
-            tarSuccessful,
-            tacNone,
-            tacUpdate,
-            tpsUnkown);
-        end
-        else if ActionStr = 'uninstall' then
-        begin
-          //successful after uninstall
-          ProductOnClient_update(Progress,
-            tarSuccessful,
-            tacNone,
-            tacDeinstall,
-            tpsUnkown);
-        end
-        else if ActionStr = 'always' then
-        begin
-          //successful after always
-          ProductOnClient_update(Progress,
-            tarSuccessful,
-            tacAlways,
-            tacAlways,
-            tpsUnkown);
-        end
-        else if ActionStr = 'once' then
-        begin
-          //successful after Once
-          ProductOnClient_update(Progress,
-            tarSuccessful,
-            tacNone,
-            tacOnce,
-            tpsUnkown);
-        end
-        else if ActionStr = 'custom' then
-        begin
-          //successful after Custom
-          ProductOnClient_update(Progress,
-            tarSuccessful,
-            tacNone,
-            tacCustom,
-            tpsUnkown);
-        end
-        else
-        begin
-          //unknown combination
-        end;
+        newState := tpsUnkown;
       end
-      else //failed
+      else
       begin
-        if ActionStr = 'setup' then
-        begin
-          //failed after setup
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacSetup,
-            tpsUnkown);
-        end
-        else if ActionStr = 'update' then
-        begin
-          //failed after update
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacUpdate,
-            tpsUnkown);
-        end
-        else if ActionStr = 'uninstall' then
-        begin
-          //failed after uninstall
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacDeinstall,
-            tpsUnkown);
-        end
-        else if ActionStr = 'always' then
-        begin
-          //failed after always
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacAlways,
-            tacAlways,
-            tpsUnkown);
-        end
-        else if ActionStr = 'once' then
-        begin
-          //failed after Once
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacOnce,
-            tpsUnkown);
-        end
-        else if ActionStr = 'custom' then
-        begin
-          //failed after Custom
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacCustom,
-            tpsUnkown);
-        end
-        else
-        begin
-          //unknown combination
-        end;
-      end; // failed
+        Progress := '';
+        newState := successState;
+      end;
     end
     else
     begin
-      // normal (no testsyntax) mode
-      if extremeErrorLevel > levelfatal then
-      begin
-        if ActionStr = 'setup' then
-        begin
-          //successful after setup
-          ProductOnClient_update('',
-            tarSuccessful,
-            tacNone,
-            tacSetup,
-            tpsInstalled);
-        end
-        else if ActionStr = 'update' then
-        begin
-          //successful after update
-          ProductOnClient_update('',
-            tarSuccessful,
-            tacNone,
-            tacUpdate,
-            tpsInstalled);
-        end
-        else if ActionStr = 'uninstall' then
-        begin
-          //successful after uninstall
-          ProductOnClient_update('',
-            tarSuccessful,
-            tacNone,
-            tacDeinstall,
-            tpsNotInstalled);
-        end
-        else if ActionStr = 'always' then
-        begin
-          //successful after always
-          ProductOnClient_update('',
-            tarSuccessful,
-            tacAlways,
-            tacAlways,
-            tpsInstalled);
-        end
-        else if ActionStr = 'once' then
-        begin
-          //successful after Once
-          ProductOnClient_update('',
-            tarSuccessful,
-            tacNone,
-            tacOnce,
-            tpsNotInstalled);
-        end
-        else if ActionStr = 'custom' then
-        begin
-          //successful after Custom
-          ProductOnClient_update('',
-            tarSuccessful,
-            tacNone,
-            tacCustom,
-            tpsUnkown);
-        end
-        else
-        begin
-          //unknown combination
-        end;
-      end
-      else //failed
-      begin
-        if ActionStr = 'setup' then
-        begin
-          //failed after setup
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacSetup,
-            tpsUnkown);
-        end
-        else if ActionStr = 'update' then
-        begin
-          //failed after update
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacUpdate,
-            tpsUnkown);
-        end
-        else if ActionStr = 'uninstall' then
-        begin
-          //failed after uninstall
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacDeinstall,
-            tpsUnkown);
-        end
-        else if ActionStr = 'always' then
-        begin
-          //failed after always
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacAlways,
-            tacAlways,
-            tpsUnkown);
-        end
-        else if ActionStr = 'once' then
-        begin
-          //failed after Once
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacOnce,
-            tpsUnkown);
-        end
-        else if ActionStr = 'custom' then
-        begin
-          //failed after Custom
-          ProductOnClient_update(Progress,
-            tarFailed,
-            tacNone,
-            tacCustom,
-            tpsUnkown);
-        end
-        else
-        begin
-          //unknown combination
-        end;
-      end; // failed
+      actionResult := tarFailed;
+      newState := tpsUnkown;
+      if testsyntaxmode then
+        Progress := 'testsyntax';
     end;
+    ProductOnClient_update(Progress, actionResult, newRequest, lastAction, newState);
   except
     on e: Exception do
     begin
