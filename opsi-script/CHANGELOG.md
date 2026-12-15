@@ -8,6 +8,7 @@ Each entry ends with the name of the person who made the change.
 
 ### Fixed
 - Handle missing config values gracefully (Jan Schneider <j.schneider@uib.de>)
+- opsi-script loaded the product data (`getProduct_hash` and the product on client) twice for every product, and lost the memory of the first copy. It now loads the product once, unless the check for background installation has waited for running processes. (Jan Schneider <j.schneider@uib.de>)
 - After a setup script, opsi-script set the action request to `update` in the service even if the product has no update script. It now sets it only if an update script exists, and otherwise logs that the action request is not set to `update`. (Jan Schneider <j.schneider@uib.de>)
 - For failed, deferred and suspended products opsi-script sent the product on client object twice to the service. The first update with the standard result (action request `none`, status `installed`) is not sent any more, only the final one. (Jan Schneider <j.schneider@uib.de>)
 - If the service did not accept `setProductActionRequest` or `setProductActionRequestWithDependencies`, opsi-script ignored this silently and changed its local action request anyway. It now logs an error and keeps the local action request. (Jan Schneider <j.schneider@uib.de>)

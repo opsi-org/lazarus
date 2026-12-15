@@ -180,8 +180,10 @@ type
          const FileBytesWritten, FileBytes, TotalBytesWritten, TotalBytes: longint;
       var Cancel: boolean);
  *)
-procedure ProcessProdukt(var extremeErrorLevel: TErrorLevel);
-
+// productLoaded: the product was loaded with initProduct right before
+// the call, so it is not loaded again
+procedure ProcessProdukt(var extremeErrorLevel: TErrorLevel;
+  const productLoaded: boolean = False);
 
 procedure BuildPC;
 procedure LoginScripts;
@@ -907,9 +909,13 @@ begin
   Result:=Pfad;
 end;
 
-function CheckForProcessProduct(produktname : string):boolean;
+// reloadNeeded: the check may have waited for running processes, so the
+// product has to be loaded again
+function CheckForProcessProduct(produktname : string;
+  out reloadNeeded: boolean):boolean;
 begin
   Result := True; //Process product?
+  reloadNeeded := False;
 {$IFDEF WINDOWS}
   // start with background handling:
   // are we in a background situation (users are logged in) ?
@@ -947,6 +953,7 @@ begin
             'meta data found: use it for background install',
             LLnotice);
           // handle background install
+          reloadNeeded := True;
           checkAndHandleRunningProductProcesses(osmeta.CheckDirs,
             osmeta.processes, Result);
            LogDatei.log(
@@ -995,8 +1002,8 @@ begin
   LogDatei.log('CheckForProcessProduct ContinueWithInstallation: '+ BoolToStr(Result, True), LLInfo);
 end;
 
-procedure ProcessProdukt(var extremeErrorLevel: TErrorLevel);
-
+procedure ProcessProdukt(var extremeErrorLevel: TErrorLevel;
+  const productLoaded: boolean);
 var
   Verfahren: TActionRequest;
   Pfad: string;
@@ -1047,7 +1054,7 @@ begin
     exit;
 
   ProductvarsForPC := opsidata.getProductproperties;
-  if not opsidata.initProduct then
+  if not productLoaded and not opsidata.initProduct then
   begin
     extremeErrorLevel := levelFatal;
     LogDatei.log(
@@ -1171,6 +1178,7 @@ var
   aktActionRequestStr: string;
   aktAction, orgAction: TActionRequest;
   processProduct: boolean;
+  productLoaded, reloadNeeded: boolean;
   list: TStringList;
   excludedProducts: TStringList;
   productscopy: TStringList;
@@ -1409,6 +1417,8 @@ begin
         productStopped := False;
         productDeferred := False;
         productFailed := False;
+        productLoaded := False;
+        reloadNeeded := False;
 
         Produkt := Produkte.Strings[i - 1];
         opsidata.setActualProductName(Produkt);
@@ -1419,7 +1429,7 @@ begin
 
           if trim(Produkt) = '' then
             LogDatei.log('product ' + IntToStr(i - 1) + ' is "" ', LLWarning);
-          opsidata.InitProduct;
+          productLoaded := opsidata.InitProduct;
           // check if there is still an action request if we had one at startup
           // get the actual (live) actionrequest
           aktActionRequestStr := opsidata.getActualProductActionRequest;
@@ -1432,7 +1442,7 @@ begin
           ScriptConstants.Init(ScriptDatei);
           // process product only if we have a original action request which is still set
           if (aktAction <> tacNone) and (orgAction <> tacNone) and
-            CheckForProcessProduct(Produkt) then
+            CheckForProcessProduct(Produkt, reloadNeeded) then
             processProduct := True
           else
             processProduct := False;
@@ -1462,8 +1472,7 @@ begin
           LogDatei.log('opsidata.getProductState: ' +
             opsidata.stateToString(opsidata.getProductState), LLInfo);
 
-          ProcessProdukt(extremeErrorLevel);
-
+          ProcessProdukt(extremeErrorLevel, productLoaded and not reloadNeeded);
 
           if (PerformExitWindows < txrImmediateLogout) and not scriptexitstate then
           begin

@@ -4070,6 +4070,8 @@ begin
   LogDatei.log('InitProduct', LLDebug);
   Result := True;
   FProductOnClient_aktobject := nil;
+  // the product vars of a previous initProduct are no longer needed
+  FreeAndNil(ProductVars);
   omc := TOpsiMethodCall.Create('getProduct_hash', [actualProduct, FDepotId]);
   omcresult := FjsonExecutioner.getMapResult(omc);
   omc.Free;
