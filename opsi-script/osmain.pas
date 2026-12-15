@@ -1129,10 +1129,14 @@ begin
 
         if absscriptname <> '' then
         begin
-          opsidata.setProductActionRequest(tacUpdate);
-          LogDatei.log('product ' + Produkt + ' set to update', LLessential);
-          // get new productOnClient with update switch
-          opsidata.initProduct;
+          // the product has the action request update already and is loaded
+          if Verfahren <> tacUpdate then
+          begin
+            opsidata.setProductActionRequest(tacUpdate);
+            LogDatei.log('product ' + Produkt + ' set to update', LLessential);
+            // get new productOnClient with update switch
+            opsidata.initProduct;
+          end;
           //updateAfterSetup := true;
           if not ProcessNonZeroScript(absscriptname, extremeErrorLevel) then
             Logdatei.log('start of update script failed.', LLWarning);

@@ -315,7 +315,7 @@ type
     function ConvertJsonValueToString(Value:TJSONData):string;
     procedure UpdateProductOnClientObject(const parastr, caller: string);
     procedure SendProductActionRequest(const method: string;
-      newAction: TActionRequest);
+      const parameters: array of string; newAction: TActionRequest);
     procedure SetNoRetry(value: boolean);
   protected
     actualProduct: string;
@@ -5295,15 +5295,14 @@ end;
 // requests is only changed if the service accepted the request
 // (no response after retries or error in the response).
 procedure TOpsi4Data.SendProductActionRequest(const method: string;
-  newAction: TActionRequest);
+  const parameters: array of string; newAction: TActionRequest);
 var
   omc: TOpsiMethodCall;
   jO: ISuperObject;
   actionRequest: string;
 begin
   actionRequest := actionRequestToString(newAction);
-  omc := TOpsiMethodCall.Create(method,
-    [actualProduct, actualClient, actionRequest]);
+  omc := TOpsiMethodCall.Create(method, parameters);
   try
     jO := FjsonExecutioner.retrieveJSONObject(omc);
   finally
@@ -5323,13 +5322,26 @@ end;
 
 procedure TOpsi4Data.setProductActionRequestWithDependencies(newAction: TActionRequest);
 begin
-  SendProductActionRequest('setProductActionRequestWithDependencies', newAction);
+  SendProductActionRequest('setProductActionRequestWithDependencies',
+    [actualProduct, actualClient, actionRequestToString(newAction)], newAction);
 end;
 
 
+// Sets only the action request. The service keeps all other attributes of the
+// product on client (for example action progress and result), unlike the
+// method setProductActionRequest, which resets them.
 procedure TOpsi4Data.setProductActionRequest(newAction: TActionRequest);
+var
+  productOnClient: ISuperObject;
 begin
-  SendProductActionRequest('setProductActionRequest', newAction);
+  productOnClient := SO;
+  productOnClient.S['type'] := 'ProductOnClient';
+  productOnClient.S['productId'] := actualProduct;
+  productOnClient.S['productType'] := 'LocalbootProduct';
+  productOnClient.S['clientId'] := actualClient;
+  productOnClient.S['actionRequest'] := actionRequestToString(newAction);
+  SendProductActionRequest('productOnClient_updateObjects',
+    [productOnClient.AsJSon(False, False)], newAction);
 end;
 
 // Sends the product on client object and logs an error if the service

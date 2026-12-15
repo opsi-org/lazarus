@@ -8,6 +8,7 @@ Each entry ends with the name of the person who made the change.
 
 ### Fixed
 - Handle missing config values gracefully (Jan Schneider <j.schneider@uib.de>)
+- For a product with the action request `update` opsi-script set the action request `update` in the service again and loaded the product again before it ran the update script. It now runs the update script directly. (Jan Schneider <j.schneider@uib.de>)
 - opsi-script loaded the product data (`getProduct_hash` and the product on client) twice for every product, and lost the memory of the first copy. It now loads the product once, unless the check for background installation has waited for running processes. (Jan Schneider <j.schneider@uib.de>)
 - After a setup script, opsi-script set the action request to `update` in the service even if the product has no update script. It now sets it only if an update script exists, and otherwise logs that the action request is not set to `update`. (Jan Schneider <j.schneider@uib.de>)
 - For failed, deferred and suspended products opsi-script sent the product on client object twice to the service. The first update with the standard result (action request `none`, status `installed`) is not sent any more, only the final one. (Jan Schneider <j.schneider@uib.de>)
@@ -16,6 +17,7 @@ Each entry ends with the name of the person who made the change.
 
 ### Changed
 - Log target CPU with version at startup (Jan Schneider <j.schneider@uib.de>)
+- When opsi-script sets the action request `update` after a setup script, it now uses `productOnClient_updateObjects` and changes only the action request. Before, the legacy method `setProductActionRequest` also reset the action progress and the action result in the service. (Jan Schneider <j.schneider@uib.de>)
 - At the start of a product opsi-script sent the product on client object three times to the service to set progress and state. It now sends it once. (Jan Schneider <j.schneider@uib.de>)
 
 ## [4.12.25.2] - 2026-12-11
