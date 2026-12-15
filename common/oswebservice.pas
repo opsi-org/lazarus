@@ -300,6 +300,7 @@ type
     FNoRetry: boolean;
     FServiceUnreachable: boolean;
     FServiceUnreachableInfo: string;
+    FSkipServiceUpdate: boolean;
     function IsModuleActivated(name:string):boolean;
     function ProductPropertyState_getValues_KeyValueMapp(var error: boolean): TStringList;
     function getProductRequirements(productname: string;
@@ -313,6 +314,8 @@ type
     function GetSortedProductOnClientListFromService: TStringList;
     function ConvertJsonValueToString(Value:TJSONData):string;
     procedure UpdateProductOnClientObject(const parastr, caller: string);
+    procedure SendProductActionRequest(const method: string;
+      newAction: TActionRequest);
     procedure SetNoRetry(value: boolean);
   protected
     actualProduct: string;
@@ -391,6 +394,10 @@ type
     function installationStatusToString(installationStatus: TProductstate): string;
     function UpdateSwitches(extremeErrorLevel: TErrorLevel): boolean; overload;
     function UpdateSwitches(extremeErrorLevel: TErrorLevel; Progress: string): boolean; overload;
+    // sendToService = False only changes the local product on client object
+    // (the caller has to send it afterwards)
+    function UpdateSwitches(extremeErrorLevel: TErrorLevel; Progress: string;
+      sendToService: boolean): boolean; overload;
     function withLicenceManagement: boolean;
     function withRoamingProfiles: boolean;
     function linuxAgentActivated: boolean;
@@ -5278,45 +5285,45 @@ begin
     FProductOnClient_aktobject.AsObject.S['actionRequest'] := request;
 end;
 
-procedure TOpsi4Data.setProductActionRequestWithDependencies(newAction: TActionRequest);
+// Sends the action request to the service. The local cache of the action
+// requests is only changed if the service accepted the request
+// (no response after retries or error in the response).
+procedure TOpsi4Data.SendProductActionRequest(const method: string;
+  newAction: TActionRequest);
 var
   omc: TOpsiMethodCall;
   jO: ISuperObject;
   actionRequest: string;
-
 begin
-  //if FInstallableProducts.IndexOf(actualProduct) = -1 then exit;
-
   actionRequest := actionRequestToString(newAction);
-  omc := TOpsiMethodCall.Create('setProductActionRequestWithDependencies',
+  omc := TOpsiMethodCall.Create(method,
     [actualProduct, actualClient, actionRequest]);
-
-  jO := FjsonExecutioner.retrieveJSONObject(omc);
-  omc.Free;
+  try
+    jO := FjsonExecutioner.retrieveJSONObject(omc);
+  finally
+    omc.Free;
+  end;
+  if jO = nil then
+  begin
+    LogDatei.log('Error: ' + method + ' failed, the action request was not set. Product: '
+      + actualProduct + ', action request: ' + actionRequest +
+      ', error: ' + FjsonExecutioner.LastError, LLError);
+    exit;
+  end;
   if FProductActionRequests = nil then
     FProductActionRequests := TStringList.Create;
   FProductActionRequests.Values[actualProduct] := actionRequest;
 end;
 
+procedure TOpsi4Data.setProductActionRequestWithDependencies(newAction: TActionRequest);
+begin
+  SendProductActionRequest('setProductActionRequestWithDependencies', newAction);
+end;
+
 
 procedure TOpsi4Data.setProductActionRequest(newAction: TActionRequest);
-var
-  omc: TOpsiMethodCall;
-  jO: ISuperObject;
-  actionRequest: string;
-
 begin
-  //if FInstallableProducts.IndexOf(actualProduct) = -1 then exit;
-
-  actionRequest := actionRequestToString(newAction);
-  omc := TOpsiMethodCall.Create('setProductActionRequest',
-    [actualProduct, actualClient, actionRequest]);
-
-  jO := FjsonExecutioner.retrieveJSONObject(omc);
-  omc.Free;
-  if FProductActionRequests = nil then
-    FProductActionRequests := TStringList.Create;
-  FProductActionRequests.Values[actualProduct] := actionRequest;
+  SendProductActionRequest('setProductActionRequest', newAction);
 end;
 
 // Sends the product on client object and logs an error if the service
@@ -5326,6 +5333,12 @@ var
   omc: TOpsiMethodCall;
   jO: ISuperObject;
 begin
+  if FSkipServiceUpdate then
+  begin
+    LogDatei.log_prog('Skip sending the product on client object to the service (' +
+      caller + '), it is sent later.', LLDebug2);
+    exit;
+  end;
   omc := TOpsiMethodCall.Create('productOnClient_updateObject', [parastr]);
   try
     jO := FjsonExecutioner.retrieveJSONObject(omc);
@@ -5502,6 +5515,17 @@ end;
 function TOpsi4Data.UpdateSwitches(extremeErrorLevel: TErrorLevel): boolean;
 begin
   Result := UpdateSwitches(extremeErrorLevel, '');
+end;
+
+function TOpsi4Data.UpdateSwitches(extremeErrorLevel: TErrorLevel;
+  Progress: string; sendToService: boolean): boolean;
+begin
+  FSkipServiceUpdate := not sendToService;
+  try
+    Result := UpdateSwitches(extremeErrorLevel, Progress);
+  finally
+    FSkipServiceUpdate := False;
+  end;
 end;
 
 function TOpsi4Data.UpdateSwitches(extremeErrorLevel: TErrorLevel;

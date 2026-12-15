@@ -1487,7 +1487,10 @@ begin
           if (PerformExitWindows < txrImmediateLogout) and not scriptexitstate then
           begin
             LogDatei.log('BuildPC: standard update switches .....', LLDebug);
-            opsidata.UpdateSwitches(extremeErrorLevel, logdatei.actionprogress);
+            // failed, deferred and suspended products are sent below with the final values
+            opsidata.UpdateSwitches(extremeErrorLevel, logdatei.actionprogress,
+              not (productFailed or productDeferred or scriptdeferstate
+              or scriptsuspendstate));
           end
           else
             LogDatei.log('BuildPC: will not update switches .....', LLDebug);
