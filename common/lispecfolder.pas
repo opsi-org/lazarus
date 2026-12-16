@@ -26,7 +26,11 @@ uses
   SysUtils,
   osfunclin,
   osprocesses,
-  osprocessux;
+  osprocessux
+  {$IFDEF DARWIN}
+  , BaseUnix
+  {$ENDIF DARWIN}
+  ;
 
 var
   specialFolders, debugmessages: TStringList;
@@ -195,6 +199,47 @@ end;
 
 
 
+{$IFDEF DARWIN}
+// opsi-script usually runs as root, so the folders belong to the user
+// who is logged in at the console
+function getMacUserHome: string;
+var
+  user: string;
+begin
+  Result := GetEnvironmentVariable('HOME');
+  if fpGetEUid = 0 then
+  begin
+    user := trim(getCommandResult('/usr/bin/stat -f %Su /dev/console'));
+    if (user <> '') and (user <> 'root') and DirectoryExists('/Users/' + user) then
+      Result := '/Users/' + user;
+  end;
+end;
+
+procedure retrieveFolders4Mac;
+var
+  home: string;
+begin
+  home := getMacUserHome;
+  // not available at macOS: Common AppData, Common Desktop, Common Start Menu,
+  // Start Menu, SendTo, DefaultUserProfile
+  specialFolders.Values['Common AppData'] := '';
+  specialFolders.Values['Common Desktop'] := '';
+  specialFolders.Values['Common Start Menu'] := '';
+  specialFolders.Values['Start Menu'] := '';
+  specialFolders.Values['SendTo'] := '';
+  specialFolders.Values['DefaultUserProfile'] := '';
+  specialFolders.Values['Common Startup'] := '/Library/LaunchAgents';
+  specialFolders.Values['Common Programs'] := '/Applications';
+  specialFolders.Values['AppData'] := home + '/Library/Application Support';
+  specialFolders.Values['Desktop'] := home + '/Desktop';
+  specialFolders.Values['Startup'] := home + '/Library/LaunchAgents';
+  specialFolders.Values['Programs'] := home + '/Applications';
+  specialFolders.Values['current profile'] := home;
+  specialFolders.Values['Users home'] := '/Users';
+  specialFolders.Values['Common Profile'] := '/Users/Shared';
+end;
+{$ENDIF DARWIN}
+
 procedure retrieveFolders4Linux;
 var
   r, s, t, x, profiledir: string;
@@ -203,6 +248,10 @@ var
   profdirlength : dword;
 
 begin
+  {$IFDEF DARWIN}
+  retrieveFolders4Mac;
+  exit;
+  {$ENDIF DARWIN}
   try
     // not available at Linux
     specialFolders.Add('Common AppData');

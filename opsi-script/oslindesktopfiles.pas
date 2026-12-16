@@ -32,7 +32,11 @@ uses
   osprocessux,
   osparserhelper,
   ostxstringlist,
-  lispecfolder;
+  lispecfolder
+  {$IFDEF UNIX}
+  , BaseUnix
+  {$ENDIF UNIX}
+  ;
 
 const
   // from http://standards.freedesktop.org/menu-spec/menu-spec-1.0.html#category-registry
@@ -126,6 +130,11 @@ TuibLinuxDesktopFiles = class (TObject)
       function InstallDesktopFile (const desktopfilename: String) : Boolean;
       function getIconSize (const iconfilename: String) : integer;
       function installIcon(iconPath : String) :boolean;
+      // macOS: a link is a symbolic link, in the startup folders a launch agent
+      function MakeMacLink
+          (const name, thePath, commandline_arguments, working_directory: String)
+          : Boolean;
+      function DeleteMacLink (const linkname: String) : Boolean;
         (*
     function MakeDesktopDir
         (const systemfolderName,
@@ -152,6 +161,10 @@ uses
 var
 LogS : String;
 
+{$IFDEF UNIX}
+function lchown(path: PChar; owner: TUid; group: TGid): cint; cdecl; external 'c' name 'lchown';
+{$ENDIF UNIX}
+
 (*
 installDesktopFile()
 makeDesktopEntryList()
@@ -162,7 +175,11 @@ constructor TuibLinuxDesktopFiles.Create;
 begin
   inherited create;
   FolderOpened := false;
+  {$IFDEF DARWIN}
+  MySystemFolder := CSIDL_COMMON_PROGRAMS;
+  {$ELSE DARWIN}
   MySystemFolder := CSIDL_COMMON_STARTMENU;
+  {$ENDIF DARWIN}
   MySystemfolderName := '';
   MyFoldername := 'default';
   MyFolderPath := '/';
@@ -386,6 +403,182 @@ begin
   proofedcatlist.Free;
 end;
 
+function MacLinkFileName(const name: string): string;
+begin
+  Result := trim(SysUtils.StringReplace(name, '/', '', [rfReplaceAll]));
+end;
+
+function ShellQuote(const s: string): string;
+begin
+  Result := '''' + SysUtils.StringReplace(s, '''', '''\''''', [rfReplaceAll]) + '''';
+end;
+
+function XmlEscape(const s: string): string;
+begin
+  Result := SysUtils.StringReplace(s, '&', '&amp;', [rfReplaceAll]);
+  Result := SysUtils.StringReplace(Result, '<', '&lt;', [rfReplaceAll]);
+  Result := SysUtils.StringReplace(Result, '>', '&gt;', [rfReplaceAll]);
+end;
+
+// owner and group of the new directory or file follow the parent directory,
+// so that links created as root belong to the user
+procedure CopyParentOwner(const path: string);
+var
+  st: stat;
+begin
+  if (fpGetEUid = 0) and (fpStat(ExtractFileDir(path), st) = 0) then
+    lchown(PChar(path), st.st_uid, st.st_gid);
+end;
+
+function EnsureDirectory(const dir: string): boolean;
+begin
+  Result := DirectoryExists(dir);
+  if not Result and (ExtractFileDir(dir) <> dir) and EnsureDirectory(ExtractFileDir(dir)) then
+  begin
+    Result := CreateDir(dir);
+    if Result then
+      CopyParentOwner(dir);
+  end;
+end;
+
+function TuibLinuxDesktopFiles.MakeMacLink
+          (const name, thePath, commandline_arguments, working_directory: String)
+        : Boolean;
+var
+  dir, linkname, linkpath, command: string;
+  startup: boolean;
+  st: stat;
+  plist: TStringList;
+begin
+  Result := false;
+  if not FolderOpened then
+  begin
+    MySystemfolder := CSIDL_COMMON_PROGRAMS;
+    LogDatei.log ('No base directory given - using default : COMMON_PROGRAMS', LLNotice);
+  end;
+  LogDatei.log ('Given base directory is: '+Tell_SystemFolder(MySystemfolder), LLNotice);
+  dir := GetSpecialFolderPath(MySystemfolder);
+  if dir = '' then
+  begin
+    LogDatei.log ('The given basedirectory: '+Tell_SystemFolder(MySystemfolder)+' is not supported at macOS', LLError);
+    exit;
+  end;
+  linkname := MacLinkFileName(name);
+  if linkname = '' then
+  begin
+    LogDatei.log ('No link name given', LLError);
+    exit;
+  end;
+  if thePath = '' then
+  begin
+    LogDatei.log ('No link target given for: '+linkname, LLError);
+    exit;
+  end;
+  if not EnsureDirectory(dir) then
+  begin
+    LogDatei.log ('Could not create directory: '+dir, LLError);
+    exit;
+  end;
+
+  startup := (MySystemfolder = CSIDL_STARTUP) or (MySystemfolder = CSIDL_COMMON_STARTUP);
+  if startup then
+  begin
+    linkpath := dir + '/' + linkname + '.plist';
+    if (LowerCase(ExtractFileExt(thePath)) = '.app') then
+      command := 'exec /usr/bin/open ' + ShellQuote(thePath) + ' --args ' + commandline_arguments
+    else
+      command := 'exec ' + ShellQuote(thePath) + ' ' + commandline_arguments;
+    plist := TStringList.Create;
+    try
+      plist.Add('<?xml version="1.0" encoding="UTF-8"?>');
+      plist.Add('<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">');
+      plist.Add('<plist version="1.0">');
+      plist.Add('<dict>');
+      plist.Add('  <key>Label</key>');
+      plist.Add('  <string>' + XmlEscape(linkname) + '</string>');
+      plist.Add('  <key>ProgramArguments</key>');
+      plist.Add('  <array>');
+      plist.Add('    <string>/bin/sh</string>');
+      plist.Add('    <string>-c</string>');
+      plist.Add('    <string>' + XmlEscape(trim(command)) + '</string>');
+      plist.Add('  </array>');
+      if working_directory <> '' then
+      begin
+        plist.Add('  <key>WorkingDirectory</key>');
+        plist.Add('  <string>' + XmlEscape(working_directory) + '</string>');
+      end;
+      plist.Add('  <key>RunAtLoad</key>');
+      plist.Add('  <true/>');
+      plist.Add('</dict>');
+      plist.Add('</plist>');
+      try
+        plist.SaveToFile(linkpath);
+        fpChmod(linkpath, &644);
+        CopyParentOwner(linkpath);
+        Result := true;
+      except on e : Exception do
+        LogDatei.log ('Could not write launch agent '+linkpath+': '+e.Message, LLError);
+      end;
+    finally
+      plist.Free;
+    end;
+    if Result then
+      LogDatei.log ('Launch agent '+linkpath+' written', LLInfo);
+  end
+  else
+  begin
+    if (commandline_arguments <> '') or (working_directory <> '') then
+      LogDatei.log ('Link parameters and working directory are ignored at macOS outside of the startup folders', LLWarning);
+    linkpath := dir + '/' + linkname;
+    if fpLStat(linkpath, st) = 0 then
+    begin
+      if fpS_ISLNK(st.st_mode) then
+        sysutils.DeleteFile(linkpath)
+      else
+      begin
+        LogDatei.log ('Could not create link, "'+linkpath+'" exists and is not a link', LLError);
+        exit;
+      end;
+    end;
+    if fpSymlink(PChar(thePath), PChar(linkpath)) = 0 then
+    begin
+      CopyParentOwner(linkpath);
+      Result := true;
+      LogDatei.log ('Link '+linkpath+' -> '+thePath+' created', LLInfo);
+    end
+    else
+      LogDatei.log ('Could not create link '+linkpath+' -> '+thePath+', error '+IntToStr(fpGetErrno), LLError);
+  end;
+end;
+
+function TuibLinuxDesktopFiles.DeleteMacLink (const linkname: String) : Boolean;
+var
+  dir, linkpath: string;
+  st: stat;
+begin
+  Result := false;
+  dir := GetSpecialFolderPath(MySystemfolder);
+  if (dir = '') or (MacLinkFileName(linkname) = '') then
+  begin
+    LogDatei.log ('The given basedirectory: '+Tell_SystemFolder(MySystemfolder)+' is not supported at macOS', LLError);
+    exit;
+  end;
+  linkpath := dir + '/' + MacLinkFileName(linkname);
+  if (MySystemfolder = CSIDL_STARTUP) or (MySystemfolder = CSIDL_COMMON_STARTUP) then
+    linkpath := linkpath + '.plist';
+  if fpLStat(linkpath, st) <> 0 then
+    LogDatei.log ('Link does not exist, nothing to delete: '+linkpath, LLWarning)
+  else if not (fpS_ISLNK(st.st_mode) or fpS_ISREG(st.st_mode)) then
+    LogDatei.log ('Not deleted, "'+linkpath+'" is not a link', LLError)
+  else if sysutils.DeleteFile(linkpath) then
+  begin
+    Result := true;
+    LogDatei.log ('Deleted link: '+linkpath, LLInfo);
+  end
+  else
+    LogDatei.log ('Could not delete link: '+linkpath, LLError);
+end;
+
 function TuibLinuxDesktopFiles.MakeShellLink
           (const name,                    // name showed in menu
                  thePath,                 // path to executable
@@ -401,6 +594,12 @@ var
   iconsize : integer;
   myicon : string;
 begin
+  {$IFDEF DARWIN}
+  if (iconPath <> '') or (categories <> '') then
+    LogDatei.log ('Link options icon_file and link_categories are ignored at macOS', LLWarning);
+  Result := MakeMacLink(name, thePath, commandline_arguments, working_directory);
+  exit;
+  {$ENDIF DARWIN}
   result :=  false;
   createdir := '';
   if FolderOpened then
@@ -444,6 +643,10 @@ function TuibLinuxDesktopFiles.DeleteShellLink (const linkname: String)
  var
  dfilename : String;
 begin
+  {$IFDEF DARWIN}
+  Result := DeleteMacLink(linkname);
+  exit;
+  {$ENDIF DARWIN}
   result :=  false;
   //if 0 = RunCommandCaptureOutGetExitcode('xdg-desktop-menu uninstall '+ linkname) then result :=  true;
   dfilename := MakeDesktopFile('/tmp','', '', '', linkname, '', '', '', '', '', false,true);

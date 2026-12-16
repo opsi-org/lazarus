@@ -4,6 +4,12 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
+## [Unreleased]
+
+### Fixed
+- LinkFolder sections did not work on macOS, because opsi-script used the Linux implementation with `.desktop` files and tools that do not exist on macOS. On macOS the base folders `desktop`, `desktopdirectory`, `programs` and `common_programs` now contain a symbolic link to the target, and the base folders `startup` and `common_startup` contain a launch agent (`.plist`) that starts the target at login. The folders belong to the user who is logged in at the console. (Jan Schneider <j.schneider@uib.de>)
+- On Linux and macOS the base folder set with `set_basefolder` in a LinkFolder section was ignored if the section had no `set_subfolder`. The links were created in `common_programs`. (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.12.25.3] - 2026-12-15
 
 ### Fixed

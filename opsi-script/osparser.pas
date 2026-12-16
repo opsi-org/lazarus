@@ -9965,6 +9965,9 @@ begin
               s + '"', LLWarning);
           {$ENDIF WINDOWS}
           {$IFDEF UNIX}
+          if csidl_set and not folder_opened then
+            if ShellLinks.OpenShellFolderPath(csidl, subfoldername) then
+              folder_opened := True;
           ShellLinks.DeleteShellLink(s);
           {$ENDIF LINUX}
         end;
@@ -10149,6 +10152,9 @@ begin
           end;
           {$ENDIF WINDOWS}
           {$IFDEF UNIX}
+          if csidl_set and not folder_opened then
+            if ShellLinks.OpenShellFolderPath(csidl, subfoldername) then
+              folder_opened := True;
           ShellLinks.MakeShellLink(link_name, link_target,
             link_paramstr, link_working_dir, link_icon_file,
             link_categories, '', '');
