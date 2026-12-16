@@ -49,7 +49,7 @@ Structure of the binaryindex archives: every archive contains its files directly
 
 | Product (`--product`) | Content of the archive |
 |---|---|
-| `opsi-script-bin` | `opsi-script[.exe]`, Linux: `opsi-script-gui`, `opsi-laz-gui-test`, Windows: `shutdown.exe`, `opsiwinstxmlplugin.exe` |
+| `opsi-script-bin` | `opsi-script[.exe]`, Linux: `opsi-script-gui`, `opsi-laz-gui-test`, Windows: `opsiwinstxmlplugin.exe` |
 | `opsi-laz-gui-test` | `opsi-laz-gui-test` |
 | `opsi-client-systray` | `opsi-client-systray[.exe]`, `locale/*.po`; Linux: `opsi-client-systray.desktop`; macOS: all files in the directory `MacOS/` (executable, `locale/`, `opsi_client_systray_bw16.ico`), the client agent adds the OpenSSL libraries in `Frameworks/` |
 | `opsi-notifier` | `opsi-notifier[.exe]`, `notifier.d/` |

@@ -185,7 +185,7 @@
         <DefaultSyntaxHighlighter Value="Delphi"/>
       </Unit6>
       <Unit7>
-        <Filename Value="..\..\opsi-script\osconf.pas"/>
+        <Filename Value="..\..\opsi-script\src\osconf.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="116"/>
         <CursorPos X="3" Y="127"/>
@@ -213,13 +213,13 @@
         <DefaultSyntaxHighlighter Value="Delphi"/>
       </Unit9>
       <Unit10>
-        <Filename Value="..\..\opsi-script\osfuncwin3.pas"/>
+        <Filename Value="..\..\opsi-script\src\osfuncwin3.pas"/>
         <EditorIndex Value="-1"/>
         <UsageCount Value="20"/>
         <DefaultSyntaxHighlighter Value="Delphi"/>
       </Unit10>
       <Unit11>
-        <Filename Value="..\..\opsi-script\wispecfolder.pas"/>
+        <Filename Value="..\..\opsi-script\src\wispecfolder.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="76"/>
         <UsageCount Value="20"/>

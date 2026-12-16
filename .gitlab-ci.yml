@@ -326,7 +326,6 @@ test:opsi-script:windows:x86:
     - opsi-dev-cli -l info binary pull --id opsiwinstxmlplugin-windows-${TARGET_ARCH}
     - cp compiler_out/binarys/windows-${TARGET_ARCH}/opsi-script.exe upload/windows-${TARGET_ARCH}/opsi-script
     - opsi-dev-cli -l info signserver sign upload/windows-${TARGET_ARCH}/opsi-script/opsi-script.exe
-    - opsi-dev-cli -l info signserver sign upload/windows-${TARGET_ARCH}/opsi-script/shutdown.exe
     - opsi-dev-cli -l info signserver sign upload/windows-${TARGET_ARCH}/opsi-script/opsiwinstxmlplugin.exe
     #- opsi-dev-cli -l info virustotal check upload/windows-${TARGET_ARCH}/opsi-script/opsi-script.exe --allow-detections=10
     - ls -lah upload/windows-${TARGET_ARCH}/opsi-script

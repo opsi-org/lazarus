@@ -10,33 +10,8 @@ project:
 # The binaryindex jobs (.gitlab-ci.yml) pull the files below, which are not built from this
 # repository, with "opsi-dev-cli binary pull --id <id>" into the staging directory
 # upload/<os>-<arch>/opsi-script. They add the binaries built in the CI and push the directory
-# as product opsi-script-bin. shutdown.exe and opsiwinstxmlplugin.exe exist only as x86 binaries
-# and are used for x86 and x64.
+# as product opsi-script-bin. opsiwinstxmlplugin.exe exist only as x86 binary and is used for x86 and x64.
 pull-binaries:
-  - id: shutdownexe-windows-x86
-    name: shutdownexe
-    server-type: binaryindex
-    destination: upload/windows-x86/opsi-script
-    extract: true
-    post-script: []
-    os: windows
-    architecture: x86
-    version: 4.1.0.0
-    branch: development
-    server-url: http://binaryindex.uib.gmbh
-
-  - id: shutdownexe-windows-x64
-    name: shutdownexe
-    server-type: binaryindex
-    destination: upload/windows-x64/opsi-script
-    extract: true
-    post-script: []
-    os: windows
-    architecture: x86
-    version: 4.1.0.0
-    branch: development
-    server-url: http://binaryindex.uib.gmbh
-
   - id: opsiwinstxmlplugin-windows-x86
     name: opsiwinstxmlplugin
     server-type: binaryindex

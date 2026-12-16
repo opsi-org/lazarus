@@ -4,6 +4,40 @@ unit osbackgroundinstall;
 This unit is part of opsi-script background-install extension
 Winows only
 
+ToDo for background installation:
+* We should be able to detect windows from different users
+* More tests with non admin users
+
+Overview of the background installation:
+
+0. starting point
+   osparser.pas: procedure CreateAndProcessScript(const Scriptdatei: string; ...):
+   if userAreLoggedIn then
+
+1. detect
+   osmeta: metaDataFound
+
+2. detect background install situation
+   via WTSQuerySessionInformationW
+   unit osbglistwinuser: function getLoggedInUserList: TStringList;
+   unit osbackgroundinstall: function userAreLoggedIn: boolean;
+
+3. read meta data
+   osmeta: getMetaCheckProcessData
+
+4. create process lists
+   osbackgroundinstall.checkAndHandleRunningProductProcesses
+
+5. check process lists
+   osbackgroundinstall.checkAndHandleRunningProcFull
+
+6. call interaction dialog
+   osbackgroundinstall.checkAndHandleRunningProcFull
+
+7. check for background_install module license
+   osbackgroundinstall.checkAndHandleRunningProcFull:
+   if opsidata.backgroundInstallActivated
+
 ******************************************************************)
 
 

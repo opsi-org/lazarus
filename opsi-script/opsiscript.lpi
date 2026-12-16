@@ -41,7 +41,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
           </SearchPaths>
           <Parsing>
             <SyntaxOptions>
@@ -89,7 +89,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -151,7 +151,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -206,7 +206,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -259,7 +259,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -308,7 +308,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -355,7 +355,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -404,7 +404,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -465,7 +465,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -531,7 +531,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -586,7 +586,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -646,7 +646,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -700,7 +700,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -750,7 +750,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -802,7 +802,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -858,7 +858,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -912,7 +912,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -974,7 +974,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -1037,7 +1037,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+            <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
             <UnitOutputDirectory Value="compiler_out\units\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Parsing>
@@ -1108,99 +1108,99 @@
         <PackageName Value="FCL"/>
       </Item3>
     </RequiredPackages>
-    <Units Count="79">
+    <Units Count="78">
       <Unit0>
-        <Filename Value="opsiscript.lpr"/>
+        <Filename Value="src/opsiscript.lpr"/>
         <IsPartOfProject Value="True"/>
       </Unit0>
       <Unit1>
-        <Filename Value="packdefs.pas"/>
+        <Filename Value="src/packdefs.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit1>
       <Unit2>
-        <Filename Value="zipinter.pas"/>
+        <Filename Value="src/zipinter.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit2>
       <Unit3>
-        <Filename Value="osbatchgui.pas"/>
+        <Filename Value="src/osbatchgui.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="FBatchOberflaeche"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit3>
       <Unit4>
-        <Filename Value="osfunc.pas"/>
+        <Filename Value="src/osfunc.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit4>
       <Unit5>
-        <Filename Value="osparser.pas"/>
+        <Filename Value="src/osparser.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit5>
       <Unit6>
-        <Filename Value="osmain.pas"/>
+        <Filename Value="src/osmain.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="CentralForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit6>
       <Unit7>
-        <Filename Value="oslocale.pas"/>
+        <Filename Value="src/oslocale.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit7>
       <Unit8>
-        <Filename Value="osswaudit.pas"/>
+        <Filename Value="src/osswaudit.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit8>
       <Unit9>
-        <Filename Value="manifest.rc"/>
+        <Filename Value="src/manifest.rc"/>
         <IsPartOfProject Value="True"/>
       </Unit9>
       <Unit10>
-        <Filename Value="manifest.xml"/>
+        <Filename Value="src/manifest.xml"/>
         <IsPartOfProject Value="True"/>
       </Unit10>
       <Unit11>
-        <Filename Value="osmessagedialog.pas"/>
+        <Filename Value="src/osmessagedialog.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="MyMessageDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit11>
       <Unit12>
-        <Filename Value="osshowsysinfo.pas"/>
+        <Filename Value="src/osshowsysinfo.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="SystemInfo"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit12>
       <Unit13>
-        <Filename Value="oscalc.pas"/>
+        <Filename Value="src/oscalc.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit13>
       <Unit14>
-        <Filename Value="osconf.pas"/>
+        <Filename Value="src/osconf.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit14>
       <Unit15>
-        <Filename Value="osservicepassdlg.pas"/>
+        <Filename Value="src/osservicepassdlg.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="DialogServicePassword"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit15>
       <Unit16>
-        <Filename Value="osinteractivegui.pas"/>
+        <Filename Value="src/osinteractivegui.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="CentralForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit16>
       <Unit17>
-        <Filename Value="opsihwbiosinfo.pas"/>
+        <Filename Value="src/opsihwbiosinfo.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit17>
       <Unit18>
-        <Filename Value="oslindesktopfiles.pas"/>
+        <Filename Value="src/oslindesktopfiles.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit18>
       <Unit19>
@@ -1276,7 +1276,7 @@
         <IsPartOfProject Value="True"/>
       </Unit36>
       <Unit37>
-        <Filename Value="oslistedit.pas"/>
+        <Filename Value="src/oslistedit.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="FListedit"/>
         <HasResources Value="True"/>
@@ -1305,11 +1305,11 @@
         <IsPartOfProject Value="True"/>
       </Unit42>
       <Unit43>
-        <Filename Value="wispecfolder.pas"/>
+        <Filename Value="src/wispecfolder.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit43>
       <Unit44>
-        <Filename Value="VersionInfoX.pas"/>
+        <Filename Value="src/VersionInfoX.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit44>
       <Unit45>
@@ -1321,15 +1321,15 @@
         <IsPartOfProject Value="True"/>
       </Unit46>
       <Unit47>
-        <Filename Value="osfuncwin.pas"/>
+        <Filename Value="src/osfuncwin.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit47>
       <Unit48>
-        <Filename Value="osfuncwin2.pas"/>
+        <Filename Value="src/osfuncwin2.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit48>
       <Unit49>
-        <Filename Value="osfuncwin3.pas"/>
+        <Filename Value="src/osfuncwin3.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit49>
       <Unit50>
@@ -1337,7 +1337,7 @@
         <IsPartOfProject Value="True"/>
       </Unit50>
       <Unit51>
-        <Filename Value="oscheck_gui_startable.pas"/>
+        <Filename Value="src/oscheck_gui_startable.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit51>
       <Unit52>
@@ -1349,17 +1349,17 @@
         <IsPartOfProject Value="True"/>
       </Unit53>
       <Unit54>
-        <Filename Value="osviewcontrol.pas"/>
+        <Filename Value="src/osviewcontrol.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osViewControl"/>
       </Unit54>
       <Unit55>
-        <Filename Value="osguicontrol.pas"/>
+        <Filename Value="src/osguicontrol.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osGUIControl"/>
       </Unit55>
       <Unit56>
-        <Filename Value="ossimplewinbatchgui.pas"/>
+        <Filename Value="src/ossimplewinbatchgui.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="SimpleWinBatchGUI"/>
         <HasResources Value="True"/>
@@ -1384,7 +1384,7 @@
         <UnitName Value="osSSLPaths"/>
       </Unit60>
       <Unit61>
-        <Filename Value="osregistry.pas"/>
+        <Filename Value="src/osregistry.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit61>
       <Unit62>
@@ -1405,7 +1405,7 @@
         <UnitName Value="osEvaluateBooleanFunctions"/>
       </Unit65>
       <Unit66>
-        <Filename Value="osgetregistryfunctions.pas"/>
+        <Filename Value="src/osgetregistryfunctions.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="osGetRegistryFunctions"/>
       </Unit66>
@@ -1423,7 +1423,7 @@
         <IsPartOfProject Value="True"/>
       </Unit69>
       <Unit70>
-        <Filename Value="osdefinedfunctions.pas"/>
+        <Filename Value="src/osdefinedfunctions.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit70>
       <Unit71>
@@ -1435,7 +1435,7 @@
         <UnitName Value="CustomMessageBox"/>
       </Unit71>
       <Unit72>
-        <Filename Value="osmeta.pas"/>
+        <Filename Value="src/osmeta.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit72>
       <Unit73>
@@ -1444,25 +1444,21 @@
         <UnitName Value="osTOML"/>
       </Unit73>
       <Unit74>
-        <Filename Value="osbackgroundinstall.pas"/>
+        <Filename Value="src/osbackgroundinstall.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit74>
       <Unit75>
-        <Filename Value="backgroundinstall.txt"/>
+        <Filename Value="src/osbglistwinuser.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit75>
       <Unit76>
-        <Filename Value="osbglistwinuser.pas"/>
+        <Filename Value="src/oswinandproclist.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit76>
       <Unit77>
-        <Filename Value="oswinandproclist.pas"/>
+        <Filename Value="src/oscliparams.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit77>
-      <Unit78>
-        <Filename Value="oscliparams.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit78>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -1473,7 +1469,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
+      <OtherUnitFiles Value="src;..\common;..\external_libraries\dcpcrypt\Ciphers;..\external_libraries\dcpcrypt\Hashes;..\external_libraries\misc;..\external_libraries\uSMBIOS;..\external_libraries\dcpcrypt;..\external_libraries\modified\misc;..\external_libraries\modified\paszlib\changed;..\external_libraries\fpTOML\sources;..\external_libraries\synapse;..\external_libraries\HashLib4Pascal\HashLib\src\Base;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces;..\external_libraries\HashLib4Pascal\HashLib\src\Utils;..\external_libraries\HashLib4Pascal\HashLib\src\KDF;..\external_libraries\HashLib4Pascal\HashLib\src\Nullable;..\external_libraries\HashLib4Pascal\HashLib\src\NullDigest;..\external_libraries\HashLib4Pascal\HashLib\src\Checksum;..\external_libraries\HashLib4Pascal\HashLib\src\Hash32;..\external_libraries\HashLib4Pascal\HashLib\src\Hash64;..\external_libraries\HashLib4Pascal\HashLib\src\Hash128;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2BParams;..\external_libraries\HashLib4Pascal\HashLib\src\Interfaces\IBlake2SParams;..\external_libraries\HashLib4Pascal\HashLib\src\Crypto\Blake2SParams"/>
     </SearchPaths>
     <Parsing>
       <SyntaxOptions>
