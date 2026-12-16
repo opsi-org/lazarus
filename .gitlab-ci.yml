@@ -322,7 +322,6 @@ test:opsi-script:windows:x86:
     - echo "deploy ${TARGET_OS} ${TARGET_ARCH} to binaryindex"
     - opsi-dev-cli self upgrade
     - cd opsi-script
-    - opsi-dev-cli -l info binary pull --id shutdownexe-windows-${TARGET_ARCH}
     - opsi-dev-cli -l info binary pull --id opsiwinstxmlplugin-windows-${TARGET_ARCH}
     - cp compiler_out/binarys/windows-${TARGET_ARCH}/opsi-script.exe upload/windows-${TARGET_ARCH}/opsi-script
     - opsi-dev-cli -l info signserver sign upload/windows-${TARGET_ARCH}/opsi-script/opsi-script.exe
