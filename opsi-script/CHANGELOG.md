@@ -4,7 +4,7 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
-## [Unreleased]
+## [4.12.25.4] - 2026-12-16
 
 ### Removed
 - Remove obsolete shutdown.exe (Jan Schneider <j.schneider@uib.de>)
