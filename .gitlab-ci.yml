@@ -88,7 +88,7 @@ init:version:
 # do this with opsi-dev-cli (apple sign) and provide the signed binaries as artifacts.
 # The binaryindex jobs use only these artifacts, so no unsigned macOS binary is published.
 #
-# Prerequisites (see HowToBuild.md):
+# Prerequisites (see opsi-script/RELEASING.md):
 # - The CI/CD variables APPLE_SIGN_CERTIFICATE (file) and APPLE_SIGN_LOGIN_KEYCHAIN_PASSWORD.
 # - The variables OPSIDEVTOOLS_INSTALLER_URL_MACOS_X64 and OPSIDEVTOOLS_INSTALLER_URL_MACOS_ARM64
 #   (installer of opsi-dev-cli, version 2.6.0 or newer for --entitlements).
@@ -289,7 +289,7 @@ test:opsi-script:windows:x86:
 
 # The archive of a target contains the binaries built in the CI and the files pulled with
 # "binary pull --id <id>" (see opsi-script/opsi-dev-tool.yml). It is pushed as product opsi-script-bin.
-# The files are directly in the archive (no directory), see "Structure of the binaryindex archives" in HowToBuild.md.
+# The files are directly in the archive (no directory), see "Structure of the binaryindex archives" in opsi-script/RELEASING.md.
 .binaryindex:opsi-script:
   stage: binaryindex
   image: $OPSI_BUILDER_IMAGE

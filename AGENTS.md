@@ -11,4 +11,4 @@ The behavior of opsi-script (`opsi-script/`) is specified in the repository `ops
 
 ## Releases
 
-To release a new opsi-script version (version bump and tag), follow `opsi-script/HowToBuild.md`.
+To release a new opsi-script version (version bump and tag), follow `opsi-script/RELEASING.md`.
