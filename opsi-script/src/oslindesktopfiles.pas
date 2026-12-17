@@ -261,16 +261,30 @@ end;
 
 function TuibLinuxDesktopFiles.installIcon(iconPath : String) :boolean;
 var
-  cmd, myicon : string;
+  cmd, myicon, report : string;
   iconsize : integer;
+  exitcode : longint;
+  output : TXStringList;
 begin
   result := false;
   iconsize := getIconSize(iconPath);
   myicon :=  ChangeFileExt(ExtractFileName(iconPath),'');
   cmd := 'xdg-icon-resource install --novendor --size '+intToStr(iconsize)
          +' '+iconPath+ ' '+myicon;
-  if 0 <> RunCommandCaptureOutGetExitcode(cmd) then  LogDatei.log ('Could not install icon file', LLError)
-  else result := true;
+  output := TXStringList.Create;
+  try
+    RunCommandAndCaptureOut('/bin/bash -c "' + cmd + ' || exit $?"', True,
+      output, report, SW_Minimize, exitcode);
+    if exitcode = 0 then
+      result := true
+    else
+      // The desktop file falls back to the full icon path, so this is not an error
+      LogDatei.log ('Could not install icon file, using the icon path instead. ' +
+        'Command: ' + cmd + ' ExitCode: ' + IntToStr(exitcode) +
+        ' Output: ' + trim(output.Text), LLWarning);
+  finally
+    output.Free;
+  end;
 end;
 
 function TuibLinuxDesktopFiles.InstallDesktopFile (const desktopfilename: String) : Boolean;
