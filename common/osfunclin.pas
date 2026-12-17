@@ -535,16 +535,17 @@ var
   Mapping: TStringList;
   Release: string;
 begin
-  //todo : install lsb-release if not there
   Result := TStringList.Create;
   Mapping := TStringList.Create;
-  if not getLinuxReleaseInfoFromLSBRelease(Result) then
+  Mapping.Add('Distributor ID=ID');
+  Mapping.Add('Description=PRETTY_NAME');
+  Mapping.Add('Release=VERSION_ID');
+  Mapping.Add('Codename=VERSION_CODENAME');
+  // os-release is the standard; lsb_release is only used on systems without it
+  if not getLinuxReleaseInfoFromFile('/etc/os-release', Mapping, Result) then
   begin
-    Mapping.Add('Distributor ID=ID');
-    Mapping.Add('Description=PRETTY_NAME');
-    Mapping.Add('Release=VERSION_ID');
-    Mapping.Add('Codename=VERSION_CODENAME');
-    if not getLinuxReleaseInfoFromFile('/etc/os-release', Mapping, Result) then
+    Result.Clear;
+    if not getLinuxReleaseInfoFromLSBRelease(Result) then
     begin
       LogDatei.log('Error (getLinuxReleaseInfo): Could not get release info.', LLError);
     end;
