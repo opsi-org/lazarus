@@ -4,7 +4,7 @@ All notable changes to opsi-script are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each entry ends with the name of the person who made the change.
 
-## [Unreleased]
+## [4.12.25.5] - 2026-12-17
 
 ### Changed
 - On Linux `getLinuxVersionMap` now reads `Distributor ID`, `Description`, `Release` and `Codename` from `/etc/os-release` and uses `lsb_release` only if this file does not exist. `Distributor ID` is now the lowercase ID of the distribution (e.g. `debian`, `ubuntu`, `opensuse-leap` instead of `Debian`, `Ubuntu`, `openSUSE`) and `Codename` is empty instead of `n/a` if the distribution has no codename. Scripts that compare these values have to be adapted. (Jan Schneider <j.schneider@uib.de>)
